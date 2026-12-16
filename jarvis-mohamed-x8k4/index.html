@@ -112,13 +112,40 @@ main{position:relative;z-index:1;max-width:80rem;margin:0 auto;overflow-x:clip;p
 .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;text-align:center;font-size:.75rem;margin-top:.5rem}
 .mini{border-radius:.5rem;border:1px solid;padding:.5rem}
 .mini b{display:block}
-.chat-box{max-height:18rem;overflow-y:auto;display:flex;flex-direction:column;gap:.5rem;border-radius:.5rem;border:1px solid color-mix(in srgb,var(--t-cyan) 20%,transparent);background:color-mix(in srgb,var(--t-nav) 80%,transparent);padding:.75rem;margin-bottom:.5rem}
-.msg{max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:.75rem;padding:.5rem .75rem;font-size:.875rem;line-height:1.75}
+.chat-box{max-height:min(72vh,42rem);overflow-y:auto;display:flex;flex-direction:column;gap:.5rem;border-radius:.5rem;border:1px solid color-mix(in srgb,var(--t-cyan) 20%,transparent);background:color-mix(in srgb,var(--t-nav) 80%,transparent);padding:.75rem;margin-bottom:.5rem}
+.msg{max-width:96%;white-space:normal;overflow-wrap:anywhere;border-radius:.75rem;padding:.5rem .75rem;font-size:.875rem;line-height:1.75}
 .msg.user{align-self:flex-start;border:1px solid color-mix(in srgb,var(--t-ink300) 50%,transparent);background:color-mix(in srgb,var(--t-cyan) 20%,transparent);color:var(--t-ink50)}
 .msg.jarvis{align-self:stretch;border:1px solid color-mix(in srgb,var(--t-cyan) 25%,transparent);background:color-mix(in srgb,var(--t-row) 60%,transparent);color:var(--t-ink100)}
 .msg .who{display:flex;align-items:center;justify-content:space-between;gap:.75rem;font-size:11px;font-weight:900;color:var(--t-ink300);margin-bottom:.125rem}
 .listen-btn{display:inline-flex;align-items:center;gap:.25rem;border-radius:999px;border:1px solid color-mix(in srgb,var(--t-violet) 50%,transparent);background:color-mix(in srgb,var(--t-violet) 15%,transparent);padding:.125rem .5rem;font-size:11px;font-weight:700;color:var(--t-violet-pale);min-height:1.75rem}
 .listen-btn svg{width:12px;height:12px}
+
+.msg-body{overflow-wrap:anywhere}
+.msg-body>*:first-child{margin-top:0}.msg-body>*:last-child{margin-bottom:0}
+.msg-body p{margin:.45rem 0}.msg-body h3,.msg-body h4,.msg-body h5{margin:.85rem 0 .4rem;line-height:1.45;color:var(--t-ink50)}
+.msg-body h3{font-size:1.05rem;padding-bottom:.35rem;border-bottom:1px solid color-mix(in srgb,var(--t-cyan) 35%,transparent)}
+.msg-body h4{font-size:.95rem;color:var(--t-cyan)}.msg-body h5{font-size:.9rem}
+.msg-body ul,.msg-body ol{margin:.4rem 0;padding-inline-start:1.35rem}.msg-body li{margin:.28rem 0;padding-inline-start:.15rem}
+.msg-body li::marker{color:var(--t-cyan);font-weight:900}
+.msg-body strong{color:var(--t-ink50);font-weight:900}.msg-body code{font-family:ui-monospace,monospace;direction:ltr;unicode-bidi:embed;background:color-mix(in srgb,var(--t-shade) 65%,transparent);border:1px solid color-mix(in srgb,var(--t-cyan) 25%,transparent);border-radius:.35rem;padding:.05rem .3rem}
+.msg-body blockquote{margin:.6rem 0;padding:.55rem .75rem;border-inline-start:3px solid var(--t-cyan);background:color-mix(in srgb,var(--t-cyan) 10%,transparent);border-radius:.5rem}
+.msg-body hr{border:0;border-top:1px solid color-mix(in srgb,var(--t-cyan) 30%,transparent);margin:.8rem 0}
+.msg-body pre{white-space:pre-wrap;overflow:auto;background:color-mix(in srgb,var(--t-shade) 70%,transparent);border-radius:.6rem;padding:.65rem}
+.msg-table-wrap{overflow-x:auto;margin:.65rem 0;border:1px solid color-mix(in srgb,var(--t-cyan) 28%,transparent);border-radius:.7rem}
+.msg-body table{width:100%;border-collapse:collapse;font-size:.84rem;min-width:19rem}
+.msg-body th,.msg-body td{padding:.5rem .65rem;border-bottom:1px solid color-mix(in srgb,var(--t-cyan) 18%,transparent);text-align:right;vertical-align:top}
+.msg-body th{background:color-mix(in srgb,var(--t-cyan) 16%,transparent);color:var(--t-ink50);font-weight:900}
+.msg-body tr:last-child td{border-bottom:0}
+.market-chart-card{margin:.75rem 0;padding:.8rem;border:1px solid color-mix(in srgb,var(--t-amber) 42%,transparent);border-radius:1rem;background:linear-gradient(155deg,color-mix(in srgb,var(--t-nav) 88%,transparent),color-mix(in srgb,var(--t-row) 72%,transparent));box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.market-chart-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.65rem}
+.market-chart-title{font-weight:950;color:var(--t-ink50);font-size:1rem}.market-chart-live{flex:0 0 auto;border:1px solid color-mix(in srgb,var(--t-emerald) 55%,transparent);color:var(--t-emerald-light);border-radius:999px;padding:.15rem .55rem;font-size:.72rem;font-weight:900}
+.market-chart-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin-bottom:.65rem}
+.market-chart-stat{border:1px solid color-mix(in srgb,var(--t-cyan) 22%,transparent);background:color-mix(in srgb,var(--t-shade) 45%,transparent);border-radius:.7rem;padding:.5rem;text-align:center}
+.market-chart-stat span{display:block;font-size:.72rem;color:var(--t-ink300);font-weight:800}.market-chart-stat b{display:block;margin-top:.15rem;color:var(--t-ink50);font-size:.86rem;white-space:nowrap}
+.market-chart-stat .up{color:var(--t-emerald-light)}.market-chart-stat .down{color:var(--t-red-light)}
+.market-chart-svg{display:block;width:100%;height:auto;min-height:11rem}
+.market-chart-meta{margin-top:.55rem;font-size:.76rem;line-height:1.65;color:var(--t-ink300)}
+@media(max-width:640px){.market-chart-stats{grid-template-columns:repeat(2,1fr)}.market-chart-card{padding:.65rem}.msg{max-width:100%}}
 form.row{display:flex;gap:.5rem}
 input[type="text"],select{border-radius:.5rem;border:1px solid color-mix(in srgb,var(--t-cyan) 40%,transparent);background:var(--t-input);color:var(--t-ink50);padding:.5rem .75rem;font-size:.875rem;min-width:0}
 input[type="text"]::placeholder{color:color-mix(in srgb,var(--t-ink200) 40%,transparent)}
@@ -875,6 +902,7 @@ input[type="number"]:focus,input[type="date"]:focus,input[type="time"]:focus{bor
         <button type="button" class="chip quick" data-q="أبدأ بيع مواقع الورش ولا أستنى؟" style="border-color:color-mix(in srgb,var(--t-fuchsia) 46.7%,transparent);background:linear-gradient(140deg,color-mix(in srgb,var(--t-fuchsia) 18%,transparent),color-mix(in srgb,var(--t-fuchsia) 7.1%,transparent))">أبدأ بيع مواقع الورش ولا أستنى؟</button>
         <button type="button" class="chip quick" data-q="الطقس" style="border-color:color-mix(in srgb,var(--t-sky) 46.7%,transparent);background:linear-gradient(140deg,color-mix(in srgb,var(--t-sky) 18%,transparent),color-mix(in srgb,var(--t-sky) 7.1%,transparent))">الطقس دلوقتي؟</button>
         <button type="button" class="chip quick" data-q="أسعار العملات والدهب" style="border-color:color-mix(in srgb,var(--t-yellow) 46.7%,transparent);background:linear-gradient(140deg,color-mix(in srgb,var(--t-yellow) 18%,transparent),color-mix(in srgb,var(--t-yellow) 7.1%,transparent))">أسعار الدهب والعملات؟</button>
+        <button type="button" class="chip quick" data-q="مخطط الدهب" style="border-color:color-mix(in srgb,var(--t-amber) 55%,transparent);background:linear-gradient(140deg,color-mix(in srgb,var(--t-amber) 22%,transparent),color-mix(in srgb,var(--t-amber) 8%,transparent))">📈 مخطط الدهب</button>
         <button type="button" class="chip quick" data-q="مصروفاتي" style="border-color:color-mix(in srgb,var(--t-emerald) 46.7%,transparent);background:linear-gradient(140deg,color-mix(in srgb,var(--t-emerald) 18%,transparent),color-mix(in srgb,var(--t-emerald) 7.1%,transparent))">مصروفاتي وأهدافي المالية؟</button>
         <button type="button" class="chip quick" data-q="مواعيدي" style="border-color:color-mix(in srgb,var(--t-violet) 46.7%,transparent);background:linear-gradient(140deg,color-mix(in srgb,var(--t-violet) 18%,transparent),color-mix(in srgb,var(--t-violet) 7.1%,transparent))">مواعيدي إيه؟</button>
 <button type="button" class="chip quick" data-q="ملخص يومي" style="border-color:color-mix(in srgb,var(--t-cyan) 46.7%,transparent);background:linear-gradient(140deg,color-mix(in srgb,var(--t-cyan) 18%,transparent),color-mix(in srgb,var(--t-cyan) 7.1%,transparent))">ملخص يومي</button>
@@ -1905,6 +1933,178 @@ $("speak-toggle").addEventListener("click", function () {
   else if ("speechSynthesis" in window) window.speechSynthesis.cancel();
 });
 
+
+/* ===== عرض ردود JARVIS بتنسيق احترافي آمن =====
+   نحوّل Markdown الشائع إلى HTML بعد الهروب من أي HTML خام،
+   فلا تظهر رموز مثل ### أو ** ولا تُحقن وسوم من رد النموذج. */
+function jarvisInlineMarkdown(text) {
+  var out = esc(text);
+  out = out.replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,
+    '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
+  out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
+  out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  out = out.replace(/__([^_]+)__/g, '<strong>$1</strong>');
+  out = out.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+  out = out.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+  return out.replace(/\*\*/g, '').replace(/__/g, '');
+}
+function jarvisTableCells(line) {
+  var t = String(line || '').trim();
+  if (t.charAt(0) === '|') t = t.slice(1);
+  if (t.charAt(t.length - 1) === '|') t = t.slice(0, -1);
+  return t.split('|').map(function (c) { return c.trim(); });
+}
+function jarvisIsTableSeparator(line) {
+  return /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(String(line || ''));
+}
+function renderJarvisMarkdown(text) {
+  var lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+  var html = [], i = 0;
+  function isSpecial(line, next) {
+    return /^\s*$/.test(line) || /^\s*#{1,6}\s+/.test(line) ||
+      /^\s*([-*_])\s*(\1\s*){2,}$/.test(line) || /^\s*>\s?/.test(line) ||
+      /^\s*[-*+•]\s+/.test(line) || /^\s*\d+[.)]\s+/.test(line) ||
+      /^\s*```/.test(line) || (line.indexOf('|') !== -1 && jarvisIsTableSeparator(next || ''));
+  }
+  while (i < lines.length) {
+    var line = lines[i];
+    if (/^\s*$/.test(line)) { i++; continue; }
+    if (/^\s*```/.test(line)) {
+      var code = []; i++;
+      while (i < lines.length && !/^\s*```/.test(lines[i])) code.push(lines[i++]);
+      if (i < lines.length) i++;
+      html.push('<pre><code>' + esc(code.join('\n')) + '</code></pre>');
+      continue;
+    }
+    var heading = line.match(/^\s*(#{1,6})\s+(.+?)\s*#*\s*$/);
+    if (heading) {
+      var level = Math.min(5, Math.max(3, heading[1].length + 1));
+      html.push('<h' + level + '>' + jarvisInlineMarkdown(heading[2]) + '</h' + level + '>');
+      i++; continue;
+    }
+    if (/^\s*([-*_])\s*(\1\s*){2,}$/.test(line)) { html.push('<hr>'); i++; continue; }
+    if (line.indexOf('|') !== -1 && jarvisIsTableSeparator(lines[i + 1] || '')) {
+      var head = jarvisTableCells(line); i += 2; var rows = [];
+      while (i < lines.length && lines[i].indexOf('|') !== -1 && !/^\s*$/.test(lines[i])) {
+        rows.push(jarvisTableCells(lines[i++])); 
+      }
+      html.push('<div class="msg-table-wrap"><table><thead><tr>' +
+        head.map(function (c) { return '<th>' + jarvisInlineMarkdown(c) + '</th>'; }).join('') +
+        '</tr></thead><tbody>' + rows.map(function (row) {
+          return '<tr>' + head.map(function (_, idx) {
+            return '<td>' + jarvisInlineMarkdown(row[idx] || '') + '</td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div>');
+      continue;
+    }
+    if (/^\s*[-*+•]\s+/.test(line)) {
+      var items = [];
+      while (i < lines.length && /^\s*[-*+•]\s+/.test(lines[i])) {
+        items.push(lines[i++].replace(/^\s*[-*+•]\s+/, ''));
+      }
+      html.push('<ul>' + items.map(function (x) {
+        return '<li>' + jarvisInlineMarkdown(x) + '</li>';
+      }).join('') + '</ul>');
+      continue;
+    }
+    if (/^\s*\d+[.)]\s+/.test(line)) {
+      var ordered = [];
+      while (i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i])) {
+        ordered.push(lines[i++].replace(/^\s*\d+[.)]\s+/, ''));
+      }
+      html.push('<ol>' + ordered.map(function (x) {
+        return '<li>' + jarvisInlineMarkdown(x) + '</li>';
+      }).join('') + '</ol>');
+      continue;
+    }
+    if (/^\s*>\s?/.test(line)) {
+      var quote = [];
+      while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
+        quote.push(lines[i++].replace(/^\s*>\s?/, ''));
+      }
+      html.push('<blockquote>' + jarvisInlineMarkdown(quote.join(' ')) + '</blockquote>');
+      continue;
+    }
+    var para = [line.trim()]; i++;
+    while (i < lines.length && !isSpecial(lines[i], lines[i + 1])) para.push(lines[i++].trim());
+    html.push('<p>' + jarvisInlineMarkdown(para.join(' ')) + '</p>');
+  }
+  return '<div class="msg-body">' + html.join('') + '</div>';
+}
+function fmtChartPrice(n) {
+  if (n == null || !isFinite(Number(n))) return '—';
+  return '$' + Number(n).toLocaleString('en-US', {
+    minimumFractionDigits: 2, maximumFractionDigits: Number(n) < 10 ? 4 : 2
+  });
+}
+function chartTimeText(value, withDate) {
+  var d = new Date(value);
+  if (isNaN(d.getTime())) return '';
+  return d.toLocaleString('ar-EG', withDate
+    ? { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }
+    : { hour: 'numeric', minute: '2-digit' });
+}
+function renderMarketChart(chart) {
+  if (!chart || !Array.isArray(chart.points)) return '';
+  var points = chart.points.filter(function (pt) {
+    return pt && isFinite(Number(pt.price)) && Number(pt.price) > 0 && !isNaN(new Date(pt.t).getTime());
+  });
+  if (points.length < 2) return '';
+  var prices = points.map(function (pt) { return Number(pt.price); });
+  var min = Math.min.apply(null, prices), max = Math.max.apply(null, prices);
+  var first = prices[0], last = prices[prices.length - 1];
+  var change = chart.change != null && isFinite(Number(chart.change))
+    ? Number(chart.change) : (last / first - 1) * 100;
+  var pad = Math.max((max - min) * 0.12, max * 0.0008, 0.01);
+  var lo = min - pad, hi = max + pad;
+  var W = 720, H = 300, L = 66, R = 18, T = 18, B = 42;
+  var iw = W - L - R, ih = H - T - B;
+  function x(idx) { return L + iw * idx / (points.length - 1); }
+  function y(price) { return T + ih * (hi - price) / (hi - lo); }
+  var line = points.map(function (pt, idx) {
+    return (idx ? 'L' : 'M') + x(idx).toFixed(1) + ' ' + y(Number(pt.price)).toFixed(1);
+  }).join(' ');
+  var area = line + ' L' + x(points.length - 1).toFixed(1) + ' ' + (T + ih) +
+    ' L' + L + ' ' + (T + ih) + ' Z';
+  var color = change >= 0 ? 'var(--t-emerald-light)' : 'var(--t-red-light)';
+  var grid = [0, 1, 2, 3].map(function (n) {
+    var value = lo + (hi - lo) * n / 3, yy = y(value);
+    return '<line x1="' + L + '" y1="' + yy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + yy.toFixed(1) +
+      '" stroke="currentColor" opacity=".14" stroke-dasharray="4 5"/>' +
+      '<text x="' + (L - 8) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end" font-size="12" fill="currentColor" opacity=".72">' +
+      esc(fmtChartPrice(value)) + '</text>';
+  }).join('');
+  var mid = Math.floor((points.length - 1) / 2);
+  var timeLabels = [0, mid, points.length - 1].map(function (idx) {
+    var anchor = idx === 0 ? 'start' : (idx === points.length - 1 ? 'end' : 'middle');
+    return '<text x="' + x(idx).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="' + anchor +
+      '" font-size="12" fill="currentColor" opacity=".72">' +
+      esc(chartTimeText(points[idx].t, chart.rangeLabel.indexOf('24') === -1)) + '</text>';
+  }).join('');
+  var changeClass = change >= 0 ? 'up' : 'down';
+  var changeText = (change >= 0 ? '+' : '') + change.toFixed(2) + '%';
+  return '<section class="market-chart-card" aria-label="مخطط ' + esc(chart.title) + '">' +
+    '<div class="market-chart-head"><div class="market-chart-title">📈 ' + esc(chart.title) +
+    ' — ' + esc(chart.rangeLabel) + '</div><span class="market-chart-live">● بيانات حقيقية</span></div>' +
+    '<div class="market-chart-stats">' +
+      '<div class="market-chart-stat"><span>آخر سعر</span><b dir="ltr">' + esc(fmtChartPrice(last)) + '</b></div>' +
+      '<div class="market-chart-stat"><span>التغير</span><b class="' + changeClass + '" dir="ltr">' + esc(changeText) + '</b></div>' +
+      '<div class="market-chart-stat"><span>الأعلى</span><b dir="ltr">' + esc(fmtChartPrice(max)) + '</b></div>' +
+      '<div class="market-chart-stat"><span>الأدنى</span><b dir="ltr">' + esc(fmtChartPrice(min)) + '</b></div>' +
+    '</div>' +
+    '<svg class="market-chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' +
+      esc(chart.title + '، آخر سعر ' + fmtChartPrice(last) + '، التغير ' + changeText) + '">' +
+      '<g color="var(--t-ink100)">' + grid + timeLabels + '</g>' +
+      '<path d="' + area + '" fill="' + color + '" opacity=".14"/>' +
+      '<path d="' + line + '" fill="none" stroke="' + color + '" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<circle cx="' + x(points.length - 1).toFixed(1) + '" cy="' + y(last).toFixed(1) + '" r="6" fill="' + color + '" stroke="var(--t-nav)" stroke-width="3"/>' +
+    '</svg>' +
+    '<div class="market-chart-meta">المصدر: <strong>' + esc(chart.source) + '</strong> · آخر نقطة: ' +
+      esc(chartTimeText(chart.updatedAt, true)) + ' بتوقيت جهازك · ' + points.length + ' نقطة سعرية.<br>' +
+      'الأعلى والأدنى نطاق الفترة المعروضة، وليسا دعمًا ومقاومة مؤكدين ولا توصية تداول.</div>' +
+  '</section>';
+}
+
 /* ===== المحادثة ===== */
 var suggestion = null;
 function renderChat() {
@@ -1922,7 +2122,10 @@ function renderChat() {
         ? '<button type="button" class="listen-btn" data-listen="' + m.id + '" aria-label="اسمع رد JARVIS صوتيًا">' +
           icon("volume", 12) + "اسمع الرد</button>"
         : "";
-      return '<div class="msg ' + m.role + '"><span class="who">' + who + listen + "</span>" + esc(m.text) + "</div>";
+      var body = m.role === "jarvis"
+        ? renderJarvisMarkdown(m.text) + renderMarketChart(m.chart)
+        : '<div class="msg-body" style="white-space:pre-wrap">' + esc(m.text) + '</div>';
+      return '<div class="msg ' + m.role + '"><span class="who">' + who + listen + "</span>" + body + "</div>";
     }).join("") + (mode === "thinking" ? '<p style="margin:0;font-size:.875rem;font-weight:700;color:var(--t-ink300)">JARVIS بيفكر…</p>' : "");
   }
   box.scrollTop = box.scrollHeight;
@@ -2892,7 +3095,8 @@ function jarvisAiRemoteReply(question) {
   });
   var context = "";
   try { if (typeof marketSummary === "string" && marketSummary) context += marketSummary + "\n"; } catch (e) {}
-  context += "قواعد التداول: تجربة ورقية 50 دولارًا، مخاطرة دولار للصفقة، حد خسارة يومي 3 دولارات، صفقة واحدة، لا إشارات مضمونة ولا تنفيذ حقيقي.";
+  context += "قواعد التداول: تجربة ورقية 50 دولارًا، مخاطرة دولار للصفقة، حد خسارة يومي 3 دولارات، صفقة واحدة، لا إشارات مضمونة ولا تنفيذ حقيقي. " +
+    "اعرض الرد بالعربية بتنسيق Markdown نظيف واحترافي: عنوان رئيسي عند الحاجة، خلاصة أولًا، عناوين فرعية، نقاط قصيرة، وجدول عند المقارنة أو الأرقام. لا تستخدم HTML خام.";
   return fetch(jarvisAiProxyUrl.replace(/\/$/, "") + "/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-Jarvis-Code": jarvisAiAccessCode },
@@ -2936,16 +3140,127 @@ if ($("ai-clear")) $("ai-clear").addEventListener("click", function () {
   renderJarvisAiStatus();
   $("ai-settings-msg").textContent = "اتوقف النموذج واتمسح الإعداد من الجهاز. الردود المحلية شغالة.";
 });
+
+/* ===== مخططات السوق الحقيقية داخل المحادثة ===== */
+function jarvisChartRequest(question) {
+  var q = norm(question);
+  var wantsChart = /(مخطط|شارت|رسم بياني|رسم الشارت|chart|graph)/.test(q);
+  if (!wantsChart) return null;
+  var asset = null;
+  if (/(الدهب|الذهب|دهب|ذهب|gold|xau)/.test(q)) {
+    asset = { key: 'XAU', label: 'الدهب XAU/USD', source: 'Standard Bullion' };
+  } else if (/(بيتكوين|bitcoin|btc)/.test(q)) {
+    asset = { key: 'BTC', label: 'بيتكوين BTC/USDT', source: 'Binance Spot' };
+  } else if (/(ايثيريوم|إيثيريوم|ethereum|eth)/.test(q)) {
+    asset = { key: 'ETH', label: 'إيثيريوم ETH/USDT', source: 'Binance Spot' };
+  } else {
+    var symbols = String(question || '').toUpperCase().match(/\b[A-Z][A-Z0-9]{1,9}\b/g) || [];
+    var ignored = { CHART: 1, GRAPH: 1, JARVIS: 1, USD: 1, USDT: 1 };
+    for (var i = 0; i < symbols.length; i++) {
+      if (!ignored[symbols[i]]) {
+        asset = { key: symbols[i], label: symbols[i] + '/USDT', source: 'Binance Spot' };
+        break;
+      }
+    }
+  }
+  if (!asset) asset = { key: 'XAU', label: 'الدهب XAU/USD', source: 'Standard Bullion' };
+  var range = '24h';
+  if (/(اسبوع|أسبوع|٧ ايام|7 ايام|7d|week)/.test(q)) range = '7d';
+  else if (/(شهر|٣٠ يوم|30 يوم|30d|month)/.test(q)) range = '30d';
+  return { asset: asset, range: range };
+}
+function fetchJarvisMarketChart(req) {
+  if (req.asset.key === 'XAU') {
+    return marketFetchJson('https://standardbullion.com/api/v1/market/history?metal=XAU&range=24h')
+      .then(function (data) {
+        var points = (data.points || []).filter(function (pt) {
+          return pt && Number(pt.price) > 0 && !isNaN(new Date(pt.t).getTime());
+        }).map(function (pt) { return { t: pt.t, price: Number(pt.price) }; });
+        if (points.length < 2) throw new Error('gold history unavailable');
+        return {
+          title: req.asset.label, rangeLabel: 'آخر 24 ساعة', points: points,
+          source: data.attribution || 'Data by Standard Bullion',
+          updatedAt: points[points.length - 1].t,
+          requestedRange: req.range
+        };
+      });
+  }
+  var interval = req.range === '7d' ? '1h' : (req.range === '30d' ? '4h' : '15m');
+  var limit = req.range === '7d' ? 168 : (req.range === '30d' ? 180 : 96);
+  var pair = req.asset.key + 'USDT';
+  return marketFetchJson('https://data-api.binance.vision/api/v3/klines?symbol=' +
+      encodeURIComponent(pair) + '&interval=' + interval + '&limit=' + limit)
+    .then(function (rows) {
+      if (!Array.isArray(rows)) throw new Error('crypto history unavailable');
+      var points = rows.filter(function (row) {
+        return Array.isArray(row) && Number(row[4]) > 0 && Number(row[0]) > 0;
+      }).map(function (row) {
+        return { t: new Date(Number(row[0])).toISOString(), price: Number(row[4]) };
+      });
+      if (points.length < 2) throw new Error('crypto history unavailable');
+      var lastRow = rows[rows.length - 1];
+      return {
+        title: req.asset.label,
+        rangeLabel: req.range === '7d' ? 'آخر 7 أيام' : (req.range === '30d' ? 'آخر 30 يومًا' : 'آخر 24 ساعة'),
+        points: points, source: 'Binance Spot',
+        updatedAt: new Date(Number(lastRow[6] || lastRow[0])).toISOString(),
+        requestedRange: req.range
+      };
+    });
+}
+function jarvisChartReply(chart) {
+  var prices = chart.points.map(function (pt) { return Number(pt.price); });
+  var first = prices[0], last = prices[prices.length - 1];
+  var min = Math.min.apply(null, prices), max = Math.max.apply(null, prices);
+  var change = (last / first - 1) * 100;
+  chart.change = change;
+  var trend = change > 0.15 ? 'صاعد خلال الفترة' : (change < -0.15 ? 'هابط خلال الفترة' : 'عرضي تقريبًا خلال الفترة');
+  var rangeNote = chart.requestedRange !== '24h' && chart.rangeLabel === 'آخر 24 ساعة'
+    ? '\n\n> ملحوظة: مصدر الدهب الموثوق المتاح هنا يعرض آخر 24 ساعة، فده النطاق المعروض فعليًا من غير اختراع بيانات أقدم.'
+    : '';
+  return '### مخطط ' + chart.title + ' — ' + chart.rangeLabel + '\n\n' +
+    '**الخلاصة:** الاتجاه ' + trend + '، وآخر سعر **' + fmtChartPrice(last) +
+    '** بتغير **' + (change >= 0 ? '+' : '') + change.toFixed(2) + '%** خلال الفترة.' + rangeNote + '\n\n' +
+    '| المؤشر | القيمة |\n|---|---|\n' +
+    '| آخر سعر | ' + fmtChartPrice(last) + ' |\n' +
+    '| بداية الفترة | ' + fmtChartPrice(first) + ' |\n' +
+    '| أعلى سعر | ' + fmtChartPrice(max) + ' |\n' +
+    '| أدنى سعر | ' + fmtChartPrice(min) + ' |\n' +
+    '| التغير | ' + (change >= 0 ? '+' : '') + change.toFixed(2) + '% |\n\n' +
+    '#### قراءة سريعة\n' +
+    '- الرسم مبني على **' + chart.points.length + ' نقطة سعرية حقيقية** من ' + chart.source + '.\n' +
+    '- الأعلى والأدنى هما نطاق الفترة، ومش تأكيدًا لدعم أو مقاومة فنية.\n' +
+    '- آخر نقطة عند **' + chartTimeText(chart.updatedAt, true) + '** بتوقيت جهازك.\n\n' +
+    '#### إدارة المخاطرة\n' +
+    '- ده عرض ومتابعة، **مش إشارة دخول مضمونة** ولا تنفيذ حقيقي.\n' +
+    '- قواعدك ثابتة: مخاطرة **$1** للصفقة، حد خسارة يومي **$3**، وصفقة واحدة في المرة.';
+}
+
 function askJarvis(question) {
   messages.push({ id: nextId++, role: "user", text: question });
   suggestion = null; renderSuggestion();
   setMode("thinking"); renderChat();
   var localRes = jarvisAnswer(question);
   function finish(res) {
-    messages.push({ id: nextId++, role: "jarvis", text: res.reply });
+    messages.push({ id: nextId++, role: "jarvis", text: res.reply, chart: res.chart || null });
     suggestion = res.action && res.action !== "none" ? res : null;
     setMode("idle"); renderChat(); renderSuggestion();
     speakText(res.reply);
+  }
+  var chartReq = jarvisChartRequest(question);
+  if (chartReq) {
+    fetchJarvisMarketChart(chartReq).then(function (chart) {
+      finish({ reply: jarvisChartReply(chart), chart: chart, action: "none" });
+    }).catch(function () {
+      finish({
+        reply: '### المخطط مش متاح لحظيًا\n\n' +
+          'مش قادر أوصل لبيانات **' + chartReq.asset.label + '** التاريخية من المصدر دلوقتي، ' +
+          'فمش هرسم أرقام مؤلفة.\n\n- اتأكد من النت.\n- دوس «حدّث الأسعار» في خريطة التداول.\n' +
+          '- جرّب تطلب «مخطط الدهب» تاني بعد لحظات.',
+        action: "none"
+      });
+    });
+    return;
   }
   if (!jarvisAiShouldUseRemote(question, localRes)) {
     setTimeout(function () { finish(localRes); }, 350);
