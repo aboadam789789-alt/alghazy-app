@@ -856,9 +856,9 @@ input[type="number"]:focus,input[type="date"]:focus,input[type="time"]:focus{bor
       </header>
       <details id="ai-settings" style="margin:.5rem 0;border:1px solid color-mix(in srgb,var(--t-cyan) 35%,transparent);border-radius:.75rem;padding:.625rem .75rem">
         <summary style="cursor:pointer;font-weight:900;color:var(--t-cyan)">🤖 النموذج الذكي الآمن <span class="small dim" id="ai-status">غير مفعّل — الردود المحلية شغالة</span></summary>
-        <p class="small dim" style="margin:.5rem 0">اربط خادمك الوسيط (Cloudflare Worker) عشان JARVIS يجاوب بحرية أكتر. مفتاح النموذج يفضل سرًا عند الخادم، وممنوع تحطه هنا أو في الشات. اللي بيتحط هنا رابط الوسيط وكود دخولك الشخصي بس.</p>
+        <p class="small dim" style="margin:.5rem 0">اربط خادمك الوسيط (Cloudflare Worker) عشان JARVIS يجاوب بحرية أكتر. مفتاح النموذج يفضل سرًا عند الخادم، وممنوع تحطه هنا أو في الشات. رابط الوسيط محطوط جاهز، واللي بيتحط هنا كود دخولك الشخصي بس.</p>
         <div style="display:grid;gap:.5rem">
-          <input type="url" id="ai-proxy-url" dir="ltr" placeholder="https://jarvis-mohamed-ai....workers.dev" autocomplete="off" aria-label="رابط الخادم الوسيط" />
+          <input type="url" id="ai-proxy-url" dir="ltr" value="https://jarvis-mohamed-ai.mohamed-jarvis.workers.dev" placeholder="https://jarvis-mohamed-ai.mohamed-jarvis.workers.dev" autocomplete="off" aria-label="رابط الخادم الوسيط" />
           <input type="password" id="ai-access-code" placeholder="كود دخولك الشخصي للوسيط" autocomplete="current-password" aria-label="كود دخول الوسيط" />
           <label class="small" style="display:flex;gap:.4rem;align-items:center"><input type="checkbox" id="ai-remember" /> افتكر الرابط والكود على الجهاز ده بس</label>
           <div style="display:flex;gap:.5rem;flex-wrap:wrap">
@@ -2855,7 +2855,7 @@ function jarvisAnswer(raw) {
 /* ===== النموذج الذكي عبر خادم وسيط آمن =====
    لا يوجد أي مفتاح نموذج في الصفحة. الرابط وكود الدخول الشخصي يدخلهما محمد،
    ويبقيان في ذاكرة الجلسة إلا إذا اختار صراحة تذكرهما على جهازه. */
-var jarvisAiProxyUrl = "";
+var jarvisAiProxyUrl = "https://jarvis-mohamed-ai.mohamed-jarvis.workers.dev";
 var jarvisAiAccessCode = "";
 try {
   var savedAi = JSON.parse(localStorage.getItem("jarvisAiProxyV1") || "null");
