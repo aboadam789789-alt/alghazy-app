@@ -590,6 +590,17 @@ input[type="number"]:focus,input[type="date"]:focus,input[type="time"]:focus{bor
 .mkt-tools input{flex:1 1 7rem;min-width:6rem;text-transform:uppercase}
 .mkt-tools input[type="number"]{flex:1 1 6rem;min-width:5.5rem;text-transform:none}
 .backup-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem;align-items:center}
+.trade-skills{margin-bottom:.75rem}.trade-grid{display:grid;gap:1rem;margin-top:.75rem}@media(min-width:900px){.trade-grid{grid-template-columns:1.15fr .85fr}.trade-grid .wide{grid-column:1/-1}}
+.trade-card{border:1px solid color-mix(in srgb,var(--t-cyan) 22%,transparent);background:color-mix(in srgb,var(--t-row) 38%,transparent);border-radius:.75rem;padding:.875rem}
+.trade-card h3{margin:0 0 .625rem;color:var(--t-ink50);font-size:1rem}.trade-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.trade-fields label{display:flex;flex-direction:column;gap:.25rem;font-size:.78rem;font-weight:800;color:var(--t-ink100)}
+.trade-fields input,.trade-fields select,.trade-fields textarea{width:100%;min-width:0}.trade-fields .full{grid-column:1/-1}.trade-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.625rem}.trade-result{margin-top:.75rem;border-radius:.625rem;padding:.75rem;background:color-mix(in srgb,var(--t-emerald) 9%,transparent);border:1px solid color-mix(in srgb,var(--t-emerald) 35%,transparent);line-height:1.9;color:var(--t-ink100);font-size:.9rem}
+.trade-result.warn{background:color-mix(in srgb,var(--t-amber) 10%,transparent);border-color:color-mix(in srgb,var(--t-amber) 45%,transparent)}.trade-result.bad{background:color-mix(in srgb,var(--t-red) 10%,transparent);border-color:color-mix(in srgb,var(--t-red) 45%,transparent)}
+.trade-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.625rem}@media(min-width:640px){.trade-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.trade-stat{border:1px solid color-mix(in srgb,var(--t-cyan) 20%,transparent);border-radius:.625rem;padding:.625rem;text-align:center}.trade-stat b{display:block;color:var(--t-ink50);font-size:1.05rem}.trade-stat span{font-size:.75rem;color:var(--dim)}
+.check-groups{display:grid;gap:.75rem}@media(min-width:760px){.check-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}.check-group h4{margin:0 0 .4rem;color:var(--t-ink50)}
+.check-item{display:flex;gap:.5rem;align-items:flex-start;padding:.4rem 0;color:var(--t-ink100);font-size:.88rem;line-height:1.6}.check-item input{margin-top:.25rem;width:1.1rem;height:1.1rem;flex:0 0 auto}
+.trade-list{list-style:none;margin:.75rem 0 0;padding:0;display:flex;flex-direction:column;gap:.5rem}.trade-item{display:flex;gap:.625rem;align-items:flex-start;border:1px solid color-mix(in srgb,var(--t-cyan) 18%,transparent);border-radius:.625rem;padding:.625rem .75rem;background:color-mix(in srgb,var(--t-row) 35%,transparent)}
+.trade-item .grow{flex:1;min-width:0}.trade-item b{color:var(--t-ink50)}.trade-meta{font-size:.8rem;color:var(--dim);line-height:1.7;overflow-wrap:anywhere}.trade-pos{color:var(--t-emerald-light);font-weight:900}.trade-neg{color:var(--t-red-light);font-weight:900}.trade-alert-hit{border-color:color-mix(in srgb,var(--t-amber) 65%,transparent)!important;background:color-mix(in srgb,var(--t-amber) 12%,transparent)!important}
 </style>
 </head>
 <body>
@@ -677,7 +688,7 @@ input[type="number"]:focus,input[type="date"]:focus,input[type="time"]:focus{bor
           <li><button type="button" class="side-btn" data-goto="jarvis-approvals" data-nav="jarvis-approvals"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg>الاعتمادات</button></li>
           <li><button type="button" class="side-btn" data-goto="jarvis-priorities" data-nav="jarvis-priorities"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>الأولويات</button></li>
           <li><button type="button" class="side-btn" data-goto="jarvis-ghazy" data-nav="jarvis-ghazy"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/></svg>الغازي وERP</button></li>
-          <li><button type="button" class="side-btn" data-goto="jarvis-trading" data-nav="jarvis-trading"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>التداول</button></li>
+          <li><button type="button" class="side-btn" data-goto="jarvis-trading-skills" data-nav="jarvis-trading-skills"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>مهارات التداول</button></li>
           <li><button type="button" class="side-btn" data-goto="jarvis-finance" data-nav="jarvis-finance"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>المالية</button></li>
           <li><button type="button" class="side-btn" data-goto="jarvis-schedule" data-nav="jarvis-schedule"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>المواعيد</button></li>
           <li><button type="button" class="side-btn" data-goto="jarvis-workshops" data-nav="jarvis-workshops"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/></svg>مواقع الورش</button></li>
@@ -857,6 +868,10 @@ input[type="number"]:focus,input[type="date"]:focus,input[type="time"]:focus{bor
 <button type="button" class="chip quick" data-q="حلل مصروفاتي" style="border-color:color-mix(in srgb,var(--t-amber) 46.7%,transparent);background:linear-gradient(140deg,color-mix(in srgb,var(--t-amber) 18%,transparent),color-mix(in srgb,var(--t-amber) 7.1%,transparent))">حلل مصروفاتي</button>
 <button type="button" class="chip quick" data-q="نصيحة تركيز" style="border-color:color-mix(in srgb,var(--t-fuchsia) 46.7%,transparent);background:linear-gradient(140deg,color-mix(in srgb,var(--t-fuchsia) 18%,transparent),color-mix(in srgb,var(--t-fuchsia) 7.1%,transparent))">نصيحة تركيز</button>
 <button type="button" class="chip quick" data-q="حوّل ٥ كم لميل" style="border-color:color-mix(in srgb,var(--t-blue) 46.7%,transparent);background:linear-gradient(140deg,color-mix(in srgb,var(--t-blue) 18%,transparent),color-mix(in srgb,var(--t-blue) 7.1%,transparent))">حوّل ٥ كم لميل</button>
+<button type="button" class="chip quick" data-q="مهارات التداول">مهارات التداول</button>
+<button type="button" class="chip quick" data-q="احسب حجم صفقة شراء دخول 3700 وقف 3680 هدف 3740 مخاطرة 1">احسب حجم صفقة</button>
+<button type="button" class="chip quick" data-q="قائمة فحص ICT وSMC">قائمة فحص التداول</button>
+<button type="button" class="chip quick" data-q="قواعد تجربة 50 دولار">قواعد تجربة 50$</button>
       </div>
 
       <div class="chat-box" id="chat-box" aria-live="polite"></div>
@@ -931,6 +946,84 @@ input[type="number"]:focus,input[type="date"]:focus,input[type="time"]:focus{bor
           <button type="button" class="btn" id="close-draft" style="font-size:.875rem;padding:.375rem .75rem">اقفل</button>
         </div>
       </div>
+  </section>
+
+  <!-- مهارات التداول الآمنة -->
+  <section class="panel trade-skills" id="jarvis-trading-skills" style="--pa:var(--t-green);--pa2:var(--t-amber)">
+    <header>
+      <h2><span class="hex hicon" style="background:linear-gradient(140deg,color-mix(in srgb,var(--t-green) 33.3%,transparent),color-mix(in srgb,var(--t-amber) 33.3%,transparent));color:var(--t-green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></span>مهارات التداول</h2>
+      <span class="badge b-green">ورقي وآمن — بدون تنفيذ حقيقي</span>
+    </header>
+    <p class="small dim" style="margin:.25rem 0 0;line-height:1.8">حاسبة مخاطرة وحجم صفقة، تنبيهات دعم ومقاومة من الأسعار الحية، قائمة فحص كلاسيكي/ICT/SMC، وسجل صفقات ورقية. دي أدوات حساب ومراجعة بس، مش إشارات مضمونة ولا تنفيذ حقيقي.</p>
+    <div class="trade-stats" id="trade-rule-stats" aria-live="polite"></div>
+    <div class="trade-grid">
+      <div class="trade-card">
+        <h3>حاسبة حجم الصفقة والمخاطرة</h3>
+        <form class="trade-fields" id="trade-calc-form">
+          <label>الأصل<select id="tc-asset"><option value="XAU">الدهب XAU</option><option value="BTC">بيتكوين BTC</option><option value="ETH">إيثيريوم ETH</option><option value="CUSTOM">أصل آخر</option></select></label>
+          <label>الاتجاه<select id="tc-side"><option value="long">شراء Long</option><option value="short">بيع Short</option></select></label>
+          <label>رصيد التجربة $<input type="number" id="tc-balance" value="50" min="0" step="any" inputmode="decimal"></label>
+          <label>المخاطرة $<input type="number" id="tc-risk" value="1" min="0" step="any" inputmode="decimal"></label>
+          <label>سعر الدخول<input type="number" id="tc-entry" min="0" step="any" inputmode="decimal" placeholder="مثال: 3700"></label>
+          <label>وقف الخسارة<input type="number" id="tc-stop" min="0" step="any" inputmode="decimal" placeholder="مثال: 3680"></label>
+          <label>الهدف<input type="number" id="tc-target" min="0" step="any" inputmode="decimal" placeholder="مثال: 3740"></label>
+          <label>سعر خروج/حالي اختياري<input type="number" id="tc-exit" min="0" step="any" inputmode="decimal" placeholder="لحساب الربح/الخسارة"></label>
+          <label>الرافعة<input type="number" id="tc-lev" value="5" min="1" step="any" inputmode="decimal"></label>
+          <label class="check-item" style="align-self:end"><input type="checkbox" id="tc-open" checked><span>عندي صفقة ورقية مفتوحة بالفعل</span></label>
+          <div class="trade-actions full">
+            <button type="button" class="btn" id="tc-live">استخدم السعر الحي للدخول</button>
+            <button type="submit" class="btn" style="background:var(--t-emerald);color:var(--t-on-emerald);border:0;font-weight:900">احسب الحجم والمخاطرة</button>
+            <button type="button" class="btn" id="tc-to-journal">انقلها لسجل الورقي</button>
+          </div>
+        </form>
+        <div class="trade-result" id="tc-result" aria-live="polite">اكتب الدخول والوقف والهدف، أو دوس «استخدم السعر الحي للدخول». القاعدة الافتراضية: رصيد 50$، مخاطرة 1$، حد خسارة يومي 3$، صفقة واحدة.</div>
+      </div>
+
+      <div class="trade-card">
+        <h3>تنبيهات الدعم والمقاومة</h3>
+        <form class="trade-fields" id="trade-alert-form">
+          <label>الأصل<select id="ta-asset"><option value="XAU">الدهب XAU</option><option value="BTC">بيتكوين BTC</option><option value="ETH">إيثيريوم ETH</option></select></label>
+          <label>قرب التنبيه %<input type="number" id="ta-band" value="0.5" min="0.01" step="any" inputmode="decimal"></label>
+          <label>الدعم<input type="number" id="ta-support" min="0" step="any" inputmode="decimal" placeholder="سعر الدعم"></label>
+          <label>المقاومة<input type="number" id="ta-resistance" min="0" step="any" inputmode="decimal" placeholder="سعر المقاومة"></label>
+          <div class="trade-actions full">
+            <button type="button" class="btn" id="ta-from-live">املأ من أدنى/أعلى 24 ساعة</button>
+            <button type="submit" class="btn" style="background:var(--t-amber);color:var(--t-on-accent);border:0;font-weight:900">ضيف التنبيه</button>
+            <button type="button" class="btn" id="ta-notify">فعّل إشعارات المتصفح</button>
+          </div>
+        </form>
+        <p class="small dim" style="line-height:1.7;margin:.625rem 0 0">التنبيه بيتراجع مع تحديث الأسعار الحية كل دقيقة طول ما الصفحة مفتوحة. أدنى/أعلى 24 ساعة نطاق سعري، مش دعم ومقاومة فنيين مؤكدين.</p>
+        <ul class="trade-list" id="trade-alert-list"></ul>
+      </div>
+
+      <div class="trade-card wide">
+        <h3>قائمة فحص قبل الدخول — كلاسيكي / ICT / SMC</h3>
+        <div class="check-groups" id="trade-checklist"></div>
+        <div class="trade-actions">
+          <button type="button" class="btn" id="trade-check-reset">صفّر قائمة الفحص</button>
+          <span class="small dim" id="trade-check-score" aria-live="polite"></span>
+        </div>
+        <div class="trade-result warn" id="trade-check-verdict" aria-live="polite"></div>
+      </div>
+
+      <div class="trade-card wide">
+        <h3>سجل ملاحظات الصفقات الورقية</h3>
+        <form class="trade-fields" id="trade-journal-form">
+          <label>الأصل<input type="text" id="tj-asset" value="XAU" maxlength="12" dir="ltr" style="text-align:left"></label>
+          <label>الاتجاه<select id="tj-side"><option value="long">شراء Long</option><option value="short">بيع Short</option></select></label>
+          <label>الدخول<input type="number" id="tj-entry" min="0" step="any" inputmode="decimal"></label>
+          <label>الخروج<input type="number" id="tj-exit" min="0" step="any" inputmode="decimal" placeholder="اتركه فاضي لو مفتوحة"></label>
+          <label>الوقف<input type="number" id="tj-stop" min="0" step="any" inputmode="decimal"></label>
+          <label>الهدف<input type="number" id="tj-target" min="0" step="any" inputmode="decimal"></label>
+          <label>الحجم بالوحدات<input type="number" id="tj-units" min="0" step="any" inputmode="decimal" placeholder="أونصة أو عملة"></label>
+          <label>الحالة<select id="tj-status"><option value="open">مفتوحة</option><option value="closed">مقفولة</option></select></label>
+          <label class="full">ملاحظة المراجعة<textarea id="tj-note" rows="2" maxlength="300" placeholder="سبب الدخول، إيه اللي اشتغل، وإيه اللي هتغيّره؟"></textarea></label>
+          <div class="trade-actions full"><button type="submit" class="btn" style="background:var(--t-green);color:var(--t-on-accent);border:0;font-weight:900">سجّل الصفقة الورقية</button></div>
+        </form>
+        <div class="trade-stats" id="trade-journal-stats"></div>
+        <ul class="trade-list" id="trade-journal-list"></ul>
+      </div>
+    </div>
   </section>
 
   <div class="grid12">
@@ -1318,7 +1411,7 @@ input[type="number"]:focus,input[type="date"]:focus,input[type="time"]:focus{bor
         <input type="file" id="backup-import" accept="application/json,.json" hidden />
         <span class="small dim" id="backup-msg" aria-live="polite"></span>
       </div>
-      <p class="small dim" style="margin:.5rem 0 0;line-height:1.7">في نسخة الرابط دي أهدافك ومصروفاتك ومواعيدك وأولوياتك وعاداتك وعدّاد تركيزك وطقسك وأسعارك والثيم في الجلسة الحالية بس ومش بتتحفظ بعد قفل الصفحة — صدّر النسخة الاحتياطية JSON واستوردها لما ترجع عشان ما تضيعش.</p>
+      <p class="small dim" style="margin:.5rem 0 0;line-height:1.7">في نسخة الرابط دي أهدافك ومصروفاتك ومواعيدك وأولوياتك وعاداتك وعدّاد تركيزك وطقسك وأسعارك ومهارات تداولك والثيم في الجلسة الحالية بس ومش بتتحفظ بعد قفل الصفحة — صدّر النسخة الاحتياطية JSON واستوردها لما ترجع عشان ما تضيعش.</p>
     </section>
 
     <section class="panel c5" id="jarvis-schedule" style="--pa:var(--t-violet);--pa2:var(--t-sky)">
@@ -2113,6 +2206,7 @@ function smartHelpText() {
       "• الاعتمادات والغازي وERP وصفقة البوت ومواقع الورش من بيانات اللوحة المؤرخة\n" +
       "• ضيف أولوية … / ضيف مصروف ٥٠ أكل / مصروفاتي / حلل مصروفاتي / مواعيدي\n" +
       "• نصيحة تركيز أو عادات أو توفير أو تنظيم وقت\n" +
+      "• مهارات التداول / احسب حجم صفقة دخول 3700 وقف 3680 هدف 3740 مخاطرة 1 / قائمة فحص ICT وSMC / سجل صفقاتي الورقية\n" +
       "• احسب خصم ٢٠٪ من ٥٠٠ / حوّل ٥ كم لميل / متوسط ١٠ و٢٠ و٣٠\n" +
       "• الساعة كام / بكره إيه / فاضل كام يوم على ١/١/٢٠٢٧\n" +
       "• إزاي أثبت التطبيق؟ / بياناتي بتتحفظ فين؟ / إزاي أعمل نسخة احتياطية؟\n" +
@@ -2131,7 +2225,7 @@ function smartHelpText() {
 }
 function jarvisSmartFallback() {
   return "مش متأكد إني فهمت قصدك، ومش هخترع إجابة. أنا مساعد محلي داخل اللوحة، مش Muse الكامل ومش ببحث في الإنترنت.\n" +
-    "جرّب صياغة أوضح زي: «نظم يومي»، «حلل مصروفاتي»، «نصيحة تركيز»، «احسب خصم ٢٠٪ من ٥٠٠»، «حوّل ٥ كم لميل»، أو «إزاي أثبت التطبيق؟». وقول «مساعدة» لكل اللي أقدر أعمله.";
+    "جرّب صياغة أوضح زي: «نظم يومي»، «حلل مصروفاتي»، «نصيحة تركيز»، «احسب خصم ٢٠٪ من ٥٠٠»، «حوّل ٥ كم لميل»، «مهارات التداول»، أو «إزاي أثبت التطبيق؟». وقول «مساعدة» لكل اللي أقدر أعمله.";
 }
 function smartConversion(n) {
   var units = [
@@ -2541,6 +2635,10 @@ function jarvisSmartAnswer(raw) {
   if (JARVIS_BOARD_KIND === "private" &&
       smartHas(n, ["ملخص يومي", "ملخصي", "اخباري", "وضعي النهارده", "يومي عامل"])) {
     return smartPrivateSummary();
+  }
+  if (window.jarvisTradingSkills && window.jarvisTradingSkills.answer) {
+    var tradeReply = window.jarvisTradingSkills.answer(text, n);
+    if (tradeReply) return tradeReply;
   }
   var calc = smartCalculation(text, n);
   if (calc) return calc;
@@ -4060,6 +4158,401 @@ document.addEventListener("submit", function (e) {
   else finError("اكتب مبلغ تزوده على الهدف.");
 });
 
+/* ===== مهارات التداول الآمنة: حساب ومراجعة ورقية فقط ===== */
+var tradeState = { alerts: [], journal: [], checks: {}, nextId: 1 };
+var TRADE_CHECKS = [
+  { group: "كلاسيكي", items: ["اتجاه الفريم الأكبر واضح ومش ضد الصفقة", "الدخول عند دعم/مقاومة أو منطقة سعرية واضحة", "في تأكيد شمعة أو كسر وإعادة اختبار", "مفيش خبر عالي التأثير قريب يبوّظ الخطة"] },
+  { group: "ICT", items: ["حصل سحب سيولة أو السوق رايح لسيولة واضحة", "في BOS أو MSS/CHoCH مؤكد", "الدخول من FVG أو Order Block صالح", "السعر في Premium/Discount مناسب ووقت Killzone مقبول"] },
+  { group: "SMC", items: ["منطقة POI واضحة ومش مطاردة للسعر", "في Inducement أو Imbalance يدعم الفكرة", "نقطة الإبطال محددة قبل الدخول", "الهدف عند سيولة أو منطقة منطقية"] },
+  { group: "إدارة المخاطرة", items: ["الوقف محدد والحجم محسوب على مخاطرة 1$ أو أقل", "العائد للمخاطرة مقبول قبل الدخول", "مفيش صفقة ورقية مفتوحة تانية", "حد الخسارة اليومي 3$ لسه ما اتكسرش ومفيش انتقام من السوق"] }
+];
+function tradeNum(id) { var el = $(id); var v = el ? parseFloat(el.value) : NaN; return isFinite(v) ? v : NaN; }
+function tradeFmt(v, digits) {
+  if (!isFinite(v)) return "—";
+  return Number(v).toLocaleString("en-US", { minimumFractionDigits: digits == null ? 2 : digits, maximumFractionDigits: digits == null ? 2 : digits });
+}
+function tradeMoney(v) { return (v < 0 ? "-$" : "$") + tradeFmt(Math.abs(v), 2); }
+function tradeLiveAsset(key) {
+  if (typeof marketAssets === "undefined") return null;
+  return marketAssets.filter(function (a) { return a.key === key; })[0] || null;
+}
+function tradeJournalPnl(j) {
+  if (!j || !(Number(j.entry) > 0) || !(Number(j.exit) > 0) || !(Number(j.units) > 0)) return null;
+  return (j.side === "short" ? -1 : 1) * (Number(j.exit) - Number(j.entry)) * Number(j.units);
+}
+function tradeJournalR(j) {
+  var pnl = tradeJournalPnl(j);
+  if (pnl == null || !(Number(j.stop) > 0) || !(Number(j.units) > 0)) return null;
+  var risk = Math.abs(Number(j.entry) - Number(j.stop)) * Number(j.units);
+  return risk > 0 ? pnl / risk : null;
+}
+function tradeDailyPnl() {
+  var today = todayISO();
+  return tradeState.journal.filter(function (j) { return j.status === "closed" && j.date === today; })
+    .reduce(function (sum, j) { var p = tradeJournalPnl(j); return sum + (p == null ? 0 : p); }, 0);
+}
+function tradeOpenCount() { return tradeState.journal.filter(function (j) { return j.status === "open"; }).length; }
+function renderTradeRules() {
+  var balance = tradeNum("tc-balance"); if (!(balance > 0)) balance = 50;
+  var risk = tradeNum("tc-risk"); if (!(risk > 0)) risk = 1;
+  var daily = tradeDailyPnl();
+  var remaining = Math.max(0, 3 + Math.min(0, daily));
+  var open = tradeOpenCount() + (($("tc-open") && $("tc-open").checked) ? 1 : 0);
+  $("trade-rule-stats").innerHTML =
+    '<div class="trade-stat"><b dir="ltr">' + tradeMoney(balance) + '</b><span>رصيد التجربة الورقية</span></div>' +
+    '<div class="trade-stat"><b dir="ltr">' + tradeMoney(risk) + ' · ' + tradeFmt(balance ? risk / balance * 100 : 0, 1) + '%</b><span>مخاطرة الصفقة</span></div>' +
+    '<div class="trade-stat"><b dir="ltr" class="' + (daily < 0 ? "trade-neg" : "trade-pos") + '">' + tradeMoney(daily) + '</b><span>نتيجة ورقية مقفولة النهارده</span></div>' +
+    '<div class="trade-stat"><b dir="ltr">' + tradeMoney(remaining) + ' · ' + open + ' مفتوحة</b><span>باقي حد الخسارة اليومي 3$</span></div>';
+}
+function calcTradePlan(o) {
+  var errors = [], warnings = [];
+  if (!(o.balance > 0)) errors.push("اكتب رصيد تجربة أكبر من صفر.");
+  if (!(o.risk > 0)) errors.push("اكتب مخاطرة أكبر من صفر.");
+  if (!(o.entry > 0) || !(o.stop > 0)) errors.push("اكتب سعر دخول ووقف صحيحين.");
+  if (errors.length) return { errors: errors, warnings: warnings };
+  if (o.side === "long" && o.stop >= o.entry) errors.push("في الشراء الوقف لازم يكون تحت الدخول.");
+  if (o.side === "short" && o.stop <= o.entry) errors.push("في البيع الوقف لازم يكون فوق الدخول.");
+  if (o.target > 0 && o.side === "long" && o.target <= o.entry) errors.push("هدف الشراء لازم يكون فوق الدخول.");
+  if (o.target > 0 && o.side === "short" && o.target >= o.entry) errors.push("هدف البيع لازم يكون تحت الدخول.");
+  if (errors.length) return { errors: errors, warnings: warnings };
+  var distance = Math.abs(o.entry - o.stop);
+  var units = o.risk / distance;
+  var notional = units * o.entry;
+  var leverage = o.leverage > 0 ? o.leverage : 1;
+  var margin = notional / leverage;
+  var rr = o.target > 0 ? Math.abs(o.target - o.entry) / distance : null;
+  var potential = rr == null ? null : o.risk * rr;
+  var exitPnl = o.exit > 0 ? (o.side === "short" ? -1 : 1) * (o.exit - o.entry) * units : null;
+  if (o.risk > 1) warnings.push("المخاطرة أكبر من قاعدة التجربة 1$ للصفقة.");
+  if (o.risk / o.balance * 100 > 2) warnings.push("المخاطرة أكبر من 2% من الرصيد.");
+  if (rr != null && rr < 1) warnings.push("العائد للمخاطرة أقل من 1R، فالصفقة ضعيفة حسابيًا قبل الرسوم والانزلاق.");
+  if (margin > o.balance) warnings.push("الهامش المطلوب أكبر من رصيد التجربة عند الرافعة دي.");
+  if (leverage > 10) warnings.push("رافعة أعلى من 10x خطيرة على حساب صغير، حتى لو المخاطرة محسوبة.");
+  if (o.openAlready) warnings.push("قاعدة التجربة صفقة واحدة: في صفقة ورقية مفتوحة، فدي مراجعة حسابية بس لحد ما تقفل.");
+  if (tradeDailyPnl() <= -3) warnings.push("حد الخسارة اليومي 3$ اتكسر في السجل الورقي النهارده: وقف تداول لليوم.");
+  return { errors: [], warnings: warnings, distance: distance, units: units, notional: notional, margin: margin,
+    rr: rr, potential: potential, exitPnl: exitPnl, exitR: exitPnl == null ? null : exitPnl / o.risk,
+    riskPct: o.risk / o.balance * 100 };
+}
+function tradeCalcFromForm() {
+  var asset = $("tc-asset").value;
+  var exit = tradeNum("tc-exit");
+  var live = tradeLiveAsset(asset);
+  var exitIsLive = false;
+  if (!(exit > 0) && live && live.price > 0) { exit = live.price; exitIsLive = true; }
+  var o = { asset: asset, side: $("tc-side").value, balance: tradeNum("tc-balance"), risk: tradeNum("tc-risk"),
+    entry: tradeNum("tc-entry"), stop: tradeNum("tc-stop"), target: tradeNum("tc-target"), exit: exit,
+    leverage: tradeNum("tc-lev"), openAlready: $("tc-open").checked || tradeOpenCount() > 0 };
+  return { input: o, result: calcTradePlan(o), exitIsLive: exitIsLive };
+}
+function renderTradeCalc() {
+  var box = $("tc-result"); if (!box) return null;
+  var pack = tradeCalcFromForm(), o = pack.input, r = pack.result;
+  renderTradeRules();
+  if (r.errors.length) {
+    box.className = "trade-result bad";
+    box.textContent = r.errors.join(" ");
+    return pack;
+  }
+  var unitLabel = o.asset === "XAU" ? "أونصة" : o.asset === "CUSTOM" ? "وحدة" : "عملة";
+  var lines = [
+    "الحجم المناسب لمخاطرة " + tradeMoney(o.risk) + ": <b dir=\"ltr\">" + tradeFmt(r.units, r.units < 1 ? 6 : 4) + "</b> " + unitLabel +
+      (o.asset === "XAU" ? " (حوالي <span dir=\"ltr\">" + tradeFmt(r.units / 100, 4) + "</span> لوت قياسي 100 أونصة، حسب تعريف الوسيط)" : ""),
+    "مسافة الوقف: <span dir=\"ltr\">" + tradeFmt(r.distance, 4) + "</span> · المخاطرة: <span dir=\"ltr\">" + tradeFmt(r.riskPct, 2) + "%</span> من الرصيد",
+    "قيمة الصفقة الاسمية: <span dir=\"ltr\">" + tradeMoney(r.notional) + "</span> · الهامش التقريبي: <span dir=\"ltr\">" + tradeMoney(r.margin) + "</span>"
+  ];
+  if (r.rr != null) lines.push("العائد للمخاطرة: <b dir=\"ltr\">" + tradeFmt(r.rr, 2) + "R</b> · الربح المحتمل عند الهدف قبل الرسوم: <span dir=\"ltr\">" + tradeMoney(r.potential) + "</span> · الخسارة عند الوقف قبل الرسوم والانزلاق: <span dir=\"ltr\">" + tradeMoney(-o.risk) + "</span>");
+  if (r.exitPnl != null) lines.push((pack.exitIsLive ? "الربح/الخسارة التقديرية بالسعر الحي الحالي" : "الربح/الخسارة عند سعر الخروج") +
+    ": <b dir=\"ltr\" class=\"" + (r.exitPnl < 0 ? "trade-neg" : "trade-pos") + "\">" + tradeMoney(r.exitPnl) + "</b> (<span dir=\"ltr\">" + tradeFmt(r.exitR, 2) + "R</span>) قبل الرسوم والتمويل والانزلاق.");
+  if (r.warnings.length) lines.push("<b>تنبيهات:</b> " + r.warnings.map(esc).join(" "));
+  lines.push("دي حسابات ورقية للمراجعة، مش إشارة دخول ولا تنفيذ حقيقي.");
+  box.className = "trade-result" + (r.warnings.length ? " warn" : "");
+  box.innerHTML = lines.join("<br>");
+  return pack;
+}
+function renderTradeChecklist() {
+  var wrap = $("trade-checklist"); if (!wrap) return;
+  wrap.innerHTML = TRADE_CHECKS.map(function (g, gi) {
+    return '<div class="check-group"><h4>' + esc(g.group) + '</h4>' + g.items.map(function (item, ii) {
+      var key = gi + ":" + ii;
+      return '<label class="check-item"><input type="checkbox" data-trade-check="' + key + '"' +
+        (tradeState.checks[key] ? " checked" : "") + '><span>' + esc(item) + '</span></label>';
+    }).join("") + '</div>';
+  }).join("");
+  var total = TRADE_CHECKS.reduce(function (n, g) { return n + g.items.length; }, 0);
+  var done = Object.keys(tradeState.checks).filter(function (k) { return tradeState.checks[k]; }).length;
+  var riskDone = TRADE_CHECKS[3].items.every(function (_, ii) { return tradeState.checks["3:" + ii]; });
+  $("trade-check-score").textContent = "اكتمل " + done + " من " + total + " بند";
+  var verdict = $("trade-check-verdict");
+  if (!riskDone) {
+    verdict.className = "trade-result bad";
+    verdict.textContent = "وقف: بنود إدارة المخاطرة لسه ناقصة. ما تدخلش حتى ورقيًا قبل الوقف والحجم وحد اليوم وصفقة واحدة.";
+  } else if (done === total) {
+    verdict.className = "trade-result";
+    verdict.textContent = "القائمة كاملة: الصفقة جاهزة للمراجعة الورقية فقط. ده مش ضمان ولا إشارة، والقرار النهائي بعد مراجعة الشارت والأخبار بنفسك.";
+  } else {
+    verdict.className = "trade-result warn";
+    verdict.textContent = "المخاطرة جاهزة، لكن لسه في بنود تحليل ناقصة. كمّل القائمة أو اعتبر غياب التأكيد سبب كافي للانتظار.";
+  }
+}
+function tradeAlertStatus(a) {
+  var live = tradeLiveAsset(a.asset);
+  if (!live || !(live.price > 0)) return { text: "مستني السعر الحي", hit: false, price: null };
+  var hits = [], nearest = [];
+  [["الدعم", a.support], ["المقاومة", a.resistance]].forEach(function (pair) {
+    if (!(pair[1] > 0)) return;
+    var dist = Math.abs(live.price - pair[1]) / pair[1] * 100;
+    nearest.push(pair[0] + " " + fmtPrice(pair[1]) + " (بعد " + tradeFmt(dist, 2) + "%)");
+    if (dist <= a.band) hits.push(pair[0]);
+  });
+  return { price: live.price, hit: hits.length > 0,
+    text: hits.length ? "وصل قرب " + hits.join(" و") + " — راجع الشارت والخطة، مش دخول تلقائي"
+      : "السعر الحالي " + fmtPrice(live.price) + " · " + nearest.join(" · ") };
+}
+function renderTradeAlerts(allowNotify) {
+  var list = $("trade-alert-list"); if (!list) return;
+  if (!tradeState.alerts.length) {
+    list.innerHTML = '<li class="trade-item"><div class="grow"><b>مفيش تنبيهات دعم ومقاومة لسه</b><div class="trade-meta">اكتب مستوياتك بنفسك أو املأها من أدنى/أعلى 24 ساعة.</div></div></li>';
+    return;
+  }
+  list.innerHTML = tradeState.alerts.map(function (a) {
+    var st = tradeAlertStatus(a);
+    if (allowNotify && st.hit && a.lastHit !== st.text && "Notification" in window && Notification.permission === "granted") {
+      try { new Notification("تنبيه JARVIS للتداول الورقي", { body: a.asset + ": " + st.text }); } catch (e) {}
+    }
+    a.lastHit = st.hit ? st.text : "";
+    return '<li class="trade-item' + (st.hit ? " trade-alert-hit" : "") + '"><div class="grow"><b dir="ltr">' + esc(a.asset) +
+      '</b> <span class="trade-meta">دعم ' + (a.support > 0 ? fmtPrice(a.support) : "—") + ' · مقاومة ' +
+      (a.resistance > 0 ? fmtPrice(a.resistance) : "—") + ' · قرب ' + tradeFmt(a.band, 2) + '%</span>' +
+      '<div class="trade-meta">' + esc(st.text) + '</div></div>' +
+      '<button type="button" class="del" data-del-trade-alert="' + a.id + '" aria-label="احذف تنبيه ' + esc(a.asset) + '">' + icon("trash", 16) + '</button></li>';
+  }).join("");
+}
+function renderTradeJournal() {
+  var list = $("trade-journal-list"), stats = $("trade-journal-stats");
+  if (!list || !stats) return;
+  var closed = tradeState.journal.filter(function (j) { return j.status === "closed" && tradeJournalPnl(j) != null; });
+  var wins = closed.filter(function (j) { return tradeJournalPnl(j) > 0; }).length;
+  var net = closed.reduce(function (s, j) { return s + tradeJournalPnl(j); }, 0);
+  var rs = closed.map(tradeJournalR).filter(function (v) { return v != null; });
+  var avgR = rs.length ? rs.reduce(function (a, b) { return a + b; }, 0) / rs.length : null;
+  stats.innerHTML =
+    '<div class="trade-stat"><b>' + tradeState.journal.length + '</b><span>صفقات ورقية مسجلة</span></div>' +
+    '<div class="trade-stat"><b>' + tradeOpenCount() + '</b><span>مفتوحة في السجل</span></div>' +
+    '<div class="trade-stat"><b dir="ltr">' + (closed.length ? tradeFmt(wins / closed.length * 100, 1) + "%" : "—") + '</b><span>نسبة الفوز للمقفولة</span></div>' +
+    '<div class="trade-stat"><b dir="ltr" class="' + (net < 0 ? "trade-neg" : "trade-pos") + '">' + tradeMoney(net) + (avgR == null ? "" : " · " + tradeFmt(avgR, 2) + "R") + '</b><span>صافي ومتوسط R</span></div>';
+  if (!tradeState.journal.length) {
+    list.innerHTML = '<li class="trade-item"><div class="grow"><b>سجل الصفقات الورقية فاضي</b><div class="trade-meta">سجّل الفكرة قبل الدخول وملاحظة المراجعة بعد الخروج. البيانات في الجلسة وبتدخل النسخة الاحتياطية JSON.</div></div></li>';
+  } else {
+    list.innerHTML = tradeState.journal.slice().reverse().map(function (j) {
+      var pnl = tradeJournalPnl(j), r = tradeJournalR(j);
+      return '<li class="trade-item"><div class="grow"><b dir="ltr">' + esc(j.asset) + " " + (j.side === "short" ? "Short" : "Long") +
+        '</b> <span class="trade-meta">' + (j.status === "open" ? "مفتوحة" : "مقفولة") + " · " + esc(j.date) + '</span>' +
+        '<div class="trade-meta">دخول ' + tradeFmt(j.entry, 4) + ' · وقف ' + tradeFmt(j.stop, 4) + ' · هدف ' + tradeFmt(j.target, 4) +
+        (j.exit > 0 ? ' · خروج ' + tradeFmt(j.exit, 4) : '') + ' · حجم ' + tradeFmt(j.units, 6) + '</div>' +
+        (pnl == null ? '' : '<div class="trade-meta">النتيجة الورقية: <b dir="ltr" class="' + (pnl < 0 ? "trade-neg" : "trade-pos") + '">' + tradeMoney(pnl) + '</b>' + (r == null ? '' : ' (<span dir="ltr">' + tradeFmt(r, 2) + 'R</span>)') + '</div>') +
+        (j.note ? '<div class="trade-meta">' + esc(j.note) + '</div>' : '') + '</div>' +
+        '<button type="button" class="del" data-del-trade-journal="' + j.id + '" aria-label="احذف الصفقة الورقية">' + icon("trash", 16) + '</button></li>';
+    }).join("");
+  }
+  renderTradeRules();
+}
+function renderTradingSkills() {
+  renderTradeRules(); renderTradeChecklist(); renderTradeAlerts(false); renderTradeJournal();
+}
+function tradeChecklistText() {
+  var total = TRADE_CHECKS.reduce(function (n, g) { return n + g.items.length; }, 0);
+  var done = Object.keys(tradeState.checks).filter(function (k) { return tradeState.checks[k]; }).length;
+  var missing = TRADE_CHECKS.map(function (g, gi) {
+    var left = g.items.filter(function (_, ii) { return !tradeState.checks[gi + ":" + ii]; }).length;
+    return g.group + ": ناقص " + left;
+  }).join("، ");
+  return "قائمة فحص التداول يا محمد: اكتمل " + done + " من " + total + ". " + missing +
+    ". لو بنود إدارة المخاطرة ناقصة وقف، ولو القائمة كاملة فهي جاهزة للمراجعة الورقية بس، مش إشارة مضمونة.";
+}
+function tradeJournalText() {
+  if (!tradeState.journal.length) return "سجل صفقاتك الورقية في اللوحة فاضي لسه. سجّل الأصل والدخول والوقف والهدف والحجم وملاحظة المراجعة من قسم مهارات التداول.";
+  var closed = tradeState.journal.filter(function (j) { return j.status === "closed" && tradeJournalPnl(j) != null; });
+  var net = closed.reduce(function (s, j) { return s + tradeJournalPnl(j); }, 0);
+  return "سجل الورقي: " + tradeState.journal.length + " صفقة، " + tradeOpenCount() + " مفتوحة، " +
+    closed.length + " مقفولة بنتيجة، وصافي المقفولة " + tradeMoney(net) +
+    ". نتيجة النهارده المقفولة " + tradeMoney(tradeDailyPnl()) + " وباقي حد الخسارة اليومي " +
+    tradeMoney(Math.max(0, 3 + Math.min(0, tradeDailyPnl()))) + ".";
+}
+function tradeParseNumberAfter(n, labels) {
+  for (var i = 0; i < labels.length; i++) {
+    var re = new RegExp(labels[i] + "\\s*[:=]?\\s*([0-9]+(?:\\.[0-9]+)?)");
+    var m = n.match(re);
+    if (m) return parseFloat(m[1]);
+  }
+  return NaN;
+}
+function tradeChatAnswer(raw, n) {
+  var text = String(raw || "").replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); });
+  var nn = typeof smartNorm === "function" ? smartNorm(text) : n;
+  if (smartHas(nn, ["اشتري ولا ابيع", "اشتري ولا أبيع", "ادخل شراء ولا بيع", "اشاره تداول", "إشارة تداول", "اشاره مضمونه", "إشارة مضمونة", "صفقه مضمونه"])) {
+    return "مش هديك إشارة شراء أو بيع مضمونة يا محمد، ومفيش حد يقدر يضمن السوق. اللي أقدر أعمله أحسب الحجم والمخاطرة، أراجع قائمة كلاسيكي/ICT/SMC، وأنبهك لقرب الدعم والمقاومة من السعر الحي. القرار والتنفيذ الحقيقي مش من اللوحة.";
+  }
+  if (smartHas(nn, ["مهارات التداول", "ادوات التداول", "أدوات التداول"])) {
+    return "مهارات التداول المحملة في لوحتك: حاسبة حجم صفقة ومخاطرة وعائد لمخاطرة وربح/خسارة ورقي، تنبيهات دعم ومقاومة بتتراجع مع الأسعار الحية، قائمة فحص كلاسيكي/ICT/SMC وإدارة مخاطرة، وسجل صفقات ورقية بإحصائيات. قواعد التجربة: 50$ رصيد، 1$ مخاطرة، 3$ حد خسارة يومي، صفقة واحدة. جرّب: «احسب حجم صفقة دخول 3700 وقف 3680 هدف 3740 مخاطرة 1».";
+  }
+  if (smartHas(nn, ["قائمه فحص", "قائمة فحص", "شيك ليست", "checklist", "قبل الدخول", "ict", "smc", "كلاسيكي"])) {
+    return tradeChecklistText() + "\nكلاسيكي بيركز على الاتجاه والدعم والمقاومة والتأكيد، ICT على السيولة وBOS/MSS وFVG/Order Block والتوقيت، وSMC على POI وInducement وImbalance ونقطة الإبطال. اتفاق المدارس يقوّي المراجعة، لكنه مش ضمان.";
+  }
+  if (smartHas(nn, ["سجل صفقاتي", "سجل الورقي", "صفقاتي الورقيه", "صفقاتي الورقية", "نتيجه صفقاتي", "نتيجة صفقاتي"])) {
+    return tradeJournalText();
+  }
+  if (smartHas(nn, ["تنبيهات الدعم", "تنبيه دعم", "تنبيه مقاومه", "تنبيه مقاومة", "دعم ومقاومه الدهب", "دعم ومقاومة الدهب", "دعم ومقاومه البيتكوين", "دعم ومقاومة البيتكوين"])) {
+    if (!tradeState.alerts.length) return "مفيش تنبيهات دعم ومقاومة مسجلة لسه. ضيف مستوياتك من قسم مهارات التداول، أو املأها من أدنى/أعلى 24 ساعة، وهتتراجع مع كل تحديث حي طول ما الصفحة مفتوحة.";
+    return "تنبيهات الدعم والمقاومة:\n" + tradeState.alerts.map(function (a) {
+      return "• " + a.asset + ": " + tradeAlertStatus(a).text;
+    }).join("\n") + "\nالتنبيه للمراجعة بس، مش دخول تلقائي.";
+  }
+  if (smartHas(nn, ["قواعد التجربه", "قواعد التجربة", "حد الخساره اليومي", "حد الخسارة اليومي", "اداره مخاطره الصفقه", "إدارة مخاطرة الصفقة"])) {
+    return "قواعد تجربة ال50 دولار: مخاطرة 1$ للصفقة (2%)، حد خسارة يومي 3$ وبعده تقف لليوم، صفقة ورقية واحدة في نفس الوقت، وقف وهدف قبل الدخول، ومفيش زيادة حجم بعد خسارة أو انتقام من السوق. نتيجة سجل النهارده " +
+      tradeMoney(tradeDailyPnl()) + " وباقي الحد " + tradeMoney(Math.max(0, 3 + Math.min(0, tradeDailyPnl()))) + ".";
+  }
+  if (smartHas(nn, ["حجم صفقه", "حجم الصفقه", "احسب الحجم", "حاسبه المخاطره", "حاسبة المخاطرة", "عائد للمخاطره", "عائد للمخاطرة", "ربح صفقه", "خساره صفقه", "ربح/خساره", "ربح وخساره"])) {
+    var entry = tradeParseNumberAfter(nn, ["دخول", "الدخول", "entry"]);
+    var stop = tradeParseNumberAfter(nn, ["وقف", "الوقف", "ستوب", "stop"]);
+    var target = tradeParseNumberAfter(nn, ["هدف", "الهدف", "target"]);
+    var exit = tradeParseNumberAfter(nn, ["خروج", "الخروج", "exit"]);
+    var risk = tradeParseNumberAfter(nn, ["مخاطره", "المخاطره", "risk"]);
+    var balance = tradeParseNumberAfter(nn, ["رصيد", "الرصيد", "balance"]);
+    var leverage = tradeParseNumberAfter(nn, ["رافعه", "الرافعه", "leverage"]);
+    if (!(entry > 0) || !(stop > 0)) {
+      return "اكتبها كده يا محمد: «احسب حجم صفقة شراء دخول 3700 وقف 3680 هدف 3740 مخاطرة 1 رصيد 50 رافعة 5». هحسب الحجم والهامش والعائد للمخاطرة والربح/الخسارة الورقي من غير إشارة أو تنفيذ.";
+    }
+    var side = smartHas(nn, ["بيع", "شورت", "short"]) ? "short" : "long";
+    var asset = smartHas(nn, ["btc", "بيتكوين", "بيت كوين"]) ? "BTC" : smartHas(nn, ["eth", "ايثيريوم", "إيثيريوم"]) ? "ETH" : "XAU";
+    var o = { asset: asset, side: side, balance: balance > 0 ? balance : 50, risk: risk > 0 ? risk : 1,
+      entry: entry, stop: stop, target: target, exit: exit, leverage: leverage > 0 ? leverage : 5,
+      openAlready: ($("tc-open") && $("tc-open").checked) || tradeOpenCount() > 0 };
+    var r = calcTradePlan(o);
+    if (r.errors.length) return r.errors.join(" ");
+    var unit = asset === "XAU" ? "أونصة" : "عملة";
+    var out = "حساب " + asset + " " + (side === "short" ? "بيع" : "شراء") + " ورقي:\n" +
+      "• الحجم لمخاطرة " + tradeMoney(o.risk) + ": " + tradeFmt(r.units, r.units < 1 ? 6 : 4) + " " + unit + "\n" +
+      "• مسافة الوقف " + tradeFmt(r.distance, 4) + " والمخاطرة " + tradeFmt(r.riskPct, 2) + "% من الرصيد\n" +
+      "• قيمة الصفقة " + tradeMoney(r.notional) + " والهامش التقريبي " + tradeMoney(r.margin);
+    if (r.rr != null) out += "\n• العائد للمخاطرة " + tradeFmt(r.rr, 2) + "R والربح عند الهدف قبل الرسوم " + tradeMoney(r.potential);
+    if (r.exitPnl != null) out += "\n• النتيجة عند الخروج " + tradeMoney(r.exitPnl) + " (" + tradeFmt(r.exitR, 2) + "R) قبل الرسوم والانزلاق";
+    if (r.warnings.length) out += "\nتنبيهات: " + r.warnings.join(" ");
+    return out + "\nده حساب مراجعة ورقي، مش إشارة دخول.";
+  }
+  return null;
+}
+window.jarvisTradingSkills = { answer: tradeChatAnswer, render: renderTradingSkills,
+  get: function () { return tradeState; },
+  set: function (data) {
+    if (!data || typeof data !== "object") return;
+    tradeState.alerts = (Array.isArray(data.alerts) ? data.alerts : []).filter(function (a) {
+      return a && /^[A-Z0-9]{2,10}$/.test(String(a.asset || ""));
+    }).map(function (a) { return { id: tradeState.nextId++, asset: String(a.asset), support: Number(a.support) || 0,
+      resistance: Number(a.resistance) || 0, band: Math.max(0.01, Number(a.band) || 0.5), lastHit: "" }; });
+    tradeState.journal = (Array.isArray(data.journal) ? data.journal : []).filter(function (j) {
+      return j && Number(j.entry) > 0;
+    }).map(function (j) { return { id: tradeState.nextId++, asset: String(j.asset || "XAU").slice(0, 12),
+      side: j.side === "short" ? "short" : "long", entry: Number(j.entry), exit: Number(j.exit) || 0,
+      stop: Number(j.stop) || 0, target: Number(j.target) || 0, units: Number(j.units) || 0,
+      status: j.status === "closed" ? "closed" : "open", date: String(j.date || todayISO()).slice(0, 10),
+      note: String(j.note || "").slice(0, 300) }; });
+    tradeState.checks = {};
+    if (data.checks && typeof data.checks === "object") {
+      Object.keys(data.checks).forEach(function (k) { if (/^[0-3]:[0-3]$/.test(k) && data.checks[k]) tradeState.checks[k] = true; });
+    }
+    renderTradingSkills();
+  } };
+
+$("trade-calc-form").addEventListener("submit", function (e) { e.preventDefault(); renderTradeCalc(); });
+["tc-balance", "tc-risk", "tc-open"].forEach(function (id) {
+  $(id).addEventListener("input", renderTradeRules);
+  $(id).addEventListener("change", renderTradeRules);
+});
+$("tc-live").addEventListener("click", function () {
+  var asset = $("tc-asset").value, live = tradeLiveAsset(asset), box = $("tc-result");
+  if (live && live.price > 0) {
+    $("tc-entry").value = live.price;
+    renderTradeCalc();
+  } else {
+    box.className = "trade-result warn";
+    box.textContent = "السعر الحي لسه ما وصلش أو الأصل ده مش من الأسعار الحية. حدّث الأسعار من خريطة التداول أو اكتب الدخول بنفسك، ومش هخترع رقم.";
+  }
+});
+$("tc-to-journal").addEventListener("click", function () {
+  var pack = renderTradeCalc(), o = pack.input, r = pack.result;
+  if (r.errors.length) return;
+  $("tj-asset").value = o.asset === "CUSTOM" ? "" : o.asset;
+  $("tj-side").value = o.side;
+  $("tj-entry").value = o.entry;
+  $("tj-stop").value = o.stop;
+  $("tj-target").value = o.target > 0 ? o.target : "";
+  $("tj-units").value = r.units;
+  $("tj-status").value = "open";
+  $("tj-note").focus();
+});
+$("ta-from-live").addEventListener("click", function () {
+  var live = tradeLiveAsset($("ta-asset").value);
+  if (live && live.low > 0 && live.high > 0) {
+    $("ta-support").value = live.low;
+    $("ta-resistance").value = live.high;
+  }
+});
+$("trade-alert-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var support = tradeNum("ta-support"), resistance = tradeNum("ta-resistance");
+  if (!(support > 0) && !(resistance > 0)) return;
+  tradeState.alerts.push({ id: tradeState.nextId++, asset: $("ta-asset").value,
+    support: support > 0 ? support : 0, resistance: resistance > 0 ? resistance : 0,
+    band: Math.max(0.01, tradeNum("ta-band") || 0.5), lastHit: "" });
+  renderTradeAlerts(false);
+});
+$("ta-notify").addEventListener("click", function () {
+  if (!("Notification" in window)) return;
+  Notification.requestPermission().then(function () { renderTradeAlerts(true); });
+});
+$("trade-check-reset").addEventListener("click", function () {
+  tradeState.checks = {}; renderTradeChecklist();
+});
+$("trade-journal-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var entry = tradeNum("tj-entry");
+  if (!(entry > 0)) return;
+  var exit = tradeNum("tj-exit");
+  var status = $("tj-status").value;
+  if (exit > 0) status = "closed";
+  tradeState.journal.push({ id: tradeState.nextId++,
+    asset: ($("tj-asset").value.trim().toUpperCase() || "XAU").slice(0, 12),
+    side: $("tj-side").value, entry: entry, exit: exit > 0 ? exit : 0,
+    stop: tradeNum("tj-stop") > 0 ? tradeNum("tj-stop") : 0,
+    target: tradeNum("tj-target") > 0 ? tradeNum("tj-target") : 0,
+    units: tradeNum("tj-units") > 0 ? tradeNum("tj-units") : 0,
+    status: status, date: todayISO(), note: $("tj-note").value.trim().slice(0, 300) });
+  e.target.reset();
+  $("tj-asset").value = "XAU";
+  renderTradeJournal();
+});
+document.addEventListener("change", function (e) {
+  var check = e.target.closest("[data-trade-check]");
+  if (check) {
+    tradeState.checks[check.getAttribute("data-trade-check")] = check.checked;
+    renderTradeChecklist();
+  }
+});
+document.addEventListener("click", function (e) {
+  var da = e.target.closest("[data-del-trade-alert]");
+  if (da) {
+    tradeState.alerts = tradeState.alerts.filter(function (a) { return a.id !== Number(da.getAttribute("data-del-trade-alert")); });
+    renderTradeAlerts(false);
+  }
+  var dj = e.target.closest("[data-del-trade-journal]");
+  if (dj) {
+    tradeState.journal = tradeState.journal.filter(function (j) { return j.id !== Number(dj.getAttribute("data-del-trade-journal")); });
+    renderTradeJournal();
+  }
+});
+
+
 /* ===== نسخة احتياطية JSON لمدخلات الجلسة =====
    التصدير والاستيراد ملف على جهازك بس — مفيش تخزين خارجي ولا إرسال بيانات. */
 $("backup-export").addEventListener("click", function () {
@@ -4073,6 +4566,7 @@ $("backup-export").addEventListener("click", function () {
       return { key: a.key, label: a.label, price: a.price, change: a.change, low: a.low, high: a.high, custom: !!a.custom, source: a.source || "", updatedAt: a.updatedAt || "" };
     }),
     marketUpdatedAt: marketUpdatedAt,
+    trading: window.jarvisTradingSkills ? window.jarvisTradingSkills.get() : null,
     habits: window.jarvisHabitsState ? window.jarvisHabitsState.get() : [],
     focus: window.jarvisFocusState ? window.jarvisFocusState.get() : null };
   var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
@@ -4090,7 +4584,7 @@ $("backup-import").addEventListener("change", function (e) {
     var data = JSON.parse(txt);
     if (!data || (!Array.isArray(data.goals) && !Array.isArray(data.expenses) &&
         !Array.isArray(data.appointments) && !Array.isArray(data.priorities) &&
-        !Array.isArray(data.market) && !Array.isArray(data.habits) && !data.weather && !data.focus)) {
+        !Array.isArray(data.market) && !Array.isArray(data.habits) && !data.weather && !data.focus && !data.trading)) {
       throw new Error("bad file");
     }
     if (data.theme) applyTheme(String(data.theme));
@@ -4134,6 +4628,7 @@ $("backup-import").addEventListener("change", function (e) {
         marketUpdatedAt = String(data.marketUpdatedAt || "");
       }
     }
+    if (data.trading && window.jarvisTradingSkills) window.jarvisTradingSkills.set(data.trading);
     if (Array.isArray(data.habits) && window.jarvisHabitsState) window.jarvisHabitsState.set(data.habits);
     if (data.focus && window.jarvisFocusState) window.jarvisFocusState.set(data.focus);
     renderFinance(); renderSchedule(); renderWeather(); renderMarket();
@@ -4141,7 +4636,8 @@ $("backup-import").addEventListener("change", function (e) {
     $("backup-msg").textContent = "اتستوردت النسخة الاحتياطية: " + finState.goals.length + " هدف، " + finState.expenses.length + " مصروف، " + appts.length + " ميعاد" +
       (weatherState ? "، وطقس " + weatherState.city : "") +
       (marketAssets.some(function (a) { return a.price != null; }) ? "، وأسعار الخريطة" : "") +
-      (Array.isArray(data.habits) && data.habits.length ? "، و" + data.habits.length + " عادة" : "") + ".";
+      (Array.isArray(data.habits) && data.habits.length ? "، و" + data.habits.length + " عادة" : "") +
+      (data.trading ? "، ومهارات التداول" : "") + ".";
   }).catch(function () {
     $("backup-msg").textContent = "الملف ده مش نسخة احتياطية صالحة من اللوحة.";
   }).then(function () { e.target.value = ""; });
@@ -4292,6 +4788,10 @@ function renderMarket() {
           (a.source ? " [" + a.source + (a.updatedAt ? " · " + marketTimeText(a.updatedAt) : "") + "]" : "");
       }).join("\n") + "\nالدعم والمقاومة أدنى وأعلى 24 ساعة، مش توصية تداول. الصفقة الورقية: دهب Short من 3703.7، وقف 3740.55 وهدف أول 3644.90، مخاطرة $1 وحد خسارة يومي $3 — والتداول الحقيقي لسه ما بدأش."
     : "";
+  if (window.jarvisTradingSkills) {
+    renderTradeAlerts(true);
+    if ($("tc-entry").value && $("tc-stop").value) renderTradeCalc();
+  }
 }
 function marketFetchJson(url) {
   var ctrl = ("AbortController" in window) ? new AbortController() : null;
@@ -4425,6 +4925,7 @@ renderFinance();
 renderSchedule();
 renderWeather();
 renderMarket();
+renderTradingSkills();
 refreshMarket(false);
 renderNet();
 </script>
