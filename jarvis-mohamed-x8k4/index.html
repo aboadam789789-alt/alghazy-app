@@ -2834,7 +2834,7 @@ function jarvisSmartAnswer(raw) {
   if (smartHas(n, ["اخبار", "أخبار", "نتيجه ماتش", "نتيجة ماتش", "سعر الدولار", "سعر اليورو", "سعر الجنيه", "اسعار النهارده", "أسعار النهارده"])) {
     return "دي معلومة حية، وأنا مساعد محلي داخل اللوحة ومش ببحث في الإنترنت، فمش هخترع خبر أو سعر. اسأل Muse الكامل أو افتح مصدر موثوق في المتصفح. اللي أقدر أعمله هنا ألخص بيانات لوحتك المسجلة وأحسب وأدي نصائح عامة.";
   }
-  if (smartHas(n, ["سعر الدهب", "سعر الذهب", "سعر البيتكوين", "سعر الايثيريوم", "سعر الإيثيريوم"])) {
+  if (smartHas(n, ["سعر الدهب", "سعر الذهب", "سعر البيتكوين", "سعر البتكوين", "سعر الايثيريوم", "سعر الإيثيريوم"])) {
     if (JARVIS_BOARD_KIND === "private" && typeof marketCachedText === "function" && marketCachedText()) {
       return marketCachedText();
     }
@@ -2969,7 +2969,7 @@ function jarvisAnswer(raw) {
     }
     return { reply: "لسه ما سجلتش طقس في الجلسة دي يا محمد. اكتب المدينة والحرارة والحالة في شريط الطقس فوق ودوس «سجّل الطقس»، وبعدها اسألني عن الطقس على طول — نسخة الرابط ما بتبعتش بيانات لأي خدمة خارجية.", action: "none" };
   }
-  if (has("اسعار العملات", "أسعار العملات", "سعر الدهب", "سعر الذهب", "بيتكوين", "بيت كوين", "btc", "eth", "ايثيريوم", "إيثيريوم", "خريطه التداول", "خريطة التداول", "العملات")) {
+  if (has("اسعار العملات", "أسعار العملات", "سعر الدهب", "سعر الذهب", "بيتكوين", "بتكوين", "بيت كوين", "بت كوين", "btc", "eth", "ايثيريوم", "إيثيريوم", "خريطه التداول", "خريطة التداول", "العملات")) {
     if (typeof marketCachedText === "function" && marketCachedText()) {
       return { reply: marketCachedText(), action: "none" };
     }
@@ -3080,7 +3080,7 @@ function jarvisAiShouldUseRemote(question, localRes) {
   if (!jarvisAiConfigured() || (localRes && localRes.action && localRes.action !== "none")) return false;
   var q = norm(question);
   var localFirst = ["ابعت ايميل","انشر بوست","تداول حقيقي","احذف","مسوده","ضيف اولويه","ضيف مهمه",
-    "اسعار","سعر الدهب","سعر البيتكوين","احسب حجم","قائمه فحص","سجل صفقاتي","قواعد تجربه",
+    "اسعار","سعر الدهب","سعر البيتكوين", "سعر البتكوين","احسب حجم","قائمه فحص","سجل صفقاتي","قواعد تجربه",
     "نظم يومي","حلل مصروفاتي","ملخص يومي","راجع اسبوعي","مواعيدي","مصروفاتي","الاعتمادات",
     "صفقه البوت","حول ","احسب خصم","متوسط","الساعه كام","بكره ايه","فاضل كام يوم",
     "اثبت التطبيق","نسخه احتياطيه","مهارات التداول","الطقس"];
@@ -3144,28 +3144,61 @@ if ($("ai-clear")) $("ai-clear").addEventListener("click", function () {
 /* ===== مخططات السوق الحقيقية داخل المحادثة ===== */
 function jarvisChartRequest(question) {
   var q = norm(question);
-  var wantsChart = /(مخطط|شارت|رسم بياني|رسم الشارت|chart|graph)/.test(q);
+  var wantsChart = /(مخطط|شارت|رسم بياني|رسم الشارت|شموع|chart|graph|candlestick)/.test(q);
   if (!wantsChart) return null;
-  var asset = null;
-  if (/(الدهب|الذهب|دهب|ذهب|gold|xau)/.test(q)) {
-    asset = { key: 'XAU', label: 'الدهب XAU/USD', source: 'Standard Bullion' };
-  } else if (/(بيتكوين|bitcoin|btc)/.test(q)) {
-    asset = { key: 'BTC', label: 'بيتكوين BTC/USDT', source: 'Binance Spot' };
-  } else if (/(ايثيريوم|إيثيريوم|ethereum|eth)/.test(q)) {
-    asset = { key: 'ETH', label: 'إيثيريوم ETH/USDT', source: 'Binance Spot' };
-  } else {
-    var symbols = String(question || '').toUpperCase().match(/\b[A-Z][A-Z0-9]{1,9}\b/g) || [];
-    var ignored = { CHART: 1, GRAPH: 1, JARVIS: 1, USD: 1, USDT: 1 };
-    for (var i = 0; i < symbols.length; i++) {
-      if (!ignored[symbols[i]]) {
-        asset = { key: symbols[i], label: symbols[i] + '/USDT', source: 'Binance Spot' };
-        break;
-      }
+
+  /* اختر أول أصل مذكور فعليًا في السؤال، بكل الصيغ العربية الشائعة.
+     مهم: «البتكوين» من غير ياء بعد الباء صيغة مستخدمة فعلًا، ولا يجوز
+     أن تسقط للدهب افتراضيًا. */
+  var candidates = [];
+  function addCandidate(pattern, asset) {
+    var m = q.match(pattern);
+    if (m) candidates.push({ index: m.index, asset: asset });
+  }
+  addCandidate(/(بتكوين|بيتكوين|بت كوين|بيت كوين|bitcoin|\bbtc\b)/,
+    { key: 'BTC', label: 'بيتكوين BTC/USDT', source: 'Binance Spot' });
+  addCandidate(/(ايثيريوم|اثيريوم|ايثريوم|اثريوم|ethereum|\beth\b)/,
+    { key: 'ETH', label: 'إيثيريوم ETH/USDT', source: 'Binance Spot' });
+  addCandidate(/(الدهب|الذهب|دهب|ذهب|gold|\bxau\b)/,
+    { key: 'XAU', label: 'الدهب XAU/USD', source: 'Standard Bullion' });
+  addCandidate(/(سولانا|solana)/,
+    { key: 'SOL', label: 'سولانا SOL/USDT', source: 'Binance Spot' });
+  addCandidate(/(ريبل|ripple)/,
+    { key: 'XRP', label: 'ريبل XRP/USDT', source: 'Binance Spot' });
+  addCandidate(/(دوجكوين|دوج كوين|dogecoin)/,
+    { key: 'DOGE', label: 'دوجكوين DOGE/USDT', source: 'Binance Spot' });
+  addCandidate(/(كاردانو|cardano)/,
+    { key: 'ADA', label: 'كاردانو ADA/USDT', source: 'Binance Spot' });
+  addCandidate(/(لايتكوين|لايت كوين|litecoin)/,
+    { key: 'LTC', label: 'لايتكوين LTC/USDT', source: 'Binance Spot' });
+  addCandidate(/(شيبا|shiba)/,
+    { key: 'SHIB', label: 'شيبا SHIB/USDT', source: 'Binance Spot' });
+
+  /* رموز مخصصة بحروف إنجليزية مثل SOL أو XRP، مع تجاهل كلمات الطلب. */
+  var upper = String(question || '').toUpperCase();
+  var symbolRe = /\b[A-Z][A-Z0-9]{1,9}\b/g;
+  var ignored = {
+    CHART: 1, GRAPH: 1, CANDLESTICK: 1, JARVIS: 1, USD: 1, USDT: 1,
+    BTC: 1, ETH: 1, XAU: 1, GOLD: 1, BITCOIN: 1, ETHEREUM: 1,
+    SHOW: 1, PLEASE: 1, PRICE: 1, MARKET: 1, BINANCE: 1, TRADING: 1,
+    WEEK: 1, MONTH: 1, DAY: 1, DAYS: 1, LAST: 1
+  };
+  var sm;
+  while ((sm = symbolRe.exec(upper)) !== null) {
+    if (!ignored[sm[0]] && !/^\d+[A-Z]$/.test(sm[0])) {
+      candidates.push({
+        index: sm.index,
+        asset: { key: sm[0], label: sm[0] + '/USDT', source: 'Binance Spot' }
+      });
+      break;
     }
   }
-  if (!asset) asset = { key: 'XAU', label: 'الدهب XAU/USD', source: 'Standard Bullion' };
+
+  candidates.sort(function (a, b) { return a.index - b.index; });
+  var asset = candidates.length ? candidates[0].asset
+    : { key: 'XAU', label: 'الدهب XAU/USD', source: 'Standard Bullion' };
   var range = '24h';
-  if (/(اسبوع|أسبوع|٧ ايام|7 ايام|7d|week)/.test(q)) range = '7d';
+  if (/(اسبوع|٧ ايام|7 ايام|7d|week)/.test(q)) range = '7d';
   else if (/(شهر|٣٠ يوم|30 يوم|30d|month)/.test(q)) range = '30d';
   return { asset: asset, range: range };
 }
@@ -3257,7 +3290,7 @@ function askJarvis(question) {
         reply: '### المخطط مش متاح لحظيًا\n\n' +
           'مش قادر أوصل لبيانات **' + chartReq.asset.label + '** التاريخية من المصدر دلوقتي، ' +
           'فمش هرسم أرقام مؤلفة.\n\n- اتأكد من النت.\n- دوس «حدّث الأسعار» في خريطة التداول.\n' +
-          '- جرّب تطلب «مخطط الدهب» تاني بعد لحظات.',
+          '- جرّب تطلب «مخطط ' + chartReq.asset.label + '» تاني بعد لحظات.',
         action: "none"
       });
     });
@@ -4828,7 +4861,7 @@ function tradeChatAnswer(raw, n) {
   if (smartHas(nn, ["سجل صفقاتي", "سجل الورقي", "صفقاتي الورقيه", "صفقاتي الورقية", "نتيجه صفقاتي", "نتيجة صفقاتي"])) {
     return tradeJournalText();
   }
-  if (smartHas(nn, ["تنبيهات الدعم", "تنبيه دعم", "تنبيه مقاومه", "تنبيه مقاومة", "دعم ومقاومه الدهب", "دعم ومقاومة الدهب", "دعم ومقاومه البيتكوين", "دعم ومقاومة البيتكوين"])) {
+  if (smartHas(nn, ["تنبيهات الدعم", "تنبيه دعم", "تنبيه مقاومه", "تنبيه مقاومة", "دعم ومقاومه الدهب", "دعم ومقاومة الدهب", "دعم ومقاومه البيتكوين", "دعم ومقاومة البيتكوين", "دعم ومقاومه البتكوين", "دعم ومقاومة البتكوين"])) {
     if (!tradeState.alerts.length) return "مفيش تنبيهات دعم ومقاومة مسجلة لسه. ضيف مستوياتك من قسم مهارات التداول، أو املأها من أدنى/أعلى 24 ساعة، وهتتراجع مع كل تحديث حي طول ما الصفحة مفتوحة.";
     return "تنبيهات الدعم والمقاومة:\n" + tradeState.alerts.map(function (a) {
       return "• " + a.asset + ": " + tradeAlertStatus(a).text;
@@ -4850,7 +4883,7 @@ function tradeChatAnswer(raw, n) {
       return "اكتبها كده يا محمد: «احسب حجم صفقة شراء دخول 3700 وقف 3680 هدف 3740 مخاطرة 1 رصيد 50 رافعة 5». هحسب الحجم والهامش والعائد للمخاطرة والربح/الخسارة الورقي من غير إشارة أو تنفيذ.";
     }
     var side = smartHas(nn, ["بيع", "شورت", "short"]) ? "short" : "long";
-    var asset = smartHas(nn, ["btc", "بيتكوين", "بيت كوين"]) ? "BTC" : smartHas(nn, ["eth", "ايثيريوم", "إيثيريوم"]) ? "ETH" : "XAU";
+    var asset = smartHas(nn, ["btc", "بيتكوين", "بتكوين", "بيت كوين", "بت كوين"]) ? "BTC" : smartHas(nn, ["eth", "ايثيريوم", "إيثيريوم"]) ? "ETH" : "XAU";
     var o = { asset: asset, side: side, balance: balance > 0 ? balance : 50, risk: risk > 0 ? risk : 1,
       entry: entry, stop: stop, target: target, exit: exit, leverage: leverage > 0 ? leverage : 5,
       openAlready: ($("tc-open") && $("tc-open").checked) || tradeOpenCount() > 0 };
