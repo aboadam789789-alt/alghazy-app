@@ -1903,7 +1903,7 @@ function speakAloud(text) {
     if (typeof setVoiceError === "function") setVoiceError("النطق الصوتي مش متاح في المتصفح ده، فالرد هيظهر مكتوبًا بس. جرّب فتح اللوحة في كروم لو عايز تسمعه.");
     return false;
   }
-  var clean = text.replace(/[*#_`>]/g, " ").replace(/\s+/g, " ").trim();
+  var clean = text.replace(/^\s*\|?[\s:|-]+\|?\s*$/gm, " ").replace(/[*#_`>|]/g, " ").replace(/\s+/g, " ").trim();
   if (!clean) return false;
   window.speechSynthesis.cancel();
   var u = new SpeechSynthesisUtterance(clean);
@@ -3245,12 +3245,13 @@ function askJarvis(question) {
     messages.push({ id: nextId++, role: "jarvis", text: res.reply, chart: res.chart || null });
     suggestion = res.action && res.action !== "none" ? res : null;
     setMode("idle"); renderChat(); renderSuggestion();
-    speakText(res.reply);
+    speakText(res.speech || res.reply);
   }
   var chartReq = jarvisChartRequest(question);
   if (chartReq) {
     fetchJarvisMarketChart(chartReq).then(function (chart) {
-      finish({ reply: jarvisChartReply(chart), chart: chart, action: "none" });
+      var chartReply = jarvisChartReply(chart);
+      finish({ reply: chartReply, speech: chartReply.split("\n\n")[1] || chartReply, chart: chart, action: "none" });
     }).catch(function () {
       finish({
         reply: '### المخطط مش متاح لحظيًا\n\n' +
