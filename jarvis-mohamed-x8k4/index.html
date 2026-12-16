@@ -581,7 +581,9 @@ input[type="number"]:focus,input[type="date"]:focus,input[type="time"]:focus{bor
 .mkt-row .pr{flex:1;text-align:end;font-weight:900;color:var(--t-ink100)}
 .mkt-up{color:var(--t-emerald-light);font-weight:900}
 .mkt-down{color:var(--t-red-light);font-weight:900}
-.mkt-sr{font-size:11px;color:var(--dim);text-align:end}
+.mkt-sr{font-size:11px;color:var(--dim);text-align:end;line-height:1.6}
+.mkt-live-status{margin:.625rem 0 0;font-size:.8rem;font-weight:800;color:var(--t-emerald-light)}
+.mkt-live-status.err{color:var(--t-red-light)}
 .mkt-tools{display:flex;gap:.5rem;margin-top:.625rem;flex-wrap:wrap}
 .mkt-tools input{flex:1 1 7rem;min-width:6rem;text-transform:uppercase}
 .mkt-tools input[type="number"]{flex:1 1 6rem;min-width:5.5rem;text-transform:none}
@@ -740,18 +742,16 @@ input[type="number"]:focus,input[type="date"]:focus,input[type="time"]:focus{bor
           <circle cx="142" cy="132" r="13" fill="#a78bfa" fill-opacity="0.18" class="blink-dot"/><circle cx="142" cy="132" r="8" fill="#a78bfa" fill-opacity="0.9" style="filter:drop-shadow(0 0 7px var(--t-violet))"/><text x="142" y="114" text-anchor="middle" font-size="11" font-weight="bold" fill="#a78bfa">ETH</text>
           <circle cx="100" cy="95" r="3.5" fill="#a5f3fc"/>
         </svg>
+        <p class="mkt-live-status" id="mkt-live-status" aria-live="polite">بنحمّل الأسعار الحية…</p>
         <ul class="mkt-list" id="mkt-list" aria-live="polite"></ul>
         <p class="notice amber" id="mkt-alert" style="margin-top:.625rem"></p>
         <form class="mkt-tools" id="mkt-form">
-          <input type="text" id="mkt-symbol" maxlength="10" dir="ltr" style="text-align:left" aria-label="رمز الأصل أو العملة" placeholder="الرمز: XAU أو SOL" autocomplete="off" />
-          <input type="number" id="mkt-price" min="0" step="any" inputmode="decimal" dir="ltr" style="text-align:left" aria-label="السعر الحالي بالدولار" placeholder="السعر $" />
-          <input type="number" id="mkt-change" step="any" inputmode="decimal" dir="ltr" style="text-align:left" aria-label="تغير 24 ساعة بالنسبة المئوية اختياري" placeholder="تغير 24س %" />
-          <input type="number" id="mkt-low" min="0" step="any" inputmode="decimal" dir="ltr" style="text-align:left" aria-label="الدعم أو أدنى 24 ساعة اختياري" placeholder="الدعم $" />
-          <input type="number" id="mkt-high" min="0" step="any" inputmode="decimal" dir="ltr" style="text-align:left" aria-label="المقاومة أو أعلى 24 ساعة اختياري" placeholder="المقاومة $" />
-          <button type="submit" class="btn" style="font-weight:900;min-height:44px">ضيف / حدّث السعر</button>
+          <input type="text" id="mkt-symbol" maxlength="10" dir="ltr" style="text-align:left" aria-label="رمز عملة إضافية" placeholder="ضيف عملة: SOL" autocomplete="off" />
+          <button type="submit" class="btn" style="font-weight:900;min-height:44px">ضيف عملة لايف</button>
+          <button type="button" class="btn" id="mkt-refresh" style="font-weight:900;min-height:44px">↻ حدّث الأسعار</button>
         </form>
         <p class="err" id="mkt-error" role="alert" hidden></p>
-        <p class="tiny dim" style="margin:.5rem 0 0;line-height:1.7" id="mkt-src">الأسعار بتسجلها بنفسك وبتفضل في الجلسة الحالية بس وتدخل في النسخة الاحتياطية JSON — نسخة الرابط ما بتتصلش بأي خدمة أسعار. الدعم والمقاومة اللي تدخلهم (أدنى وأعلى 24 ساعة تقريبيًا) مش تحليل فني ولا توصية.</p>
+        <p class="tiny dim" style="margin:.5rem 0 0;line-height:1.7" id="mkt-src">أسعار حية بتتحدث تلقائيًا كل دقيقة: الدهب XAU/USD (متوسط البيع والشراء، دولار للأونصة) — Data by Standard Bullion (standardbullion.com)، وبيتكوين وإيثيريوم والعملات المضافة من Binance Spot مقابل USDT. الدعم والمقاومة هنا أدنى وأعلى 24 ساعة، مش تحليل فني ولا توصية تداول.</p>
       </section>
 
       <section class="panel" style="--pa:var(--t-sky);--pa2:var(--t-violet)">
@@ -2115,7 +2115,7 @@ function smartHelpText() {
       "• الساعة كام / بكره إيه / فاضل كام يوم على ١/١/٢٠٢٧\n" +
       "• إزاي أثبت التطبيق؟ / بياناتي بتتحفظ فين؟ / إزاي أعمل نسخة احتياطية؟\n" +
       "• أوامر فورية: افتح جيميل / ابحث عن… / شغل الكاميرا\n" +
-      "المعلومات الحية زي الأخبار والأسعار الحالية مش عندي؛ اللي عندي المسجل في اللوحة والمؤرخ بس.";
+      "الأسعار الحية للدهب وBTC وETH موجودة في خريطة التداول وبتتحدث كل دقيقة؛ الأخبار وباقي المعلومات الحية مش عندي.";
   }
   return "أنا مساعد محلي داخل لوحتك، مش Muse الكامل ومش ببحث في الإنترنت. أقدر أساعدك في:\n" +
     "• ملخص يومي / نظم يومي / راجع أسبوعي / أبدأ بإيه؟\n" +
@@ -2523,9 +2523,9 @@ function jarvisSmartAnswer(raw) {
   }
   if (smartHas(n, ["سعر الدهب", "سعر الذهب", "سعر البيتكوين", "سعر الايثيريوم", "سعر الإيثيريوم"])) {
     if (JARVIS_BOARD_KIND === "private" && typeof marketCachedText === "function" && marketCachedText()) {
-      return marketCachedText() + "\nدي أسعار سجلتها في الجلسة، مش أسعار حية مني.";
+      return marketCachedText();
     }
-    return "مش عندي سعر حي للدهب أو العملات، ومش هخترع رقم. أنا مساعد محلي ومش بتصل بخدمة أسعار. سجّل السعر اللي شفته في اللوحة لو متاح، أو اسأل Muse الكامل/مصدر أسعار موثوق.";
+    return "الأسعار الحية بتتحمّل في خريطة التداول والعملات تحت يا محمد، ولسه ما وصلتش أو الاتصال بالمصدر متعطل. دوس «حدّث الأسعار» هناك، ومش هخترع رقم.";
   }
   if (smartHas(n, ["حلل مصروفاتي", "تحليل مصروفاتي", "حلل ماليتي", "وضعي المالي", "فلوسي بتروح فين"])) {
     return smartFinanceAnalysis();
@@ -2656,7 +2656,7 @@ function jarvisAnswer(raw) {
     if (typeof marketCachedText === "function" && marketCachedText()) {
       return { reply: marketCachedText(), action: "none" };
     }
-    return { reply: "لسه ما سجلتش أسعار في الجلسة دي يا محمد. سجّل سعر الدهب أو العملة في خريطة التداول والعملات، وبعدها اسألني عن الأسعار وهجاوبك من اللي سجلته مع تنبيهات المخاطرة — نسخة الرابط ما بتتصلش بأي خدمة أسعار.", action: "none" };
+    return { reply: "الأسعار الحية بتتحمّل في خريطة التداول والعملات يا محمد، ولسه ما وصلتش أو الاتصال بالمصدر متعطل. افتح الخريطة ودوس «حدّث الأسعار»، ومش هخترع رقم.", action: "none" };
   }
 
   /* الاعتمادات */
@@ -4068,7 +4068,7 @@ $("backup-export").addEventListener("click", function () {
     currency: finState.currency, goals: finState.goals, expenses: finState.expenses, appointments: appts,
     weather: weatherState,
     market: marketAssets.map(function (a) {
-      return { key: a.key, label: a.label, price: a.price, change: a.change, low: a.low, high: a.high, custom: !!a.custom };
+      return { key: a.key, label: a.label, price: a.price, change: a.change, low: a.low, high: a.high, custom: !!a.custom, source: a.source || "", updatedAt: a.updatedAt || "" };
     }),
     marketUpdatedAt: marketUpdatedAt,
     habits: window.jarvisHabitsState ? window.jarvisHabitsState.get() : [],
@@ -4125,7 +4125,8 @@ $("backup-import").addEventListener("change", function (e) {
           change: a.change == null ? null : Number(a.change),
           low: a.low == null ? null : Number(a.low),
           high: a.high == null ? null : Number(a.high),
-          custom: !!a.custom }; });
+          custom: !!a.custom, source: String(a.source || "").slice(0, 60),
+          updatedAt: String(a.updatedAt || "").slice(0, 40) }; });
       if (restored.length) {
         marketAssets = restored;
         marketUpdatedAt = String(data.marketUpdatedAt || "");
@@ -4134,6 +4135,7 @@ $("backup-import").addEventListener("change", function (e) {
     if (Array.isArray(data.habits) && window.jarvisHabitsState) window.jarvisHabitsState.set(data.habits);
     if (data.focus && window.jarvisFocusState) window.jarvisFocusState.set(data.focus);
     renderFinance(); renderSchedule(); renderWeather(); renderMarket();
+    if (typeof refreshMarket === "function") refreshMarket(false);
     $("backup-msg").textContent = "اتستوردت النسخة الاحتياطية: " + finState.goals.length + " هدف، " + finState.expenses.length + " مصروف، " + appts.length + " ميعاد" +
       (weatherState ? "، وطقس " + weatherState.city : "") +
       (marketAssets.some(function (a) { return a.price != null; }) ? "، وأسعار الخريطة" : "") +
@@ -4224,25 +4226,37 @@ $("wx-loc-btn").addEventListener("click", function () {
   }, { timeout: 12000, maximumAge: 300000 });
 });
 
-/* ===== خريطة التداول والعملات: أسعار الجلسة فقط — بدون أي خدمة خارجية ===== */
+/* ===== خريطة التداول والعملات: أسعار حية من مصادر عامة بدون مفاتيح =====
+   الدهب: Standard Bullion (bid/ask + تاريخ 24 ساعة) — مع نسبة المصدر.
+   الكريبتو: Binance Spot public market data (data-api.binance.vision) مقابل USDT. */
 var marketAssets = [
-  { key: "XAU", label: "الدهب XAU", price: null, change: null, low: null, high: null, custom: false },
-  { key: "BTC", label: "بيتكوين BTC", price: null, change: null, low: null, high: null, custom: false },
-  { key: "ETH", label: "إيثيريوم ETH", price: null, change: null, low: null, high: null, custom: false }
+  { key: "XAU", label: "الدهب XAU", price: null, change: null, low: null, high: null, custom: false, source: "Standard Bullion", updatedAt: "" },
+  { key: "BTC", label: "بيتكوين BTC", price: null, change: null, low: null, high: null, custom: false, source: "Binance Spot", updatedAt: "" },
+  { key: "ETH", label: "إيثيريوم ETH", price: null, change: null, low: null, high: null, custom: false, source: "Binance Spot", updatedAt: "" }
 ];
 var marketSummary = "";
 var marketUpdatedAt = "";
+var marketLoading = false;
+var marketLastFetch = 0;
 function marketCachedText() { return marketSummary; }
 function fmtPrice(n) {
   if (n == null || isNaN(n)) return "—";
   return "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: n < 10 ? 4 : 2 });
 }
+function marketTimeText(iso) {
+  if (!iso) return "";
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return "";
+  return d.toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit", second: "2-digit" });
+}
 function renderMarket() {
   $("mkt-list").innerHTML = marketAssets.map(function (a) {
     var chg = a.change == null ? '<span class="dim">—</span>'
       : '<span class="' + (a.change >= 0 ? "mkt-up" : "mkt-down") + '" dir="ltr">' + (a.change >= 0 ? "+" : "") + a.change.toFixed(2) + '%</span>';
-    var sr = (a.low != null && a.high != null)
-      ? '<div class="mkt-sr">دعم <span dir="ltr">' + fmtPrice(a.low) + '</span> · مقاومة <span dir="ltr">' + fmtPrice(a.high) + '</span></div>' : "";
+    var meta = [];
+    if (a.low != null && a.high != null) meta.push('دعم <span dir="ltr">' + fmtPrice(a.low) + '</span> · مقاومة <span dir="ltr">' + fmtPrice(a.high) + '</span>');
+    if (a.price != null && a.source) meta.push(esc(a.source) + (a.updatedAt ? " · " + esc(marketTimeText(a.updatedAt)) : ""));
+    var sr = meta.length ? '<div class="mkt-sr">' + meta.join(" — ") + '</div>' : "";
     return '<li class="mkt-row"><span class="sym">' + esc(a.label) + '</span>' +
       '<span class="pr mono" dir="ltr">' + fmtPrice(a.price) + '</span>' + chg +
       (a.custom ? '<button type="button" class="del" data-del-coin="' + esc(a.key) + '" aria-label="احذف عملة ' + esc(a.key) + '">' + icon("trash", 16) + '</button>' : '') +
@@ -4257,61 +4271,138 @@ function renderMarket() {
   });
   var gold = marketAssets.filter(function (a) { return a.key === "XAU"; })[0];
   if (gold && gold.price != null) {
-    if (gold.price >= 3740.55) alerts.push("سعر الدهب اللي سجلته وصل أو عدّى وقف الصفقة الورقية 3740.55 — راجع البوت، الصفقة ممكن تكون اتقفلت عند الوقف.");
-    else if (gold.price <= 3644.90) alerts.push("سعر الدهب اللي سجلته وصل أو نزل تحت هدف الصفقة الورقية الأول 3644.90 — راجع البوت، الصفقة ممكن تكون اتقفلت عند الهدف.");
-    else if (gold.price >= 3740.55 * 0.99) alerts.push("سعر الدهب اللي سجلته قرب من وقف الصفقة الورقية 3740.55 — راقب البوت.");
-    else if (gold.price <= 3644.90 * 1.01) alerts.push("سعر الدهب اللي سجلته قرب من هدف الصفقة الورقية الأول 3644.90 — راقب البوت.");
+    if (gold.price >= 3740.55) alerts.push("سعر الدهب الحي وصل أو عدّى وقف الصفقة الورقية 3740.55 — راجع البوت، الصفقة ممكن تكون اتقفلت عند الوقف.");
+    else if (gold.price <= 3644.90) alerts.push("سعر الدهب الحي وصل أو نزل تحت هدف الصفقة الورقية الأول 3644.90 — راجع البوت، الصفقة ممكن تكون اتقفلت عند الهدف.");
+    else if (gold.price >= 3740.55 * 0.99) alerts.push("سعر الدهب الحي قرب من وقف الصفقة الورقية 3740.55 — راقب البوت.");
+    else if (gold.price <= 3644.90 * 1.01) alerts.push("سعر الدهب الحي قرب من هدف الصفقة الورقية الأول 3644.90 — راقب البوت.");
   }
   var anyPrice = marketAssets.some(function (a) { return a.price != null; });
   $("mkt-alert").innerHTML = "<span>" + esc(alerts.length ? alerts.join(" ") :
-    anyPrice ? "تنبيه مخاطرة: مفيش حركة عنيفة في الأسعار اللي سجلتها. الصفقة الورقية: دهب Short من 3703.7، وقف 3740.55 وهدف أول 3644.90، مخاطرة $1 وحد خسارة يومي $3 — والتداول الحقيقي لسه ما بدأش."
-    : "سجّل سعر الدهب أو أي عملة تحت عشان التنبيهات تشتغل. الصفقة الورقية: دهب Short من 3703.7، وقف 3740.55 وهدف أول 3644.90، مخاطرة $1 وحد خسارة يومي $3 — والتداول الحقيقي لسه ما بدأش.") + "</span>";
-  if (anyPrice) {
-    $("mkt-src").textContent = "آخر سعر سجلته بنفسك" + (marketUpdatedAt ? " الساعة " + marketUpdatedAt : "") +
-      " في الجلسة الحالية بس — ما اتصلناش بأي خدمة أسعار. الدعم والمقاومة اللي دخلتهم مش تحليل فني ولا توصية.";
-  }
+    anyPrice ? "تنبيه مخاطرة: مفيش حركة عنيفة في الأسعار الحية دلوقتي. الصفقة الورقية: دهب Short من 3703.7، وقف 3740.55 وهدف أول 3644.90، مخاطرة $1 وحد خسارة يومي $3 — والتداول الحقيقي لسه ما بدأش."
+    : "بنحمّل الأسعار الحية عشان التنبيهات تشتغل. الصفقة الورقية: دهب Short من 3703.7، وقف 3740.55 وهدف أول 3644.90، مخاطرة $1 وحد خسارة يومي $3 — والتداول الحقيقي لسه ما بدأش.") + "</span>";
 
   var priced = marketAssets.filter(function (a) { return a.price != null; });
   marketSummary = priced.length
-    ? "الأسعار اللي سجلتها في الجلسة دي يا محمد:\n" + priced.map(function (a) {
+    ? "الأسعار الحية يا محمد:\n" + priced.map(function (a) {
         return "• " + a.label + ": " + fmtPrice(a.price) +
           (a.change != null ? " (" + (a.change >= 0 ? "+" : "") + a.change.toFixed(2) + "% في 24 ساعة)" : "") +
-          (a.low != null && a.high != null ? " — دعم " + fmtPrice(a.low) + " ومقاومة " + fmtPrice(a.high) : "");
-      }).join("\n") + "\nدي أسعار من إدخالك في الجلسة الحالية، والدعم والمقاومة أدنى وأعلى 24 ساعة تقريبيًا، مش توصية تداول."
+          (a.low != null && a.high != null ? " — دعم " + fmtPrice(a.low) + " ومقاومة " + fmtPrice(a.high) : "") +
+          (a.source ? " [" + a.source + (a.updatedAt ? " · " + marketTimeText(a.updatedAt) : "") + "]" : "");
+      }).join("\n") + "\nالدعم والمقاومة أدنى وأعلى 24 ساعة، مش توصية تداول. الصفقة الورقية: دهب Short من 3703.7، وقف 3740.55 وهدف أول 3644.90، مخاطرة $1 وحد خسارة يومي $3 — والتداول الحقيقي لسه ما بدأش."
     : "";
 }
+function marketFetchJson(url) {
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
+  return fetch(url, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+    .then(function (r) {
+      if (timer) clearTimeout(timer);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
+    .catch(function (e) { if (timer) clearTimeout(timer); throw e; });
+}
+function fetchGoldLive() {
+  var spotP = marketFetchJson("https://standardbullion.com/spot-prices.json");
+  var histP = marketFetchJson("https://standardbullion.com/api/v1/market/history?metal=XAU&range=24h")
+    .catch(function () { return null; });
+  return Promise.all([spotP, histP]).then(function (res) {
+    var spot = res[0], hist = res[1];
+    var gold = (spot.metals || []).filter(function (m) { return m.symbol === "XAU"; })[0];
+    if (!gold || !(Number(gold.ask) > 0) || !(Number(gold.bid) > 0)) throw new Error("gold unavailable");
+    var price = (Number(gold.ask) + Number(gold.bid)) / 2;
+    var change = gold.changeToday && isFinite(Number(gold.changeToday.percent)) ? Number(gold.changeToday.percent) : null;
+    var low = null, high = null;
+    var points = hist && Array.isArray(hist.points) ? hist.points.filter(function (pt) { return pt && Number(pt.price) > 0; }) : [];
+    if (points.length > 1) {
+      var prices = points.map(function (pt) { return Number(pt.price); });
+      low = Math.min.apply(null, prices.concat([price]));
+      high = Math.max.apply(null, prices.concat([price]));
+      var first = points[0], firstPrice = Number(first.price);
+      var firstTime = new Date(first.t).getTime();
+      if (firstPrice > 0 && isFinite(firstTime) && (Date.now() - firstTime) >= 20 * 3600 * 1000) {
+        change = (price / firstPrice - 1) * 100;
+      }
+    }
+    return { price: price, change: change, low: low, high: high,
+      source: "Standard Bullion", updatedAt: spot.updated || new Date().toISOString() };
+  });
+}
+function fetchCryptoLive(asset) {
+  var pair = asset.key + "USDT";
+  return marketFetchJson("https://data-api.binance.vision/api/v3/ticker/24hr?symbol=" + encodeURIComponent(pair))
+    .then(function (t) {
+      var price = Number(t.lastPrice);
+      if (!(price > 0)) throw new Error("crypto unavailable");
+      return { price: price,
+        change: isFinite(Number(t.priceChangePercent)) ? Number(t.priceChangePercent) : null,
+        low: Number(t.lowPrice) > 0 ? Number(t.lowPrice) : null,
+        high: Number(t.highPrice) > 0 ? Number(t.highPrice) : null,
+        source: "Binance Spot",
+        updatedAt: t.closeTime ? new Date(Number(t.closeTime)).toISOString() : new Date().toISOString() };
+    });
+}
+function refreshMarket(manual) {
+  if (marketLoading) return Promise.resolve(false);
+  marketLoading = true;
+  var status = $("mkt-live-status");
+  var btn = $("mkt-refresh");
+  if (status) { status.textContent = "بنحدّث الأسعار الحية…"; status.classList.remove("err"); }
+  if (btn) btn.disabled = true;
+  var jobs = marketAssets.map(function (asset) {
+    var job = asset.key === "XAU" ? fetchGoldLive() : fetchCryptoLive(asset);
+    return job.then(function (data) {
+      asset.price = data.price; asset.change = data.change;
+      asset.low = data.low; asset.high = data.high;
+      asset.source = data.source; asset.updatedAt = data.updatedAt;
+      return true;
+    }).catch(function () { return false; });
+  });
+  return Promise.all(jobs).then(function (results) {
+    marketLoading = false;
+    marketLastFetch = Date.now();
+    var ok = results.filter(Boolean).length;
+    if (ok) marketUpdatedAt = new Date().toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit", second: "2-digit" });
+    renderMarket();
+    if (status) {
+      if (ok === results.length) {
+        status.textContent = "● لايف — آخر تحديث " + marketUpdatedAt + " · بيتحدث تلقائيًا كل دقيقة";
+        status.classList.remove("err");
+      } else if (ok > 0) {
+        status.textContent = "● لايف جزئيًا — آخر تحديث " + marketUpdatedAt + " · مصدر من المصادر مش بيرد دلوقتي";
+        status.classList.remove("err");
+      } else {
+        status.textContent = "مش قادر أوصل لمصادر الأسعار دلوقتي — اتأكد من النت ودوس «حدّث الأسعار».";
+        status.classList.add("err");
+      }
+    }
+    if (btn) btn.disabled = false;
+    return ok > 0;
+  });
+}
+$("mkt-refresh").addEventListener("click", function () { refreshMarket(true); });
 $("mkt-form").addEventListener("submit", function (e) {
   e.preventDefault();
   var sym = $("mkt-symbol").value.trim().toUpperCase().replace(/USDT$/, "");
-  var price = parseFloat($("mkt-price").value);
-  var changeRaw = $("mkt-change").value.trim();
-  var lowRaw = $("mkt-low").value.trim();
-  var highRaw = $("mkt-high").value.trim();
   var err = $("mkt-error");
   function fail(msg) { err.textContent = msg; err.hidden = false; }
-  if (!/^[A-Z0-9]{2,10}$/.test(sym)) { fail("اكتب رمز الأصل بحروف إنجليزية، مثال: XAU أو BTC أو SOL."); return; }
-  if (!isFinite(price) || price <= 0) { fail("اكتب السعر الحالي بالدولار عشان يتسجل في الخريطة."); $("mkt-price").focus(); return; }
-  var change = changeRaw === "" ? null : parseFloat(changeRaw);
-  var low = lowRaw === "" ? null : parseFloat(lowRaw);
-  var high = highRaw === "" ? null : parseFloat(highRaw);
-  if ((changeRaw !== "" && !isFinite(change)) || (lowRaw !== "" && !(low > 0)) || (highRaw !== "" && !(high > 0))) {
-    fail("راجع الأرقام الاختيارية: التغير والدعم والمقاومة لازم تكون أرقام صحيحة."); return;
-  }
-  if (low != null && high != null && low > high) { fail("الدعم لازم يكون أقل من المقاومة أو يساويها."); return; }
+  if (!/^[A-Z0-9]{2,10}$/.test(sym) || sym === "XAU") { fail("اكتب رمز عملة كريبتو بحروف إنجليزية، مثال: SOL أو XRP."); return; }
   err.hidden = true;
   var asset = marketAssets.filter(function (a) { return a.key === sym; })[0];
-  if (!asset) {
-    asset = { key: sym, label: sym, price: null, change: null, low: null, high: null, custom: true };
+  var isNew = !asset;
+  if (isNew) {
+    asset = { key: sym, label: sym, price: null, change: null, low: null, high: null, custom: true, source: "Binance Spot", updatedAt: "" };
     marketAssets.push(asset);
+    renderMarket();
   }
-  asset.price = price;
-  asset.change = change;
-  asset.low = low;
-  asset.high = high;
-  marketUpdatedAt = new Date().toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" });
-  $("mkt-symbol").value = ""; $("mkt-price").value = ""; $("mkt-change").value = "";
-  $("mkt-low").value = ""; $("mkt-high").value = "";
-  renderMarket();
+  $("mkt-symbol").value = "";
+  refreshMarket(true).then(function () {
+    if (isNew && asset.price == null) {
+      marketAssets = marketAssets.filter(function (a) { return a.key !== sym; });
+      renderMarket();
+      fail("الرمز " + sym + " مش متاح كزوج USDT على Binance Spot، فما اتضافش.");
+    }
+  });
 });
 document.addEventListener("click", function (e) {
   var dc = e.target.closest("[data-del-coin]");
@@ -4319,6 +4410,10 @@ document.addEventListener("click", function (e) {
     marketAssets = marketAssets.filter(function (a) { return a.key !== dc.getAttribute("data-del-coin"); });
     renderMarket();
   }
+});
+setInterval(function () { if (!document.hidden) refreshMarket(false); }, 60000);
+document.addEventListener("visibilitychange", function () {
+  if (!document.hidden && Date.now() - marketLastFetch > 60000) refreshMarket(false);
 });
 
 /* تشغيل أولي — كل الحالة في ذاكرة الجلسة فقط */
@@ -4328,6 +4423,7 @@ renderFinance();
 renderSchedule();
 renderWeather();
 renderMarket();
+refreshMarket(false);
 renderNet();
 </script>
 </body>
