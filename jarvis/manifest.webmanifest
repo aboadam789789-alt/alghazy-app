@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "JARVIS — لوحة تحكمك",
+  "short_name": "JARVIS",
+  "description": "JARVIS — لوحة تحكمك الشخصية: مهام وعادات وأولويات وملاحظات ومؤقت تركيز ومحادثة صوتية. بياناتك على جهازك فقط.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#020814",
+  "theme_color": "#020814",
+  "icons": [
+    {
+      "src": "jarvis-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "jarvis-icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
