@@ -854,6 +854,20 @@ input[type="number"]:focus,input[type="date"]:focus,input[type="time"]:focus{bor
         <h2><span class="hex hicon" style="background:linear-gradient(140deg,color-mix(in srgb,var(--t-cyan) 33.3%,transparent),color-mix(in srgb,var(--t-blue) 33.3%,transparent));color:var(--t-cyan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>كلّم JARVIS</h2>
         <span class="badge b-cyan" id="chat-badge">صوت ونص</span>
       </header>
+      <details id="ai-settings" style="margin:.5rem 0;border:1px solid color-mix(in srgb,var(--t-cyan) 35%,transparent);border-radius:.75rem;padding:.625rem .75rem">
+        <summary style="cursor:pointer;font-weight:900;color:var(--t-cyan)">🤖 النموذج الذكي الآمن <span class="small dim" id="ai-status">غير مفعّل — الردود المحلية شغالة</span></summary>
+        <p class="small dim" style="margin:.5rem 0">اربط خادمك الوسيط (Cloudflare Worker) عشان JARVIS يجاوب بحرية أكتر. مفتاح النموذج يفضل سرًا عند الخادم، وممنوع تحطه هنا أو في الشات. اللي بيتحط هنا رابط الوسيط وكود دخولك الشخصي بس.</p>
+        <div style="display:grid;gap:.5rem">
+          <input type="url" id="ai-proxy-url" dir="ltr" placeholder="https://jarvis-mohamed-ai....workers.dev" autocomplete="off" aria-label="رابط الخادم الوسيط" />
+          <input type="password" id="ai-access-code" placeholder="كود دخولك الشخصي للوسيط" autocomplete="current-password" aria-label="كود دخول الوسيط" />
+          <label class="small" style="display:flex;gap:.4rem;align-items:center"><input type="checkbox" id="ai-remember" /> افتكر الرابط والكود على الجهاز ده بس</label>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <button type="button" class="btn" id="ai-save-test">حفظ واختبار النموذج</button>
+            <button type="button" class="btn btn-red" id="ai-clear">إيقاف ومسح الإعداد</button>
+          </div>
+          <p class="small dim" id="ai-settings-msg" style="margin:0"></p>
+        </div>
+      </details>
       <div class="chips" style="margin-bottom:.5rem">
         <button type="button" class="chip quick" data-q="إيه أخطر حاجة في الاعتمادات؟" style="border-color:color-mix(in srgb,var(--t-amber) 46.7%,transparent);background:linear-gradient(140deg,color-mix(in srgb,var(--t-amber) 18%,transparent),color-mix(in srgb,var(--t-amber) 7.1%,transparent))">إيه أخطر حاجة في الاعتمادات؟</button>
         <button type="button" class="chip quick" data-q="صفقة البوت وصلت لفين؟" style="border-color:color-mix(in srgb,var(--t-green) 46.7%,transparent);background:linear-gradient(140deg,color-mix(in srgb,var(--t-green) 18%,transparent),color-mix(in srgb,var(--t-green) 7.1%,transparent))">صفقة البوت وصلت لفين؟</button>
@@ -884,7 +898,7 @@ input[type="number"]:focus,input[type="date"]:focus,input[type="time"]:focus{bor
 
       <form class="row" id="chat-form">
         <input type="text" id="chat-input" class="chat-input" aria-label="اكتب سؤالك لـ JARVIS هنا"
-          placeholder="اكتب سؤالك هنا… مثال: نظم يومي أو حلل مصروفاتي" enterkeyhint="send" autocomplete="off" maxlength="600" />
+          placeholder="اكتب سؤالك هنا… مثال: نظم يومي أو حلل مصروفاتي" enterkeyhint="send" autocomplete="off" maxlength="2000" />
         <button type="button" class="btn btn-mic" id="mic-btn" aria-label="اتكلم بصوتك" aria-pressed="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
         </button>
@@ -2201,7 +2215,7 @@ function smartPrivateSummary() {
 }
 function smartHelpText() {
   if (JARVIS_BOARD_KIND === "private") {
-    return "أنا مساعد محلي داخل لوحتك يا محمد، مش Muse الكامل ومش ببحث في الإنترنت. أقدر أساعدك في:\n" +
+    return "أنا مساعد لوحتك يا محمد. الأوامر والحسابات والأسعار الحية محلية، والأسئلة المفتوحة تروح للنموذج الذكي الآمن لو فعّلته من إعدادات المحادثة. أقدر أساعدك في:\n" +
       "• ملخص يومي / نظم يومي / راجع أسبوعي / أبدأ بإيه؟\n" +
       "• الاعتمادات والغازي وERP وصفقة البوت ومواقع الورش من بيانات اللوحة المؤرخة\n" +
       "• ضيف أولوية … / ضيف مصروف ٥٠ أكل / مصروفاتي / حلل مصروفاتي / مواعيدي\n" +
@@ -2224,7 +2238,7 @@ function smartHelpText() {
     "المعلومات الحية زي الأخبار والأسعار الحالية مش عندي؛ اللي عندي بيانات لوحتك المسجلة بس.";
 }
 function jarvisSmartFallback() {
-  return "مش متأكد إني فهمت قصدك، ومش هخترع إجابة. أنا مساعد محلي داخل اللوحة، مش Muse الكامل ومش ببحث في الإنترنت.\n" +
+  return "سؤالك مفتوح أكتر من أوامر اللوحة المحلية. فعّل «النموذج الذكي الآمن» من إعدادات المحادثة عشان أجاوب بحرية، أو جرّب صياغة من اللي تحت.\n" +
     "جرّب صياغة أوضح زي: «نظم يومي»، «حلل مصروفاتي»، «نصيحة تركيز»، «احسب خصم ٢٠٪ من ٥٠٠»، «حوّل ٥ كم لميل»، «مهارات التداول»، أو «إزاي أثبت التطبيق؟». وقول «مساعدة» لكل اللي أقدر أعمله.";
 }
 function smartConversion(n) {
@@ -2838,17 +2852,113 @@ function jarvisAnswer(raw) {
   return { reply: jarvisSmartFallback(), action: "none" };
 }
 
+/* ===== النموذج الذكي عبر خادم وسيط آمن =====
+   لا يوجد أي مفتاح نموذج في الصفحة. الرابط وكود الدخول الشخصي يدخلهما محمد،
+   ويبقيان في ذاكرة الجلسة إلا إذا اختار صراحة تذكرهما على جهازه. */
+var jarvisAiProxyUrl = "";
+var jarvisAiAccessCode = "";
+try {
+  var savedAi = JSON.parse(localStorage.getItem("jarvisAiProxyV1") || "null");
+  if (savedAi && savedAi.url && savedAi.code) {
+    jarvisAiProxyUrl = String(savedAi.url);
+    jarvisAiAccessCode = String(savedAi.code);
+    if ($("ai-proxy-url")) $("ai-proxy-url").value = jarvisAiProxyUrl;
+    if ($("ai-access-code")) $("ai-access-code").value = jarvisAiAccessCode;
+    if ($("ai-remember")) $("ai-remember").checked = true;
+  }
+} catch (e) {}
+function jarvisAiConfigured() { return !!(jarvisAiProxyUrl && jarvisAiAccessCode); }
+function renderJarvisAiStatus(text) {
+  var el = $("ai-status");
+  if (el) el.textContent = text || (jarvisAiConfigured() ? "مفعّل عبر خادم وسيط آمن" : "غير مفعّل — الردود المحلية شغالة");
+}
+renderJarvisAiStatus();
+function jarvisAiShouldUseRemote(question, localRes) {
+  if (!jarvisAiConfigured() || (localRes && localRes.action && localRes.action !== "none")) return false;
+  var q = norm(question);
+  var localFirst = ["ابعت ايميل","انشر بوست","تداول حقيقي","احذف","مسوده","ضيف اولويه","ضيف مهمه",
+    "اسعار","سعر الدهب","سعر البيتكوين","احسب حجم","قائمه فحص","سجل صفقاتي","قواعد تجربه",
+    "نظم يومي","حلل مصروفاتي","ملخص يومي","راجع اسبوعي","مواعيدي","مصروفاتي","الاعتمادات",
+    "صفقه البوت","حول ","احسب خصم","متوسط","الساعه كام","بكره ايه","فاضل كام يوم",
+    "اثبت التطبيق","نسخه احتياطيه","مهارات التداول","الطقس"];
+  for (var i = 0; i < localFirst.length; i++) if (q.indexOf(localFirst[i]) !== -1) return false;
+  return true;
+}
+function jarvisAiRemoteReply(question) {
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 30000) : null;
+  var history = messages.slice(-8).map(function (m) {
+    return { role: m.role === "jarvis" ? "assistant" : "user", content: String(m.text || "").slice(0, 2000) };
+  });
+  var context = "";
+  try { if (typeof marketSummary === "string" && marketSummary) context += marketSummary + "\n"; } catch (e) {}
+  context += "قواعد التداول: تجربة ورقية 50 دولارًا، مخاطرة دولار للصفقة، حد خسارة يومي 3 دولارات، صفقة واحدة، لا إشارات مضمونة ولا تنفيذ حقيقي.";
+  return fetch(jarvisAiProxyUrl.replace(/\/$/, "") + "/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Jarvis-Code": jarvisAiAccessCode },
+    body: JSON.stringify({ messages: history, context: context }),
+    signal: ctrl ? ctrl.signal : undefined
+  }).then(function (r) {
+    if (timer) clearTimeout(timer);
+    return r.json().catch(function () { return {}; }).then(function (data) {
+      if (!r.ok || !data.reply) throw new Error(data.error || ("HTTP " + r.status));
+      return String(data.reply);
+    });
+  }).catch(function (e) { if (timer) clearTimeout(timer); throw e; });
+}
+if ($("ai-save-test")) $("ai-save-test").addEventListener("click", function () {
+  var url = $("ai-proxy-url").value.trim().replace(/\/$/, "");
+  var code = $("ai-access-code").value.trim();
+  var msg = $("ai-settings-msg");
+  if (!/^https:\/\/[^\s]+$/i.test(url)) { msg.textContent = "حط رابط الخادم الوسيط الصحيح اللي بيبدأ بـ https://"; return; }
+  if (code.length < 12) { msg.textContent = "كود الدخول لازم يكون 12 حرفًا على الأقل. اختار كودًا طويلًا وحطه نفسه كـSecret في Cloudflare، وما تبعتهوش في الشات."; return; }
+  jarvisAiProxyUrl = url; jarvisAiAccessCode = code;
+  try {
+    if ($("ai-remember").checked) localStorage.setItem("jarvisAiProxyV1", JSON.stringify({ url: url, code: code }));
+    else localStorage.removeItem("jarvisAiProxyV1");
+  } catch (e) {}
+  msg.textContent = "بختبر النموذج…";
+  messages.push({ id: nextId++, role: "user", text: "رد بكلمة: جاهز" });
+  jarvisAiRemoteReply("رد بكلمة: جاهز").then(function (reply) {
+    messages.pop();
+    renderJarvisAiStatus("مفعّل ومتصل ✅");
+    msg.textContent = "تمام، النموذج رد: " + reply.slice(0, 80);
+  }).catch(function (e) {
+    messages.pop();
+    renderJarvisAiStatus("محفوظ لكن الاختبار فشل — الردود المحلية شغالة");
+    msg.textContent = "الاختبار فشل (" + e.message + "). راجع رابط Worker وكود الدخول وSecret في Cloudflare. الردود المحلية لسه شغالة.";
+  });
+});
+if ($("ai-clear")) $("ai-clear").addEventListener("click", function () {
+  jarvisAiProxyUrl = ""; jarvisAiAccessCode = "";
+  $("ai-proxy-url").value = ""; $("ai-access-code").value = ""; $("ai-remember").checked = false;
+  try { localStorage.removeItem("jarvisAiProxyV1"); } catch (e) {}
+  renderJarvisAiStatus();
+  $("ai-settings-msg").textContent = "اتوقف النموذج واتمسح الإعداد من الجهاز. الردود المحلية شغالة.";
+});
 function askJarvis(question) {
   messages.push({ id: nextId++, role: "user", text: question });
   suggestion = null; renderSuggestion();
   setMode("thinking"); renderChat();
-  setTimeout(function () {
-    var res = jarvisAnswer(question);
+  var localRes = jarvisAnswer(question);
+  function finish(res) {
     messages.push({ id: nextId++, role: "jarvis", text: res.reply });
     suggestion = res.action && res.action !== "none" ? res : null;
     setMode("idle"); renderChat(); renderSuggestion();
     speakText(res.reply);
-  }, 650);
+  }
+  if (!jarvisAiShouldUseRemote(question, localRes)) {
+    setTimeout(function () { finish(localRes); }, 350);
+    return;
+  }
+  jarvisAiRemoteReply(question).then(function (reply) {
+    finish({ reply: reply, action: "none" });
+  }).catch(function () {
+    var fallback = localRes.reply.indexOf("مش متأكد إني فهمت قصدك") === 0
+      ? "النموذج الذكي مش متاح لحظيًا، فهرد محليًا على قد بيانات اللوحة. جرّب تسألني عن تنظيم يومك، مصروفاتك، مهارات التداول، أو أعد المحاولة بعد شوية."
+      : localRes.reply + "\n\n(النموذج الذكي مش متاح لحظيًا، فده رد محلي من اللوحة.)";
+    finish({ reply: fallback, action: localRes.action });
+  });
 }
 $("suggest-no").addEventListener("click", function () { suggestion = null; renderSuggestion(); });
 $("suggest-go").addEventListener("click", function () {
