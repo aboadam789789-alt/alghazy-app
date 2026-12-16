@@ -628,11 +628,11 @@ input[type="date"].field,input[type="time"].field{color-scheme:dark}
 
     <section class="card" id="cardChat">
       <h2><span class="ic">🤖</span> كلّم JARVIS</h2>
-      <p class="sub">اكتب أو دوس الميكروفون واتكلم بالعربي. المساعد بيشتغل على جهازك وبيفهم أوامر لوحتك.</p>
+      <p class="sub">اكتب أو دوس الميكروفون واتكلم بالعربي. أنا مساعد محلي داخل اللوحة، مش Muse الكامل ومش ببحث في الإنترنت؛ ألخص بياناتك المسجلة، وأدي نصائح عامة، وأحسب وأحوّل وحدات على جهازك.</p>
       <div class="chat-log" id="chatLog" aria-live="polite"></div>
       <div class="chips" id="chips"></div>
       <form class="chat-row" id="chatForm">
-        <input class="field" id="chatInput" type="text" maxlength="300" placeholder="اكتب أمرك… مثال: ضيف مهمة أذاكر ساعة">
+        <input class="field" id="chatInput" type="text" maxlength="300" placeholder="اكتب سؤالك… مثال: نظم يومي أو حلل مصروفاتي">
         <button class="mic-btn" id="micBtn" type="button" aria-label="اتكلم بصوتك">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
         </button>
@@ -664,6 +664,10 @@ input[type="date"].field,input[type="time"].field{color-scheme:dark}
             <li><span class="cmd">ملخص يومي</span> و <span class="cmd">الساعة كام</span></li>
             <li><span class="cmd">احسب ٢٥٠ × ٤</span> و <span class="cmd">ابدأ تركيز ٢٥ دقيقة</span></li>
             <li><span class="cmd">غيّر الثيم لماتريكس</span></li>
+            <li><span class="cmd">نظم يومي</span> و <span class="cmd">حلل مصروفاتي</span> و <span class="cmd">راجع أسبوعي</span></li>
+            <li><span class="cmd">نصيحة تركيز</span> و <span class="cmd">إزاي أوفر؟</span></li>
+            <li><span class="cmd">احسب خصم ٢٠٪ من ٥٠٠</span> و <span class="cmd">حوّل ٥ كم لميل</span></li>
+            <li>المساعد محلي داخل اللوحة، مش Muse الكامل ومش بيبحث في الإنترنت ولا بيخترع أخبار أو أسعار حية.</li>
           </ul>
         </div>
         <div class="g">
@@ -1418,7 +1422,723 @@ function daySummary(){
     lines.push("لوحتك لسه فاضية — قولي «ضيف مهمة …» أو «ضيف عادة …» ونبدأ.");
   return lines.join("\n");
 }
-var HELP="أقدر أساعدك في لوحتك، جرّب تقولي:\n• ضيف مهمة أذاكر ساعة\n• ضيف عادة أشرب مية\n• ضيف أولوية أخلص التقرير\n• ضيف ملاحظة فكرة مشروع\n• خلصت مهمة المذاكرة\n• ضيف مصروف ٥٠ أكل / مصروفاتي / أهدافي المالية\n• مواعيدي / الطقس\n• ملخص يومي / مهامي / عاداتي\n• الساعة كام / النهارده إيه\n• احسب ٢٥٠ × ٤\n• ابدأ تركيز ٢٥ دقيقة\n• غيّر الثيم لماتريكس أو آيرون مان أو أزرق\n• اسمي أحمد";
+var JARVIS_BOARD_KIND = "public";
+/* ===== محادثة JARVIS المحلية الموسعة =====
+   مساعد محلي داخل اللوحة فقط: يفهم أوامر اللوحة وبياناتها المسجلة،
+   ويقدم نصائح عامة وحسابات وتحويلات من غير إنترنت أو مفاتيح API.
+   ليس Muse الكامل، ولا يبحث في الإنترنت، ولا يخترع معلومات حية. */
+function smartNorm(s) {
+  return String(s == null ? "" : s)
+    .replace(/[٠-٩]/g, function (c) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(c)); })
+    .replace(/[۰-۹]/g, function (c) { return String("۰۱۲۳۴۵۶۷۸۹".indexOf(c)); })
+    .replace(/[ً-ٰٟ]/g, "")
+    .replace(/[إأآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
+    .replace(/ؤ/g, "و").replace(/ئ/g, "ي")
+    .replace(/[؟?!.,،:؛"'«»()\[\]]/g, " ")
+    .replace(/\s+/g, " ").toLowerCase().trim();
+}
+function smartHas(n, words) {
+  for (var i = 0; i < words.length; i++) if (n.indexOf(words[i]) !== -1) return true;
+  return false;
+}
+function smartNums(n) {
+  var out = [], m, re = /-?\d+(?:\.\d+)?/g;
+  while ((m = re.exec(n)) !== null) out.push(parseFloat(m[0]));
+  return out;
+}
+function smartFmt(v) {
+  if (!isFinite(v)) return "غير معرفة";
+  var r = Math.round(v * 10000) / 10000;
+  return r.toLocaleString("en-US", { maximumFractionDigits: 4 });
+}
+function smartDateText(d) {
+  try {
+    return d.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  } catch (e) { return d.toDateString(); }
+}
+function smartParseDate(n) {
+  var m = n.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+  m = n.match(/(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/);
+  if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
+  return null;
+}
+function smartEvalExpr(src) {
+  var s = String(src).replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-")
+    .replace(/,/g, "").replace(/\s+/g, "");
+  if (!s || !/^[0-9.+\-*/()%^]+$/.test(s)) return null;
+  var i = 0;
+  function parseExpr() {
+    var v = parseTerm(); if (v === null) return null;
+    while (s[i] === "+" || s[i] === "-") {
+      var op = s[i++], r = parseTerm(); if (r === null) return null;
+      v = op === "+" ? v + r : v - r;
+    }
+    return v;
+  }
+  function parseTerm() {
+    var v = parseFactor(); if (v === null) return null;
+    while (s[i] === "*" || s[i] === "/") {
+      var op = s[i++], r = parseFactor(); if (r === null) return null;
+      if (op === "/" && r === 0) return null;
+      v = op === "*" ? v * r : v / r;
+    }
+    return v;
+  }
+  function parseFactor() {
+    var v = parsePrimary(); if (v === null) return null;
+    if (s[i] === "^") { i++; var r = parseFactor(); if (r === null) return null; v = Math.pow(v, r); }
+    return v;
+  }
+  function parsePrimary() {
+    if (s[i] === "-") { i++; var nv = parsePrimary(); return nv === null ? null : -nv; }
+    if (s[i] === "+") { i++; return parsePrimary(); }
+    if (s[i] === "(") {
+      i++; var v = parseExpr();
+      if (v === null || s[i] !== ")") return null;
+      i++;
+    } else {
+      var m = /^\d*\.?\d+/.exec(s.slice(i));
+      if (!m) return null;
+      i += m[0].length; v = parseFloat(m[0]);
+    }
+    while (s[i] === "%") { i++; v = v / 100; }
+    return v;
+  }
+  var out = parseExpr();
+  return (out === null || i !== s.length || !isFinite(out)) ? null : out;
+}
+function smartBoardData() {
+  var d = { kind: JARVIS_BOARD_KIND, priorities: [], tasks: [], habits: [], appointments: [],
+    expenses: [], goals: [], focusSessions: 0, focusMinutes: 0, lessonsDone: 0, lessonsTotal: 0 };
+  if (JARVIS_BOARD_KIND === "public" && typeof state !== "undefined") {
+    d.priorities = (state.priorities || []).slice();
+    d.tasks = (state.tasks || []).slice();
+    d.habits = (state.habits || []).map(function (h) {
+      return { name: h.name, doneToday: !!(h.days && h.days[todayKey()]),
+        streak: (typeof habitStreak === "function" ? habitStreak(h) : 0) };
+    });
+    d.appointments = (state.schedule || []).slice();
+    d.expenses = (state.finance && state.finance.expenses || []).slice();
+    d.goals = (state.finance && state.finance.goals || []).slice();
+    if (state.focus && state.focus.date === todayKey()) {
+      d.focusSessions = state.focus.sessions || 0;
+      d.focusMinutes = state.focus.minutes || 0;
+    }
+  } else {
+    if (typeof priorities !== "undefined") {
+      d.priorities = priorities.filter(function (p) { return !p.done; })
+        .map(function (p) { return p.text; });
+      d.tasks = priorities.map(function (p) { return { text: p.text, done: !!p.done, pri: "mid" }; });
+    }
+    if (typeof lessons !== "undefined") {
+      d.lessonsTotal = lessons.length;
+      d.lessonsDone = lessons.filter(function (l) { return l.done; }).length;
+    }
+    if (typeof finState !== "undefined") {
+      d.expenses = (finState.expenses || []).slice();
+      d.goals = (finState.goals || []).slice();
+    }
+    if (typeof appts !== "undefined") d.appointments = appts.slice();
+    if (window.jarvisHabitsState) {
+      var tk = new Date();
+      var key = tk.getFullYear() + "-" + String(tk.getMonth() + 1).padStart(2, "0") + "-" +
+        String(tk.getDate()).padStart(2, "0");
+      d.habits = window.jarvisHabitsState.get().map(function (h) {
+        var checks = h.checks || [], set = {}, streak = 0, cur = new Date();
+        checks.forEach(function (c) { set[c] = true; });
+        function k(dt) {
+          return dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" +
+            String(dt.getDate()).padStart(2, "0");
+        }
+        if (!set[k(cur)]) cur.setDate(cur.getDate() - 1);
+        while (set[k(cur)]) { streak++; cur.setDate(cur.getDate() - 1); }
+        return { name: h.name, doneToday: !!set[key], streak: streak };
+      });
+    }
+    if (window.jarvisFocusState) {
+      var f = window.jarvisFocusState.get() || {};
+      d.focusSessions = f.doneToday || 0;
+      d.focusMinutes = d.focusSessions * (f.focusMin || 25);
+    }
+  }
+  return d;
+}
+function smartMoney(v) {
+  if (typeof money === "function") return money(v);
+  return smartFmt(v);
+}
+function smartMonthExpenses(d) {
+  var now = new Date();
+  var prefix = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+  return d.expenses.filter(function (e) { return String(e.date || "").slice(0, 7) === prefix; });
+}
+function smartFinanceAnalysis() {
+  var d = smartBoardData(), month = smartMonthExpenses(d);
+  var total = month.reduce(function (a, e) { return a + (Number(e.amount) || 0); }, 0);
+  var now = new Date(), day = now.getDate();
+  var daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  var lines = ["تحليل مصروفاتك من اللي سجلته في اللوحة بس:"];
+  if (!month.length && !d.goals.length) {
+    return "لسه مفيش مصروفات أو أهداف مسجلة أحللها. سجّل مصروفاتك أسبوع واحد على الأقل، وبعدها اسألني «حلل مصروفاتي» وهطلع لك أكبر تصنيف ومتوسطك اليومي وخطوة توفير عملية.";
+  }
+  if (month.length) {
+    var cats = {};
+    month.forEach(function (e) { cats[e.cat || "أخرى"] = (cats[e.cat || "أخرى"] || 0) + (Number(e.amount) || 0); });
+    var names = Object.keys(cats).sort(function (a, b) { return cats[b] - cats[a]; });
+    var top = names[0], avg = total / day, projected = avg * daysInMonth;
+    lines.push("• مصروفات الشهر لحد دلوقتي: " + smartMoney(total) + " في " + month.length + " عملية.");
+    lines.push("• متوسطك اليومي: " + smartMoney(avg) + "، ولو كملت بنفس المعدل تقدير آخر الشهر حوالي " + smartMoney(projected) + " (تقدير من المسجل، مش رقم مؤكد).");
+    if (top) {
+      var share = total ? Math.round(cats[top] / total * 100) : 0;
+      lines.push("• أكبر تصنيف: " + top + " بـ" + smartMoney(cats[top]) + " (" + share + "٪ من مصروفات الشهر).");
+      lines.push("• خطوة عملية: خفّض «" + top + "» ١٠٪ بس الشهر الجاي، توفّر حوالي " + smartMoney(cats[top] * 0.1) + " من غير حرمان كبير.");
+    }
+    if (names.length > 1) {
+      lines.push("• باقي التصنيفات: " + names.slice(1, 4).map(function (c) {
+        return c + " " + smartMoney(cats[c]);
+      }).join("، ") + ".");
+    }
+  }
+  if (d.goals.length) {
+    lines.push("• أهدافك: " + d.goals.map(function (g) {
+      var pct = g.target > 0 ? Math.min(100, Math.round((Number(g.saved) || 0) / g.target * 100)) : 0;
+      var left = Math.max(0, (Number(g.target) || 0) - (Number(g.saved) || 0));
+      return g.name + " " + pct + "٪ (فاضل " + smartMoney(left) + ")";
+    }).join("، ") + ".");
+  }
+  lines.push("راجع التحليل ده آخر كل أسبوع، وعدّل تصنيف واحد بس في المرة عشان الاستمرار يبقى سهل.");
+  return lines.join("\n");
+}
+function smartDayPlan() {
+  var d = smartBoardData(), now = new Date(), dow = now.getDay();
+  var openTasks = d.tasks.filter(function (t) { return !t.done; });
+  var order = { high: 0, mid: 1, low: 2 };
+  openTasks.sort(function (a, b) { return (order[a.pri] || 1) - (order[b.pri] || 1); });
+  var todays = d.appointments.filter(function (a) { return +a.day === dow; })
+    .sort(function (a, b) { return String(a.time || "99:99").localeCompare(String(b.time || "99:99")); });
+  var habitsLeft = d.habits.filter(function (h) { return !h.doneToday; });
+  var lines = ["خطة عملية ليومك من بيانات لوحتك:"];
+  if (d.priorities.length) lines.push("١) أهم أولوية تبدأ بيها: " + d.priorities[0] + ".");
+  else if (openTasks.length) lines.push("١) ابدأ بأهم مهمة مفتوحة: " + openTasks[0].text + ".");
+  else lines.push("١) حدد نتيجة واحدة عايز تخلصها النهارده واكتبها كأولوية، عشان اليوم ما يمشيش في مهام صغيرة بس.");
+  if (todays.length) {
+    lines.push("٢) مواعيد النهارده: " + todays.map(function (a) {
+      return (a.time ? a.time + " " : "") + a.title;
+    }).join("، ") + ". حضّر قبل أول ميعاد بـ١٥ دقيقة.");
+  } else {
+    lines.push("٢) مفيش مواعيد مسجلة النهارده، فاحجز أول جلسة تركيز ٢٥ دقيقة للمهمة الأهم قبل ما تفتح أي مشتتات.");
+  }
+  if (openTasks.length > 1) {
+    lines.push("٣) بعدها: " + openTasks.slice(1, 4).map(function (t) { return t.text; }).join("، ") + ".");
+  }
+  if (habitsLeft.length) {
+    lines.push("٤) عادات لسه ما اتعملتش: " + habitsLeft.map(function (h) { return h.name; }).join("، ") +
+      ". اربط كل واحدة بحدث ثابت زي بعد الفطار أو قبل النوم.");
+  } else if (d.habits.length) {
+    lines.push("٤) عادات النهارده خلصت كلها، عاش. حافظ على السلسلة بكره بنفس المعاد.");
+  }
+  lines.push("٥) آخر اليوم: علّم على اللي خلص، سجّل مصروفاتك، واكتب أولوية بكره في سطر واحد.");
+  if (JARVIS_BOARD_KIND === "private") {
+    lines.push("ملحوظة الشغل: أرقام الاعتمادات والصفقة في اللوحة لقطات مؤرخة (١٣ و١٤ ديسمبر)، فاستخدمها كمتابعة مش كحالة حية.");
+  }
+  var stepNo = 0, arabicNums = ["١", "٢", "٣", "٤", "٥", "٦", "٧", "٨"];
+  lines = lines.map(function (line, idx) {
+    if (idx === 0 || line.indexOf("ملحوظة الشغل") === 0) return line;
+    return line.replace(/^[١٢٣٤٥٦٧٨]\)/, arabicNums[stepNo++] + ")");
+  });
+  return lines.join("\n");
+}
+function smartWeeklyReview() {
+  var d = smartBoardData();
+  var done = d.tasks.filter(function (t) { return t.done; }).length;
+  var habitsDone = d.habits.filter(function (h) { return h.doneToday; }).length;
+  var month = smartMonthExpenses(d);
+  var total = month.reduce(function (a, e) { return a + (Number(e.amount) || 0); }, 0);
+  var lines = ["مراجعة سريعة من بيانات اللوحة المسجلة:"];
+  lines.push("• المهام/الأولويات: خلصت " + done + " من " + d.tasks.length + ".");
+  lines.push("• العادات النهارده: " + habitsDone + " من " + d.habits.length +
+    (d.habits.length ? "، وأطول سلسلة حالية " + Math.max.apply(null, d.habits.map(function (h) { return h.streak || 0; }).concat([0])) + " يوم." : "."));
+  lines.push("• جلسات التركيز المسجلة النهارده: " + d.focusSessions + ".");
+  lines.push("• مصروفات الشهر المسجلة: " + smartMoney(total) + ".");
+  if (d.lessonsTotal) lines.push("• دروس مواقع الورش المعلّم عليها: " + d.lessonsDone + " من " + d.lessonsTotal + ".");
+  lines.push("اسأل نفسك ٣ أسئلة: إيه اللي اشتغل؟ إيه اللي عطّلني؟ وإيه خطوة واحدة هكررها الأسبوع الجاي؟ اكتب الإجابة في ملاحظة عشان ما تضيعش.");
+  return lines.join("\n");
+}
+function smartPrivateSummary() {
+  var d = smartBoardData();
+  var lines = ["ملخص يومك يا محمد من بيانات اللوحة:"];
+  if (d.priorities.length) lines.push("🎯 أولويات مفتوحة: " + d.priorities.join("، ") + ".");
+  if (typeof scheduleText === "function") lines.push("🗓️ " + scheduleText());
+  if (typeof financeSummaryText === "function") lines.push("💰 " + financeSummaryText());
+  if (d.habits.length) {
+    lines.push("🔁 العادات: " + d.habits.filter(function (h) { return h.doneToday; }).length +
+      " من " + d.habits.length + " اتعملت النهارده.");
+  }
+  lines.push("⏱️ جلسات التركيز المسجلة النهارده: " + d.focusSessions + ".");
+  lines.push("📌 لقطات الشغل المؤرخة: اعتمادات ١٣ ديسمبر (١٠٠ مفتوح و٩٢ متأخر أكثر من ١٤ يوم)، وصفقة ورقية مساء ١٤ ديسمبر بربح عائم +0.77 دولار — دي مش حالة حية.");
+  lines.push("الخطوة الجاية المقترحة: ابدأ بأول أولوية مفتوحة في جلسة تركيز واحدة، وبعدها راجع المتأخرات قبل أي مسودة أو إرسال.");
+  return lines.join("\n");
+}
+function smartHelpText() {
+  if (JARVIS_BOARD_KIND === "private") {
+    return "أنا مساعد محلي داخل لوحتك يا محمد، مش Muse الكامل ومش ببحث في الإنترنت. أقدر أساعدك في:\n" +
+      "• ملخص يومي / نظم يومي / راجع أسبوعي / أبدأ بإيه؟\n" +
+      "• الاعتمادات والغازي وERP وصفقة البوت ومواقع الورش من بيانات اللوحة المؤرخة\n" +
+      "• ضيف أولوية … / ضيف مصروف ٥٠ أكل / مصروفاتي / حلل مصروفاتي / مواعيدي\n" +
+      "• نصيحة تركيز أو عادات أو توفير أو تنظيم وقت\n" +
+      "• احسب خصم ٢٠٪ من ٥٠٠ / حوّل ٥ كم لميل / متوسط ١٠ و٢٠ و٣٠\n" +
+      "• الساعة كام / بكره إيه / فاضل كام يوم على ١/١/٢٠٢٧\n" +
+      "• إزاي أثبت التطبيق؟ / بياناتي بتتحفظ فين؟ / إزاي أعمل نسخة احتياطية؟\n" +
+      "• أوامر فورية: افتح جيميل / ابحث عن… / شغل الكاميرا\n" +
+      "المعلومات الحية زي الأخبار والأسعار الحالية مش عندي؛ اللي عندي المسجل في اللوحة والمؤرخ بس.";
+  }
+  return "أنا مساعد محلي داخل لوحتك، مش Muse الكامل ومش ببحث في الإنترنت. أقدر أساعدك في:\n" +
+    "• ملخص يومي / نظم يومي / راجع أسبوعي / أبدأ بإيه؟\n" +
+    "• ضيف مهمة … / ضيف عادة … / ضيف أولوية … / ضيف ملاحظة …\n" +
+    "• ضيف مصروف ٥٠ أكل / مصروفاتي / حلل مصروفاتي / مواعيدي / الطقس\n" +
+    "• نصيحة تركيز أو عادات أو توفير أو تنظيم وقت\n" +
+    "• احسب خصم ٢٠٪ من ٥٠٠ / حوّل ٥ كم لميل / متوسط ١٠ و٢٠ و٣٠\n" +
+    "• الساعة كام / بكره إيه / فاضل كام يوم على ١/١/٢٠٢٧\n" +
+    "• إزاي أثبت التطبيق؟ / بياناتي بتتحفظ فين؟ / إزاي أعمل نسخة احتياطية؟\n" +
+    "المعلومات الحية زي الأخبار والأسعار الحالية مش عندي؛ اللي عندي بيانات لوحتك المسجلة بس.";
+}
+function jarvisSmartFallback() {
+  return "مش متأكد إني فهمت قصدك، ومش هخترع إجابة. أنا مساعد محلي داخل اللوحة، مش Muse الكامل ومش ببحث في الإنترنت.\n" +
+    "جرّب صياغة أوضح زي: «نظم يومي»، «حلل مصروفاتي»، «نصيحة تركيز»، «احسب خصم ٢٠٪ من ٥٠٠»، «حوّل ٥ كم لميل»، أو «إزاي أثبت التطبيق؟». وقول «مساعدة» لكل اللي أقدر أعمله.";
+}
+function smartConversion(n) {
+  var units = [
+    ["كيلومتر مربع", "area", 1000000, "كم²"], ["متر مربع", "area", 1, "م²"],
+    ["فدان", "area", 4200, "فدان"], ["قيراط", "area", 175, "قيراط"], ["هكتار", "area", 10000, "هكتار"],
+    ["كيلومتر", "length", 1000, "كم"], ["كم", "length", 1000, "كم"], ["ميل", "length", 1609.344, "ميل"],
+    ["يارده", "length", 0.9144, "ياردة"], ["قدم", "length", 0.3048, "قدم"],
+    ["بوصه", "length", 0.0254, "بوصة"], ["انش", "length", 0.0254, "بوصة"],
+    ["متر", "length", 1, "متر"], ["سم", "length", 0.01, "سم"], ["سنتيمتر", "length", 0.01, "سم"],
+    ["مم", "length", 0.001, "مم"], ["مليمتر", "length", 0.001, "مم"],
+    ["كيلوجرام", "mass", 1, "كجم"], ["كيلو", "mass", 1, "كجم"], ["كجم", "mass", 1, "كجم"],
+    ["جرام", "mass", 0.001, "جرام"], ["طن", "mass", 1000, "طن"], ["باوند", "mass", 0.453592, "باوند"],
+    ["لتر", "volume", 1, "لتر"], ["مللي", "volume", 0.001, "مللي"], ["جالون", "volume", 3.78541, "جالون أمريكي"],
+    ["اسبوع", "time", 604800, "أسبوع"], ["يوم", "time", 86400, "يوم"], ["ساعه", "time", 3600, "ساعة"],
+    ["دقيقه", "time", 60, "دقيقة"], ["ثانيه", "time", 1, "ثانية"],
+    ["جنيه", "egp", 100, "جنيه"], ["قرش", "egp", 1, "قرش"],
+    ["دولار", "usd", 100, "دولار"], ["سنت", "usd", 1, "سنت"]
+  ];
+  function findUnit(text) {
+    var best = null, bestAt = Infinity;
+    for (var i = 0; i < units.length; i++) {
+      var at = text.indexOf(units[i][0]);
+      if (at !== -1 && (at < bestAt || (at === bestAt && best && units[i][0].length > best[0].length))) {
+        best = units[i]; bestAt = at;
+      }
+    }
+    return best;
+  }
+  var nums = smartNums(n);
+  if (!nums.length) return null;
+  if (smartHas(n, ["فهرنهايت", "مئوي", "سيليزيوس", "درجه حراره"]) &&
+      smartHas(n, ["حوّل", "حول", "كام", "يساوي", "الى", "ل"])) {
+    var t = nums[0];
+    if (n.indexOf("فهرنهايت") !== -1 && n.lastIndexOf("فهرنهايت") > n.indexOf(String(t))) {
+      if (smartHas(n, ["الى مئوي", "ل مئوي", "مئوي كام", "سيليزيوس"])) {
+        return "🌡️ " + smartFmt(t) + "° فهرنهايت = " + smartFmt((t - 32) * 5 / 9) + "° مئوية.";
+      }
+    }
+    return "🌡️ " + smartFmt(t) + "° مئوية = " + smartFmt(t * 9 / 5 + 32) + "° فهرنهايت.";
+  }
+  if (!smartHas(n, ["حوّل", "حول", "كام", "يساوي", "الى", "في كام"])) return null;
+  var afterNum = n.slice(n.indexOf(String(nums[0])) + String(nums[0]).length);
+  var from = findUnit(afterNum);
+  if (!from) return null;
+  var rest = afterNum.slice(afterNum.indexOf(from[0]) + from[0].length);
+  var to = findUnit(rest);
+  if (!to) return null;
+  if (from[1] !== to[1]) {
+    return "الوحدتين دول مش من نفس النوع، فمش هقدر أحوّل بينهم مباشرة. جرّب وحدتين من نفس النوع زي كم وميل أو كيلو وجرام.";
+  }
+  var result = nums[0] * from[2] / to[2];
+  return "🔄 " + smartFmt(nums[0]) + " " + from[3] + " = " + smartFmt(result) + " " + to[3] + ".";
+}
+function smartCalculation(raw, n) {
+  var nums = smartNums(n);
+  var conv = smartConversion(n);
+  if (conv) return conv;
+  if (smartHas(n, ["موشر كتله الجسم", "bmi"]) && nums.length >= 2) {
+    var w = nums[0], h = nums[1] > 3 ? nums[1] / 100 : nums[1];
+    if (w > 0 && h > 0) {
+      var bmi = w / (h * h);
+      var cat = bmi < 18.5 ? "أقل من النطاق المعتاد" : bmi < 25 ? "ضمن النطاق المعتاد" :
+        bmi < 30 ? "أعلى من النطاق المعتاد" : "أعلى بفرق واضح من النطاق المعتاد";
+      return "مؤشر كتلة الجسم التقريبي: " + smartFmt(bmi) + " (" + cat + "). ده مؤشر عام بس، مش تشخيص طبي، ومش بياخد العضلات أو الحالة الصحية في الاعتبار.";
+    }
+  }
+  if (smartHas(n, ["خصم"]) && nums.length >= 2) {
+    var pct = nums[0], price = nums[1];
+    if (smartHas(n, ["من", "على"]) && pct <= 100) {
+      return "🧮 خصم " + smartFmt(pct) + "٪ من " + smartFmt(price) + " = " + smartFmt(price * pct / 100) +
+        "، والسعر بعد الخصم = " + smartFmt(price * (1 - pct / 100)) + ".";
+    }
+  }
+  if (smartHas(n, ["زياده", "زود", "اضف"]) && smartHas(n, ["٪", "%", "في الميه", "بالمائه"]) && nums.length >= 2) {
+    var p2 = nums[0], base = nums[1];
+    if (p2 <= 1000) {
+      return "🧮 زيادة " + smartFmt(p2) + "٪ على " + smartFmt(base) + " = " + smartFmt(base * p2 / 100) +
+        "، والإجمالي = " + smartFmt(base * (1 + p2 / 100)) + ".";
+    }
+  }
+  if ((n.indexOf("٪") !== -1 || n.indexOf("%") !== -1) && smartHas(n, ["من"]) && nums.length >= 2) {
+    return "🧮 " + smartFmt(nums[0]) + "٪ من " + smartFmt(nums[1]) + " = " +
+      smartFmt(nums[0] * nums[1] / 100) + ".";
+  }
+  if (smartHas(n, ["نسبه", "كام في الميه", "كام بالمائه"]) && nums.length >= 2 && nums[1] !== 0) {
+    return "🧮 " + smartFmt(nums[0]) + " من " + smartFmt(nums[1]) + " = " +
+      smartFmt(nums[0] / nums[1] * 100) + "٪.";
+  }
+  if (smartHas(n, ["متوسط"]) && nums.length >= 2) {
+    var sum = nums.reduce(function (a, b) { return a + b; }, 0);
+    return "🧮 متوسط " + nums.map(smartFmt).join(" و") + " = " + smartFmt(sum / nums.length) +
+      " (المجموع " + smartFmt(sum) + ").";
+  }
+  if (smartHas(n, ["مجموع", "اجمع"]) && nums.length >= 2) {
+    return "🧮 المجموع = " + smartFmt(nums.reduce(function (a, b) { return a + b; }, 0)) + ".";
+  }
+  if (smartHas(n, ["فرق", "نسبه التغير", "نسبة التغير"]) && nums.length >= 2) {
+    var diff = nums[1] - nums[0];
+    var change = nums[0] !== 0 ? "، ونسبة التغير " + smartFmt(diff / Math.abs(nums[0]) * 100) + "٪" : "";
+    return "🧮 الفرق من " + smartFmt(nums[0]) + " إلى " + smartFmt(nums[1]) + " = " + smartFmt(diff) + change + ".";
+  }
+  if (smartHas(n, ["ادخر", "اوفر", "توفير"]) && smartHas(n, ["كل شهر", "شهريا"]) && nums.length >= 2) {
+    var monthly = nums[0], years = nums[1], rate = nums.length >= 3 ? nums[2] / 100 : 0;
+    var months = Math.round(years * 12), fv;
+    if (rate > 0) {
+      var mr = rate / 12;
+      fv = monthly * ((Math.pow(1 + mr, months) - 1) / mr);
+    } else fv = monthly * months;
+    return "💰 لو ادخرت " + smartFmt(monthly) + " كل شهر لمدة " + smartFmt(years) + " سنة" +
+      (rate ? " بعائد افتراضي " + smartFmt(rate * 100) + "٪ سنويًا" : " من غير عائد") +
+      "، الإجمالي التقريبي " + smartFmt(fv) + " (أصل المدخرات " + smartFmt(monthly * months) +
+      "). ده حساب افتراضي، مش وعد بعائد.";
+  }
+  if (smartHas(n, ["قسط", "قرض"]) && nums.length >= 3) {
+    var principal = nums[0], annual = nums[1] / 100, term = Math.round(nums[2]);
+    if (principal > 0 && term > 0) {
+      var mr2 = annual / 12;
+      var pmt = mr2 > 0 ? principal * mr2 / (1 - Math.pow(1 + mr2, -term)) : principal / term;
+      return "🧮 قسط تقريبي لقرض " + smartFmt(principal) + " بفائدة سنوية " + smartFmt(annual * 100) +
+        "٪ على " + term + " شهر = " + smartFmt(pmt) + " شهريًا، وإجمالي المدفوع حوالي " +
+        smartFmt(pmt * term) + ". الرقم الفعلي بيختلف حسب الرسوم وطريقة البنك.";
+    }
+  }
+  if (smartHas(n, ["هدف"]) && smartHas(n, ["كل شهر", "شهريا", "اجمع"]) && nums.length >= 2) {
+    var target = nums[0], months2 = Math.round(nums[1]), have = nums.length >= 3 ? nums[2] : 0;
+    if (target > have && months2 > 0) {
+      return "🎯 عشان تجمع " + smartFmt(target) + " خلال " + months2 + " شهر" +
+        (have ? " ومعاك " + smartFmt(have) : "") + "، محتاج تدخر حوالي " +
+        smartFmt((target - have) / months2) + " كل شهر من غير عائد.";
+    }
+  }
+  var expr = n.replace(/^(احسب|حساب|كام يساوي|يساوي كام|ناتج)\s+/, "")
+    .replace(/\s+زائد\s+/g, "+").replace(/\s+ناقص\s+/g, "-")
+    .replace(/\s+(?:في|ضرب|مضروب في)\s+/g, "*")
+    .replace(/\s+(?:على|قسمه|مقسوم على)\s+/g, "/")
+    .replace(/\s+اس\s+/g, "^").replace(/٪/g, "%")
+    .replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
+  if (/^[\d\s.+\-*/()%^]+$/.test(expr) && /\d/.test(expr) && /[+\-*/^]/.test(expr)) {
+    var r = smartEvalExpr(expr);
+    if (r !== null) return "🧮 " + expr.replace(/\*/g, "×").replace(/\//g, "÷") + " = " + smartFmt(r) + ".";
+    return "مش عارف أحسب دي، ممكن تكون قسمة على صفر أو صياغة ناقصة. جرّب: احسب ٢٥٠ × ٤.";
+  }
+  return null;
+}
+function smartDateAnswer(n) {
+  var now = new Date(), nums = smartNums(n);
+  if (smartHas(n, ["بكره", "غدا", "بكرة"])) {
+    var t = new Date(now); t.setDate(t.getDate() + 1);
+    return "بكره " + smartDateText(t) + ".";
+  }
+  if (smartHas(n, ["امبارح", "امس", "أمس"])) {
+    var y = new Date(now); y.setDate(y.getDate() - 1);
+    return "امبارح كان " + smartDateText(y) + ".";
+  }
+  var target = smartParseDate(n);
+  if (target && smartHas(n, ["فاضل كام", "باقي كام", "كام يوم على", "كام يوم ل", "لحد", "حتى"])) {
+    var start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.round((target - start) / 86400000);
+    if (days > 0) return "فاضل " + days + " يوم على " + smartDateText(target) + ".";
+    if (days === 0) return "التاريخ ده النهارده: " + smartDateText(target) + ".";
+    return "التاريخ ده عدى من " + Math.abs(days) + " يوم: " + smartDateText(target) + ".";
+  }
+  if (target && smartHas(n, ["عمري", "مولود", "اتولدت"])) {
+    var age = now.getFullYear() - target.getFullYear();
+    var md = now.getMonth() - target.getMonth();
+    if (md < 0 || (md === 0 && now.getDate() < target.getDate())) age--;
+    return age >= 0 ? "عمرك التقريبي " + age + " سنة، على حسب تاريخ الميلاد اللي كتبته." :
+      "تاريخ الميلاد ده لسه في المستقبل، اتأكد منه.";
+  }
+  if (nums.length && smartHas(n, ["بعد", "قبل"]) &&
+      smartHas(n, ["يوم", "ايام", "اسبوع", "شهر", "سنه", "سنة"])) {
+    var sign = n.indexOf("قبل") !== -1 && n.indexOf("بعد") === -1 ? -1 : 1;
+    var d = new Date(now), amount = nums[0];
+    if (smartHas(n, ["اسبوع"])) d.setDate(d.getDate() + sign * amount * 7);
+    else if (smartHas(n, ["شهر"])) d.setMonth(d.getMonth() + sign * amount);
+    else if (smartHas(n, ["سنه", "سنة"])) d.setFullYear(d.getFullYear() + sign * amount);
+    else d.setDate(d.getDate() + sign * amount);
+    return (sign > 0 ? "بعد " : "قبل ") + smartFmt(amount) + " " +
+      (smartHas(n, ["اسبوع"]) ? "أسبوع" : smartHas(n, ["شهر"]) ? "شهر" :
+       smartHas(n, ["سنه", "سنة"]) ? "سنة" : "يوم") + " هيكون " + smartDateText(d) + ".";
+  }
+  if (smartHas(n, ["الساعه كام", "كام الساعه", "الوقت دلوقتي", "الوقت كام"])) {
+    return "الساعة دلوقتي " + now.toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" }) +
+      " بتوقيت جهازك، والنهارده " + smartDateText(now) + ".";
+  }
+  if (smartHas(n, ["النهارده ايه", "اليوم ايه", "تاريخ النهارده", "التاريخ النهارده", "انهارده ايه"])) {
+    return "النهارده " + smartDateText(now) + ".";
+  }
+  return null;
+}
+function smartTips(n) {
+  if (smartHas(n, ["نصيحه تركيز", "ازاي اركز", "مش عارف اركز", "تشتت", "بومودورو", "pomodoro", "انتاجيه", "إنتاجية"])) {
+    return "عشان تركز بجد:\n١) اختار مهمة واحدة واكتب نتيجتها في سطر.\n٢) اقفل الإشعارات وحط الموبايل بعيد ٢٥ دقيقة.\n٣) اشتغل بمؤقت التركيز في اللوحة، وبعد الجلسة خد ٥ دقايق راحة من غير سوشيال.\n٤) لو جت فكرة مشتتة اكتبها في ملاحظة وكمل.\n٥) بعد ٤ جلسات خد راحة أطول.\nابدأ بجلسة واحدة بس النهارده، مش بيوم مثالي كامل.";
+  }
+  if (smartHas(n, ["نصيحه عادات", "ازاي ابني عاده", "ابني عادة", "استمر على عاده", "عادة جديدة", "عاده جديده"])) {
+    return "ابني العادة صغيرة وثابتة:\n١) اختار نسخة دقيقتين بس، زي قراءة صفحة أو ٥ ضغطات.\n٢) اربطها بحدث ثابت: بعد الفطار، بعد الشغل، قبل النوم.\n٣) جهّز البيئة من قبلها وحط الحاجة قدامك.\n٤) علّم عليها في متتبع العادات كل يوم، ولو وقعت يوم ارجع تاني يوم على طول.\nالهدف أول أسبوعين هو الحضور، مش الكمال.";
+  }
+  if (smartHas(n, ["ازاي اوفر", "نصيحه توفير", "ادخر", "توفير", "ميزانيه", "ميزانية", "مصروفاتي كتير", "بصرف كتير"])) {
+    return "خطة توفير بسيطة:\n١) سجّل كل مصروف أسبوع واحد من غير ما تغيّر حاجة، عشان تعرف الحقيقة.\n٢) حدد مبلغ ادخار ثابت يتحول أول ما الدخل ييجي، حتى لو صغير.\n٣) راجع أكبر تصنيف مصروفات وخفّضه ١٠٪ بس.\n٤) اعمل قاعدة انتظار ٢٤ ساعة قبل أي شراء غير ضروري.\n٥) حط هدف ادخار واضح في اللوحة وتابع تقدمه.\nاسألني «حلل مصروفاتي» بعد ما تسجل، وهقولك أكبر تصنيف وخطوة عملية من أرقامك.";
+  }
+  if (smartHas(n, ["ديون", "دين", "اقساط", "أقساط"])) {
+    return "لترتيب الديون: اكتب كل دين ومبلغه وقسطه وميعاده، ادفع الحد الأدنى في الكل عشان تتجنب غرامات، وبعدين وجّه أي مبلغ زيادة لأصغر دين لو عايز دفعة نفسية، أو لأعلى فائدة لو عايز توفر أكتر. وقف ديون جديدة مؤقتًا، ولو الأقساط خانقة فعلًا كلم الجهة واطلب إعادة جدولة مكتوبة قبل ما تتأخر. دي نصيحة تنظيم عامة، مش استشارة مالية شخصية.";
+  }
+  if (smartHas(n, ["نظم وقتي", "تنظيم الوقت", "اداره الوقت", "إدارة الوقت", "يومي ضايع", "مش لاحق"])) {
+    return "نظّم وقتك بثلاث طبقات:\n١) أولويات: ٣ حاجات بس لليوم، أهمهم أول حاجة.\n٢) وقت محمي: جلسة تركيز واحدة على الأقل من غير اجتماعات وإشعارات.\n٣) مراجعة: ٥ دقايق آخر اليوم تعلّم على اللي خلص وتكتب أولوية بكره.\nقول «نظم يومي» وهعملك خطة من مهامك ومواعيدك وعاداتك المسجلة.";
+  }
+  if (smartHas(n, ["اذاكر", "مذاكره", "دراسه", "امتحان"])) {
+    return "للمذاكرة الفعالة: قسّم المادة لأجزاء صغيرة، ادرس ٢٥ دقيقة وراحة ٥، وبعد كل جزء اقفل المصدر وحاول تفتكر أو تشرح بصوتك. حل أسئلة بدل إعادة القراءة بس، وراجع على فترات متباعدة. ابدأ بأصعب جزء وانت صاحي، وسجّل تقدمك كمهمة وعادة في اللوحة.";
+  }
+  if (smartHas(n, ["نوم", "انام", "ارق", "أرق", "سهر"])) {
+    return "لنوم أهدى: ثبّت معاد نوم وصحيان على قد ما تقدر، قلّل كافيين بعد العصر، اقفل الشاشات أو خفّض إضاءتها قبل النوم بساعة، وخلي الأوضة ضلمة وباردة نسبيًا. لو الأرق مستمر وبيأثر على يومك، الأفضل تراجع طبيب. دي نصيحة عامة، مش تشخيص.";
+  }
+  if (smartHas(n, ["ضغط", "توتر", "قلق", "مضغوط", "تعبان نفسيا"])) {
+    return "خدها خطوة صغيرة دلوقتي: اقعد، اشرب مية، وخد ٥ أنفاس بطيئة. بعدين اكتب كل اللي في دماغك في ملاحظة، واختار حاجة واحدة صغيرة تخلص في ١٠ دقايق. مش لازم تحل كل حاجة النهارده. لو الضغط مستمر وبيأثر على نومك وشغلك وحياتك، كلم شخص تثق فيه أو مختص نفسي، وده مش ضعف أبدًا.";
+  }
+  if (smartHas(n, ["تداول", "مخاطره التداول", "اداره المخاطر", "إدارة المخاطر", "فيوتشرز"])) {
+    return "قواعد مخاطرة عامة في التداول: حدد مخاطرة الصفقة قبل الدخول، خلي الوقف واضح، ما تزودش الحجم بعد خسارة عشان تعوّض، وحدد حد خسارة يومي تقف عنده. راجع صفقاتك بالأرقام مش بالمشاعر. أنا مساعد محلي ومش هديك إشارة شراء أو بيع ولا سعر حي، وأي قرار تداول مسؤوليتك.";
+  }
+  if (smartHas(n, ["ايميل شغل", "اكتب ايميل", "صياغه ايميل", "متابعه اعتماد", "مستندات"])) {
+    return "إيميل شغل واضح بيبقى: عنوان فيه المشروع والموضوع والرقم، تحية قصيرة، سطر يقول الغرض، نقاط بالبنود المطلوبة ومواعيدها، وخاتمة تطلب الرد أو الاعتماد بوضوح. قبل الإرسال راجع المستلمين والمرفقات والرقم والتاريخ. في لوحتك الخاصة أقدر أجهز مسودة للمراجعة، لكن الإرسال بموافقتك انت.";
+  }
+  if (smartHas(n, ["موقع ورشه", "موقع ورشة", "ابيع مواقع", "عميل موقع", "دومين واستضافه", "دومين واستضافة"])) {
+    return "لموقع ورشة يبيع: أول شاشة فيها اسم الورشة وخدمة واحدة واضحة وصورة شغل حقيقية وزر واتساب، بعدها معرض مصنف وكل صورة «اطلب زيها»، ثم أسباب اختيارك وخطوات الشغل والتواصل. الدومين يكون باسم العميل، والتكلفة الحقيقية منفصلة عن أجرك، وما تنشرش أسعار أو وعود مش مؤكدة.";
+  }
+  if (smartHas(n, ["صحه", "صحة", "رياضه", "رياضة", "اكل صحي", "أكل صحي", "وزن"])) {
+    return "لصحة عامة أحسن: امشِ كل يوم على قد ما تقدر، نام كفاية، اشرب مية، وخلي أغلب أكلك بسيط ومتوازن من غير حرمان قاسي. ابدأ بعادة واحدة صغيرة وسجلها في اللوحة. لو عندك أعراض أو حالة صحية، الطبيب هو المرجع، وأنا مش بشخّص.";
+  }
+  return null;
+}
+function smartFaq(n) {
+  if (smartHas(n, ["انت مين", "مين انت", "انت muse", "انت كلود", "هل انت ذكاء"])) {
+    return "أنا JARVIS، مساعد محلي داخل اللوحة دي بس. أنا مش Muse الكامل، ومش ببحث في الإنترنت، ومش عندي معلومات حية. اللي أقدر أعمله: أقرأ بيانات لوحتك المسجلة، أنفذ أوامرها، أدي نصائح عامة، وأحسب وأحوّل وحدات محليًا على جهازك.";
+  }
+  if (smartHas(n, ["تبحث في الانترنت", "ابحث في الانترنت", "ابحث على الانترنت", "تبحث على الانترنت", "عندك انترنت", "متصل بالانترنت", "معلومات حيه", "معلومات حية"])) {
+    return JARVIS_BOARD_KIND === "private"
+      ? "المحادثة نفسها مش بتبحث في الإنترنت ومش عندها معلومات حية. أمر «ابحث عن…» بيفتح بحث جوجل في تبويب جديد لو طلبته صراحة، لكن ردودي هنا من بيانات اللوحة والمعرفة المحلية المدمجة بس."
+      : "لا، المحادثة محلية داخل اللوحة ومش بتبحث في الإنترنت ومش عندها معلومات حية. استثناء الطقس: لما تختار مدينة وتطلب الطقس، اسم المدينة بيتبعت لخدمة الطقس عشان تجيب حالتها. غير كده ردودي من بيانات لوحتك ومعرفة محلية مدمجة.";
+  }
+  if (smartHas(n, ["اثبت التطبيق", "تثبيت التطبيق", "ازاي اثبت", "اضيفه للشاشه", "أيقونه", "ايقونه"])) {
+    return "للتثبيت: افتح اللوحة في كروم، ودوس زر «تثبيت التطبيق» أو «ثبّت كتطبيق» في اللوحة. لو ما ظهرش، افتح قائمة النقط التلاتة في كروم واختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». على آيفون: افتح في Safari، زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية». لو الأيقونة قديمة، احذف الاختصار القديم وحدّث الصفحة وثبّت من جديد.";
+  }
+  if (smartHas(n, ["بياناتي فين", "بياناتي بتتحفظ", "خصوصيه", "خصوصية", "حد يشوف بياناتي", "امان البيانات", "أمان البيانات"])) {
+    return JARVIS_BOARD_KIND === "private"
+      ? "في نسخة الرابط الخاصة دي، مدخلات الجلسة بتفضل في الصفحة الحالية ومش بتتحفظ دائمًا بعد قفلها؛ صدّر نسخة احتياطية JSON من قسم المالية عشان ترجعها. أرقام الشغل المعروضة لقطات مؤرخة داخل النسخة، وأي حد معاه رابطها يقدر يشوفها، فما تنشرهاش للناس. الحفظ الدائم في لوحتك الأصلية داخل Muse."
+      : "بياناتك بتتحفظ في متصفح جهازك فقط، ومحدش غيرك يقدر يشوفها من اللوحة. الاستثناء الوحيد اسم مدينة الطقس لما تطلب الطقس. لو مسحت بيانات المتصفح هتتمسح بيانات اللوحة، فصدّر نسخة احتياطية من كارت الإرشادات كل فترة.";
+  }
+  if (smartHas(n, ["نسخه احتياطيه", "نسخة احتياطية", "تصدير", "استيراد", "backup"])) {
+    return JARVIS_BOARD_KIND === "private"
+      ? "من قسم الأهداف المالية والمصروفات هتلاقي تصدير واستيراد نسخة احتياطية JSON لمدخلات الجلسة. صدّر الملف واحفظه عندك، ولما ترجع استورده من نفس المكان. الملف على جهازك ومش بيتبعت لأي خدمة."
+      : "من كارت «إزاي تستخدم لوحتك؟» تحت، دوس «صدّر نسخة من بياناتي» واحفظ ملف JSON عندك. للاسترجاع دوس «استورد نسخة» واختار الملف. اعمل كده قبل تغيير الموبايل أو مسح بيانات المتصفح.";
+  }
+  if (smartHas(n, ["ميكروفون", "الصوت مش شغال", "مش سامعني", "اذن الصوت", "إذن الصوت", "اتكلم صوت"])) {
+    return "زر الصوت بيطلب إذن الميكروفون صراحة لما تدوسه، ومفيش استماع دائم. لو ظهر طلب اختار «سماح / Allow». لو ما ظهرش، الإذن غالبًا محظور من قبل: في كروم دوس علامة القفل أو الإعدادات جنب شريط العنوان، إعدادات الموقع، وخلّي الميكروفون «سماح» وحدّث الصفحة. البديل دايمًا الكتابة أو ميكروفون كيبورد الموبايل للإملاء بالعربي.";
+  }
+  if (smartHas(n, ["ثيم", "الوان", "ألوان", "ماتريكس", "ايرون مان", "hud"]) &&
+      smartHas(n, ["ازاي", "إزاي", "اغير", "أغير", "يعني", "ايه", "إيه"])) {
+    return "عندك ٣ ثيمات: HUD الأزرق السماوي، Iron Man الذهبي والأحمر، وMatrix الأخضر. بدّل من أزرار الثيمات فوق في اللوحة، أو قول «غيّر الثيم لماتريكس» أو «آيرون مان» أو «أزرق».";
+  }
+  if (smartHas(n, ["اوفلاين", "من غير نت", "بدون انترنت", "يشتغل من غير"])) {
+    return JARVIS_BOARD_KIND === "private"
+      ? "أغلب اللوحة والمحادثة المحلية يشتغلوا من الصفحة المفتوحة من غير بحث أو خدمات خارجية. الروابط الخارجية وبحث جوجل محتاجين نت، ومدخلات الجلسة محتاجة نسخة JSON عشان ترجع بعد القفل."
+      : "بعد ما الصفحة تفتح، أغلب اللوحة والمحادثة المحلية يشتغلوا على جهازك، وبياناتك محفوظة في المتصفح. الطقس والروابط الخارجية محتاجين نت، والتثبيت كتطبيق بيسهّل فتحها بسرعة.";
+  }
+  if (smartHas(n, ["امسح بياناتي", "احذف بياناتي", "تصفير اللوحه", "تصفير اللوحة"])) {
+    return JARVIS_BOARD_KIND === "private"
+      ? "مدخلات نسخة الرابط للجلسة الحالية؛ قفل الصفحة من غير تصدير JSON بيضيّع مدخلات الجلسة. لو عايز تحتفظ بيها صدّر النسخة الاحتياطية الأول. أرقام الشغل المؤرخة المعروضة جزء من النسخة نفسها ومش بتتمسح من المحادثة."
+      : "من كارت «إزاي تستخدم لوحتك؟» تحت فيه زر «امسح كل بياناتي من الجهاز». قبل ما تدوسه صدّر نسخة احتياطية لو ممكن تحتاج بياناتك، لأن المسح من المتصفح مش بيتراجع عنه من اللوحة.";
+  }
+  if (smartHas(n, ["اضيف مهمه ازاي", "ازاي اضيف", "إزاي أضيف", "استخدم اللوحه", "استخدم اللوحة", "ابدأ منين"])) {
+    return "ابدأ بثلاث خطوات: اكتب اسمك أو حدد أولوية واحدة، ضيف مهمة صغيرة لليوم، واختار عادة واحدة تعلّم عليها. بعدها استخدم مؤقت التركيز ٢٥ دقيقة. تقدر تضيف من الكروت أو تقول هنا: «ضيف مهمة …» و«ضيف عادة …» و«ضيف مصروف ٥٠ أكل». قول «مساعدة» لباقي الأوامر.";
+  }
+  return null;
+}
+function smartKnowledge(n) {
+  var capitals = {
+    "مصر": "القاهرة", "السعوديه": "الرياض", "الامارات": "أبوظبي", "الكويت": "مدينة الكويت",
+    "قطر": "الدوحة", "الاردن": "عمّان", "المغرب": "الرباط", "الجزائر": "الجزائر",
+    "تونس": "تونس", "ليبيا": "طرابلس", "السودان": "الخرطوم", "العراق": "بغداد",
+    "سوريا": "دمشق", "لبنان": "بيروت", "تركيا": "أنقرة", "فرنسا": "باريس",
+    "بريطانيا": "لندن", "امريكا": "واشنطن", "اليابان": "طوكيو", "الصين": "بكين", "الهند": "نيودلهي"
+  };
+  if (n.indexOf("عاصمه") !== -1 || n.indexOf("عاصمة") !== -1) {
+    for (var country in capitals) {
+      if (n.indexOf(country) !== -1) return "عاصمة " + country + " هي " + capitals[country] + ".";
+    }
+    return "العاصمة دي مش في معرفتي المحلية المدمجة، ومش هخترع إجابة. أنا مساعد محلي داخل اللوحة، فاسأل Muse الكامل أو ابحث في المتصفح للمعلومات العامة الأوسع.";
+  }
+  var words = {
+    "focus": "تركيز", "habit": "عادة", "goal": "هدف", "expense": "مصروف",
+    "schedule": "جدول أو مواعيد", "weather": "طقس", "dashboard": "لوحة تحكم",
+    "priority": "أولوية", "deadline": "موعد نهائي", "meeting": "اجتماع",
+    "report": "تقرير", "approval": "اعتماد أو موافقة", "submittal": "مستند أو طلب اعتماد مقدم للمراجعة",
+    "backup": "نسخة احتياطية", "install": "تثبيت", "theme": "ثيم أو مظهر لوني"
+  };
+  if (smartHas(n, ["يعني ايه", "يعني إيه", "معنى", "ترجم"])) {
+    for (var w in words) if (n.indexOf(w) !== -1) return "«" + w + "» يعني " + words[w] + ".";
+  }
+  if (smartHas(n, ["ذكاء اصطناعي", "ai يعني"])) {
+    return "الذكاء الاصطناعي أنظمة كمبيوتر بتتعلم أنماط من البيانات أو قواعد مصممة عشان تنفذ مهام زي الفهم والتوليد والتصنيف واتخاذ قرارات مساعدة. أنا هنا نسخة محلية محدودة بقواعد وبيانات اللوحة، مش نموذج ذكاء عام.";
+  }
+  if (smartHas(n, ["قاعده 50", "قاعدة 50", "50 30 20"])) {
+    return "قاعدة ٥٠/٣٠/٢٠ إطار ميزانية عام: حوالي ٥٠٪ للاحتياجات، ٣٠٪ للرغبات، و٢٠٪ للادخار وسداد الديون. النسب بتتعدل حسب دخلك والتزاماتك، وهي نقطة بداية مش قانون ثابت.";
+  }
+  if (smartHas(n, ["فائده مركبه", "فائدة مركبة", "عائد مركب"])) {
+    return "الفائدة أو العائد المركب يعني العائد بيتحسب على الأصل زائد العائد اللي اتجمع قبل كده، فالنمو بيزيد مع الوقت. اسألني مثلًا: «لو ادخرت ١٠٠٠ كل شهر لمدة ٥ سنين بعائد ١٠٪» وهحسبها افتراضيًا.";
+  }
+  if (smartHas(n, ["صندوق طوارئ", "طوارئ ماليه", "طوارئ مالية"])) {
+    return "صندوق الطوارئ مبلغ محفوظ للمفاجآت زي عطل أو ظرف صحي أو توقف دخل. بداية عملية: هدف صغير الأول، وبعدين كبّره تدريجيًا لحد ما يغطي مصروفات أساسية لفترة تناسب شغلك والتزاماتك. خليه منفصل وسهل الوصول، مش مغامرة استثمارية.";
+  }
+  if (smartHas(n, ["erp يعني", "يعني erp", "نظام erp"])) {
+    return "ERP اختصار تخطيط موارد المؤسسة: نظام بيربط أقسام الشركة زي المعدات والمشروعات والمخازن والمشتريات والحسابات والموظفين في بيانات وتقارير واحدة، بدل ملفات متفرقة لكل قسم.";
+  }
+  if (smartHas(n, ["ict يعني", "يعني ict"])) {
+    return "ICT في التداول مدرسة تحليل بتركز على السيولة، هيكل السوق، مناطق عدم التوازن، وكتل الأوامر وتوقيت الجلسات. دي مفاهيم تعليمية عامة، مش إشارة دخول أو ضمان نتيجة.";
+  }
+  if (smartHas(n, ["smc يعني", "يعني smc"])) {
+    return "SMC أو مفاهيم المال الذكي أسلوب تحليل بيركز على هيكل السوق والسيولة ومناطق العرض والطلب وكتل الأوامر. استخدمه مع إدارة مخاطرة واضحة، ومفيش أسلوب بيضمن الربح.";
+  }
+  if (smartHas(n, ["دعم ومقاومه", "دعم ومقاومة"])) {
+    return "الدعم منطقة سعرية تاريخيًا بيزيد عندها الشراء أو بيقل الهبوط، والمقاومة منطقة بيزيد عندها البيع أو بيقل الصعود. دي مناطق احتمالية بتتكسر، مش خطوط مضمونة، ولازم تأكيد وإدارة مخاطرة.";
+  }
+  if (smartHas(n, ["سرعه الضوء", "سرعة الضوء"])) {
+    return "سرعة الضوء في الفراغ حوالي ٢٩٩٬٧٩٢ كيلومتر في الثانية.";
+  }
+  if (smartHas(n, ["تركيب الماء", "صيغه الماء", "صيغة الماء", "h2o"])) {
+    return "الماء صيغته H₂O: ذرتين هيدروجين وذرة أكسجين.";
+  }
+  return null;
+}
+function smartWriting(raw, n) {
+  if (smartHas(n, ["لخص النص", "لخص ده", "لخص الكلام", "تلخيص"])) {
+    var body = raw.replace(/^.*?(?:لخص النص|لخص ده|لخص الكلام|تلخيص)\s*[:：]?\s*/i, "").trim();
+    if (body.length < 80) {
+      return "الصق النص نفسه بعد كلمة «لخص النص:» وأنا أطلع لك أهم جمله محليًا من غير ما أبعت النص لأي خدمة.";
+    }
+    var sentences = body.split(/[.!؟?\n]+/).map(function (s) { return s.trim(); })
+      .filter(function (s) { return s.length > 12; });
+    if (!sentences.length) return "النص قصير أو مش مقسم لجمل واضحة. ابعته في فقرات أو جمل منفصلة وألخصه.";
+    var freq = {};
+    smartNorm(body).split(" ").forEach(function (w) {
+      if (w.length > 3) freq[w] = (freq[w] || 0) + 1;
+    });
+    var scored = sentences.map(function (s, idx) {
+      var score = smartNorm(s).split(" ").reduce(function (a, w) { return a + (freq[w] || 0); }, 0);
+      return { s: s, idx: idx, score: score };
+    }).sort(function (a, b) { return b.score - a.score; }).slice(0, 3)
+      .sort(function (a, b) { return a.idx - b.idx; });
+    return "ملخص محلي لأهم النقاط:\n" + scored.map(function (x) { return "• " + x.s + "."; }).join("\n") +
+      "\nده تلخيص استخراجي من جمل النص نفسه، راجعه قبل ما تعتمد عليه.";
+  }
+  if (smartHas(n, ["اكتب ايميل", "اكتب رساله", "اكتب رسالة", "صيغ رساله", "صيغ رسالة"])) {
+    var topic = raw.replace(/^.*?(?:اكتب ايميل|اكتب رسالة|اكتب رساله|صيغ رسالة|صيغ رساله)\s*(?:عن|بخصوص)?\s*/i, "").trim();
+    return "مسودة جاهزة تعدّلها قبل الإرسال:\n" +
+      "الموضوع: " + (topic || "[اكتب الموضوع]") + "\n\n" +
+      "السلام عليكم،\nأكتب لحضرتك بخصوص " + (topic || "[الموضوع]") + ".\n" +
+      "النقاط الأساسية:\n• [النقطة الأولى]\n• [النقطة الثانية]\n" +
+      "أرجو مراجعة الموضوع وإفادتي بالرد أو الخطوة التالية، وشكرًا لحسن تعاونكم.\n\n" +
+      "مع خالص الشكر،\n[اسمك]\n\nراجع الأسماء والأرقام والمرفقات قبل الإرسال، وأنا مش هبعت حاجة بنفسي.";
+  }
+  if (smartHas(n, ["اختار بين", "اختار لي بين", "اقارن بين", "مقارنه بين", "مقارنة بين"])) {
+    return "عشان تختار من غير حيرة، قيّم كل اختيار من ١ لـ٥ في: الفايدة، التكلفة، الوقت، المخاطرة، وسهولة التنفيذ. الاختيار الأعلى مجموعًا غالبًا هو الأقرب، لكن لو فيه عامل حاسم زي الأمان أو ميعاد نهائي اديله وزن أكبر. اكتب لي الاختيارات وأهم معيار عندك، وأرتب لك المقارنة خطوة خطوة.";
+  }
+  if (smartHas(n, ["افكار مشروع", "أفكار مشروع", "فكره مشروع", "فكرة مشروع", "دخل من الانترنت", "دخل من الإنترنت"])) {
+    return "أفكار عملية تبدأ صغير: خدمة مواقع للورش والمحلات بصور شغل حقيقية وواتساب، تنظيم ملفات واعتمادات للشركات الصغيرة، قوالب تقارير ولوحات متابعة، أو محتوى تعليمي من خبرتك. اختار مشكلة واحدة وناس تعرف توصلهم، اعمل نموذج واحد، وخد رأي عميل حقيقي قبل ما توسع. مفيش دخل مضمون، والاختبار الصغير أرخص من التخمين.";
+  }
+  if (smartHas(n, ["خطه ل", "خطة ل", "خطط ل", "ازاي ابدا", "إزاي أبدأ", "ابدأ ازاي"])) {
+    var goal = raw.replace(/^.*?(?:خطة ل|خطه ل|خطط ل|إزاي أبدأ|ازاي ابدا|ابدأ ازاي)\s*/i, "").trim();
+    return "خطة بداية عملية" + (goal ? " لـ«" + goal + "»" : "") + ":\n" +
+      "١) حدد نتيجة واضحة وميعاد مراجعة.\n٢) قسّمها لأصغر خطوة تخلص في ٢٥ دقيقة وابدأ بيها النهارده.\n" +
+      "٣) حط الخطوات كمهام وأولويات في اللوحة.\n٤) راجع التقدم آخر الأسبوع وعدّل خطوة واحدة بس.\n" +
+      "٥) لو وقفت، صغّر الخطوة بدل ما تلغي الهدف.";
+  }
+  return null;
+}
+function jarvisSmartAnswer(raw) {
+  var text = String(raw || "").trim();
+  if (!text) return null;
+  var n = smartNorm(text);
+  /* أوامر الإضافة والتنفيذ الحالية تفضل زي ما هي */
+  if (/^(ضيف|اضف|زود|سجل|خلصت|انجزت|عملت|تم|ابدا تركيز|ابدأ تركيز|شغل تركيز|وقف المؤقت|اوقف المؤقت|غير الثيم|غيّر الثيم|اسمي|سميني)/.test(n)) return null;
+  if (smartHas(n, ["عايز اموت", "عايز انتحر", "افكر انتحر", "أفكر أنتحر", "اؤذي نفسي", "أؤذي نفسي"])) {
+    return "أنا سامعك، وسلامتك أهم من أي حاجة. لو فيه خطر فوري عليك، كلم الطوارئ في بلدك أو روح أقرب مستشفى دلوقتي، وخلي شخص تثق فيه معاك. ما تفضلش لوحدك مع الفكرة دي، وكلم مختص نفسي أو خط دعم محلي في أقرب وقت. أنا مساعد محلي ومش بديل عن مساعدة بشرية عاجلة.";
+  }
+  if (smartHas(n, ["الم في الصدر", "ألم في الصدر", "وجع صدر", "ضيق نفس شديد", "نزيف", "اغماء", "إغماء"])) {
+    return "الأعراض دي ممكن تكون طارئة، فاطلب إسعاف أو روح أقرب طوارئ فورًا وما تستناش رد من اللوحة. أنا مساعد محلي ومش بشخّص حالات طبية.";
+  }
+  var faq = smartFaq(n);
+  if (faq) return faq;
+  if (smartHas(n, ["اخبار", "أخبار", "نتيجه ماتش", "نتيجة ماتش", "سعر الدولار", "سعر اليورو", "سعر الجنيه", "اسعار النهارده", "أسعار النهارده"])) {
+    return "دي معلومة حية، وأنا مساعد محلي داخل اللوحة ومش ببحث في الإنترنت، فمش هخترع خبر أو سعر. اسأل Muse الكامل أو افتح مصدر موثوق في المتصفح. اللي أقدر أعمله هنا ألخص بيانات لوحتك المسجلة وأحسب وأدي نصائح عامة.";
+  }
+  if (smartHas(n, ["سعر الدهب", "سعر الذهب", "سعر البيتكوين", "سعر الايثيريوم", "سعر الإيثيريوم"])) {
+    if (JARVIS_BOARD_KIND === "private" && typeof marketCachedText === "function" && marketCachedText()) {
+      return marketCachedText() + "\nدي أسعار سجلتها في الجلسة، مش أسعار حية مني.";
+    }
+    return "مش عندي سعر حي للدهب أو العملات، ومش هخترع رقم. أنا مساعد محلي ومش بتصل بخدمة أسعار. سجّل السعر اللي شفته في اللوحة لو متاح، أو اسأل Muse الكامل/مصدر أسعار موثوق.";
+  }
+  if (smartHas(n, ["حلل مصروفاتي", "تحليل مصروفاتي", "حلل ماليتي", "وضعي المالي", "فلوسي بتروح فين"])) {
+    return smartFinanceAnalysis();
+  }
+  if (smartHas(n, ["نظم يومي", "خطه يومي", "خطة يومي", "ابدأ بايه", "ابدا بايه", "اعمل ايه النهارده", "اعمل اي النهارده", "الخطوه الجايه", "الخطوة الجاية", "رتب يومي"])) {
+    return smartDayPlan();
+  }
+  if (smartHas(n, ["راجع اسبوعي", "مراجعه اسبوعيه", "مراجعة أسبوعية", "ملخص اسبوعي", "تقدمي", "انجازي", "إنجازي"])) {
+    return smartWeeklyReview();
+  }
+  if (JARVIS_BOARD_KIND === "private" &&
+      smartHas(n, ["ملخص يومي", "ملخصي", "اخباري", "وضعي النهارده", "يومي عامل"])) {
+    return smartPrivateSummary();
+  }
+  var calc = smartCalculation(text, n);
+  if (calc) return calc;
+  var dateAns = smartDateAnswer(n);
+  if (dateAns) return dateAns;
+  var writing = smartWriting(text, n);
+  if (writing) return writing;
+  var tips = smartTips(n);
+  if (tips) return tips;
+  var know = smartKnowledge(n);
+  if (know) return know;
+  if (smartHas(n, ["مساعده", "مساعدة", "تقدر تعمل ايه", "بتعمل ايه", "اوامر", "help"])) {
+    return smartHelpText();
+  }
+  if (smartHas(n, ["محبط", "يائس", "مش قادر اكمل", "زهقت", "فشلت"])) {
+    return "الوقعة مش نهاية الطريق. خد نفس، واكتب اللي حصل من غير جلد ذات، وبعدين اختار أصغر خطوة ممكنة تتعمل في ١٠ دقايق. التقدم البطيء الحقيقي أحسن من خطة مثالية ما بتتنفذش. لو الإحساس ده مستمر وبيعطّل حياتك، كلم شخص تثق فيه أو مختص.";
+  }
+  if (smartHas(n, ["حفزني", "شجعني", "كلمه حلوه", "كلمة حلوة"])) {
+    return "انت مش محتاج يوم مثالي، انت محتاج خطوة واحدة صح النهارده. ابدأ صغير، كمّل، وعلّم على اللي خلص. الاستمرار الهادي بيبني نتيجة كبيرة.";
+  }
+  return null;
+}
+
+var HELP = smartHelpText();
 function brain(raw){
   var text=raw.trim(), n=norm(text);
   var m;
@@ -1455,6 +2175,9 @@ function brain(raw){
       return "اتسجل المصروف 🧾 "+money(m[1])+" — "+desc+" ("+cat+"). مصروفات الشهر بقت "+money(monthTotal())+".";
     return "مش عارف أسجل المصروف ده. جرّب: ضيف مصروف ٥٠ أكل";
   }
+  /* محادثة محلية موسعة: تحليل وخطط ونصائح وحسابات وأسئلة استخدام */
+  var smartReply = jarvisSmartAnswer(text);
+  if (smartReply) return smartReply;
   /* finance / schedule / weather queries */
   if(/مصروفاتي|مصاريفي|صرفت كام/.test(n)){
     if(!state.finance.expenses.length) return "لسه ما سجلتش مصروفات. قولي «ضيف مصروف ٥٠ أكل» أو سجّلها من كارت أهدافي المالية ومصروفاتي.";
@@ -1556,10 +2279,10 @@ function brain(raw){
   if(/شكرا|تسلم|ممتاز|برافو/.test(n)) return "العفو"+(state.name?(" يا "+state.name):"")+" ❤️ أنا موجود في أي وقت.";
   if(/مساعده|تقدر تعمل|بتعمل ايه|اوامر|ازاي استخدم/.test(n)) return HELP;
   if(/انت مين|مين انت|اسمك ايه/.test(n))
-    return "أنا JARVIS، مساعدك الشخصي في اللوحة دي. بشتغل على جهازك بس، وبياناتك مش بتطلع بره جهازك أبدًا.";
+    return "أنا JARVIS، مساعد محلي داخل اللوحة دي بس، مش Muse الكامل ومش ببحث في الإنترنت. بشتغل على جهازك وبيانات لوحتك المسجلة.";
   if(/بياناتي|خصوصيه|امان|حد يشوف/.test(n))
     return "بياناتك محفوظة في متصفح جهازك فقط، وحد تاني ما يقدرش يشوفها. الاستثناء الوحيد اسم مدينة الطقس اللي بيتبعت لخدمة الطقس لما تطلبه. تقدر تصدّر نسخة احتياطية أو تمسح كل حاجة من كارت الإرشادات تحت.";
-  return "مش فاهم الأمر ده لسه 🤔 جرّب: «ضيف مهمة …» أو «ملخص يومي» أو «احسب ٥٠ × ٣». وقولي «مساعدة» لأوامر أكتر.";
+  return jarvisSmartFallback();
 }
 function handleUserText(text){
   text=(text||"").trim(); if(!text) return;
@@ -1572,7 +2295,7 @@ $("chatForm").addEventListener("submit",function(e){
   var v=$("chatInput").value; $("chatInput").value="";
   handleUserText(v);
 });
-var CHIPS=["ملخص يومي","ضيف مهمة ","ضيف عادة ","ضيف مصروف ","مصروفاتي","مواعيدي","الطقس","الساعة كام","احسب ","ابدأ تركيز ٢٥ دقيقة","مساعدة"];
+var CHIPS=["ملخص يومي","نظم يومي","حلل مصروفاتي","نصيحة تركيز","إزاي أوفر؟","حوّل ٥ كم لميل","ضيف مهمة ","ضيف عادة ","ضيف مصروف ","مصروفاتي","مواعيدي","الطقس","الساعة كام","احسب ","ابدأ تركيز ٢٥ دقيقة","مساعدة"];
 CHIPS.forEach(function(c){
   var b=document.createElement("button");
   b.type="button"; b.className="chip"; b.textContent=c.trim();
