@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "لوحة تحكم محمد — JARVIS",
+  "short_name": "JARVIS",
+  "description": "لوحة تحكم محمد: اعتمادات المشروع، الغازي، التداول الورقي، ومواقع الورش.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#020814",
+  "theme_color": "#020814",
+  "icons": [
+    {
+      "src": "jarvis-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "jarvis-icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
