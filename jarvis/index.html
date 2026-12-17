@@ -628,7 +628,22 @@ input[type="date"].field,input[type="time"].field{color-scheme:dark}
 
     <section class="card" id="cardChat">
       <h2><span class="ic">🤖</span> كلّم JARVIS</h2>
-      <p class="sub">اكتب أو دوس الميكروفون واتكلم بالعربي. أنا مساعد محلي داخل اللوحة، مش Muse الكامل ومش ببحث في الإنترنت؛ ألخص بياناتك المسجلة، وأدي نصائح عامة، وأحسب وأحوّل وحدات على جهازك.</p>
+      <p class="sub">اكتب أو دوس الميكروفون واتكلم بالعربي. الأوامر والملخصات والحسابات بتشتغل محليًا على جهازك، ولو معاك كود النموذج الذكي تقدر تفعّله من تحت عشان أجاوب على الأسئلة المفتوحة بحرية أكتر. أنا مش Muse الكامل ومش ببحث في الإنترنت.</p>
+      <details id="aiSettings" style="margin:.5rem 0;border:1px solid var(--line,#2a4a6b);border-radius:.75rem;padding:.625rem .75rem">
+        <summary style="cursor:pointer;font-weight:900">🤖 النموذج الذكي <span class="sub" id="aiStatus">مش مفعّل — الردود المحلية شغالة</span></summary>
+        <p class="sub" style="margin:.5rem 0">لو معاك كود النموذج، اكتبه هنا وهيفتح معاك على المتصفح ده. الكود مش مكتوب في الصفحة، وبيتأكد منه الخادم. الكود ما بيتنقلش لوحده بين المتصفحات أو الأجهزة؛ اكتبه مرة واحدة في كل متصفح أو جهاز عايز تفعّله عليه.</p>
+        <div style="display:grid;gap:.5rem">
+          <input class="field" type="password" id="aiCode" placeholder="كود النموذج الذكي" autocomplete="current-password" aria-label="كود النموذج الذكي">
+          <label class="sub" style="display:flex;gap:.4rem;align-items:center"><input type="checkbox" id="aiRemember"> افتكر الكود على الجهاز والمتصفح ده بس</label>
+          <label class="sub" style="display:flex;gap:.4rem;align-items:center"><input type="checkbox" id="aiContext"> ابعت ملخص لوحتي مع سؤالي للنموذج (اختياري)</label>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <button class="btn" type="button" id="aiSaveTest">تفعيل واختبار الكود</button>
+            <button class="btn ghost" type="button" id="aiClear">إيقاف ومسح الكود من الجهاز</button>
+          </div>
+          <p class="sub" id="aiMsg" style="margin:0"></p>
+          <p class="sub" style="margin:0">من غير كود، اللوحة وردودها المحلية شغالة عادي وبياناتك على جهازك. مع الكود، سؤالك بيتبعت لخادم النموذج للرد، وملخص اللوحة بيتبعت بس لو علّمت على الاختيار اللي فوق.</p>
+        </div>
+      </details>
       <div class="chat-log" id="chatLog" aria-live="polite"></div>
       <div class="chips" id="chips"></div>
       <form class="chat-row" id="chatForm">
@@ -667,7 +682,7 @@ input[type="date"].field,input[type="time"].field{color-scheme:dark}
             <li><span class="cmd">نظم يومي</span> و <span class="cmd">حلل مصروفاتي</span> و <span class="cmd">راجع أسبوعي</span></li>
             <li><span class="cmd">نصيحة تركيز</span> و <span class="cmd">إزاي أوفر؟</span></li>
             <li><span class="cmd">احسب خصم ٢٠٪ من ٥٠٠</span> و <span class="cmd">حوّل ٥ كم لميل</span></li>
-            <li>المساعد محلي داخل اللوحة، مش Muse الكامل ومش بيبحث في الإنترنت ولا بيخترع أخبار أو أسعار حية.</li>
+            <li>الأوامر والملخصات محلية على جهازك. النموذج الذكي اختياري بكود تدخله مرة في كل متصفح، وهو مش Muse الكامل ومش بيبحث في الإنترنت ولا بيخترع أخبار أو أسعار حية.</li>
           </ul>
         </div>
         <div class="g">
@@ -1640,7 +1655,7 @@ function smartDayPlan() {
   }
   lines.push("٥) آخر اليوم: علّم على اللي خلص، سجّل مصروفاتك، واكتب أولوية بكره في سطر واحد.");
   if (JARVIS_BOARD_KIND === "private") {
-    lines.push("ملحوظة الشغل: أرقام الاعتمادات والصفقة في اللوحة لقطات مؤرخة (١٣ و١٤ ديسمبر)، فاستخدمها كمتابعة مش كحالة حية.");
+    lines.push("ملحوظة: راجع بياناتك المسجلة قبل أي قرار.");
   }
   var stepNo = 0, arabicNums = ["١", "٢", "٣", "٤", "٥", "٦", "٧", "٨"];
   lines = lines.map(function (line, idx) {
@@ -1667,7 +1682,7 @@ function smartWeeklyReview() {
 }
 function smartPrivateSummary() {
   var d = smartBoardData();
-  var lines = ["ملخص يومك يا محمد من بيانات اللوحة:"];
+  var lines = ["ملخص يومك من بيانات اللوحة:"];
   if (d.priorities.length) lines.push("🎯 أولويات مفتوحة: " + d.priorities.join("، ") + ".");
   if (typeof scheduleText === "function") lines.push("🗓️ " + scheduleText());
   if (typeof financeSummaryText === "function") lines.push("💰 " + financeSummaryText());
@@ -1676,15 +1691,15 @@ function smartPrivateSummary() {
       " من " + d.habits.length + " اتعملت النهارده.");
   }
   lines.push("⏱️ جلسات التركيز المسجلة النهارده: " + d.focusSessions + ".");
-  lines.push("📌 لقطات الشغل المؤرخة: اعتمادات ١٣ ديسمبر (١٠٠ مفتوح و٩٢ متأخر أكثر من ١٤ يوم)، وصفقة ورقية مساء ١٤ ديسمبر بربح عائم +0.77 دولار — دي مش حالة حية.");
-  lines.push("الخطوة الجاية المقترحة: ابدأ بأول أولوية مفتوحة في جلسة تركيز واحدة، وبعدها راجع المتأخرات قبل أي مسودة أو إرسال.");
+  
+  lines.push("الخطوة الجاية المقترحة: ابدأ بأول أولوية مفتوحة في جلسة تركيز واحدة.");
   return lines.join("\n");
 }
 function smartHelpText() {
   if (JARVIS_BOARD_KIND === "private") {
-    return "أنا مساعد محلي داخل لوحتك يا محمد، مش Muse الكامل ومش ببحث في الإنترنت. أقدر أساعدك في:\n" +
+    return "أنا مساعد داخل لوحتك، مش Muse الكامل ومش ببحث في الإنترنت. أقدر أساعدك في:\n" +
       "• ملخص يومي / نظم يومي / راجع أسبوعي / أبدأ بإيه؟\n" +
-      "• الاعتمادات والغازي وERP وصفقة البوت ومواقع الورش من بيانات اللوحة المؤرخة\n" +
+      "• ملخصات من بيانات لوحتك المسجلة\n" +
       "• ضيف أولوية … / ضيف مصروف ٥٠ أكل / مصروفاتي / حلل مصروفاتي / مواعيدي\n" +
       "• نصيحة تركيز أو عادات أو توفير أو تنظيم وقت\n" +
       "• احسب خصم ٢٠٪ من ٥٠٠ / حوّل ٥ كم لميل / متوسط ١٠ و٢٠ و٣٠\n" +
@@ -1705,7 +1720,7 @@ function smartHelpText() {
 }
 function jarvisSmartFallback() {
   return "مش متأكد إني فهمت قصدك، ومش هخترع إجابة. أنا مساعد محلي داخل اللوحة، مش Muse الكامل ومش ببحث في الإنترنت.\n" +
-    "جرّب صياغة أوضح زي: «نظم يومي»، «حلل مصروفاتي»، «نصيحة تركيز»، «احسب خصم ٢٠٪ من ٥٠٠»، «حوّل ٥ كم لميل»، أو «إزاي أثبت التطبيق؟». وقول «مساعدة» لكل اللي أقدر أعمله.";
+    "جرّب صياغة أوضح زي: «نظم يومي»، «حلل مصروفاتي»، «نصيحة تركيز»، «احسب خصم ٢٠٪ من ٥٠٠»، «حوّل ٥ كم لميل»، أو «إزاي أثبت التطبيق؟». وقول «مساعدة» لكل اللي أقدر أعمله. ولو معاك كود النموذج الذكي، فعّله من قسم «النموذج الذكي» فوق المحادثة عشان أجاوب على الأسئلة المفتوحة.";
 }
 function smartConversion(n) {
   var units = [
@@ -2284,11 +2299,127 @@ function brain(raw){
     return "بياناتك محفوظة في متصفح جهازك فقط، وحد تاني ما يقدرش يشوفها. الاستثناء الوحيد اسم مدينة الطقس اللي بيتبعت لخدمة الطقس لما تطلبه. تقدر تصدّر نسخة احتياطية أو تمسح كل حاجة من كارت الإرشادات تحت.";
   return jarvisSmartFallback();
 }
+
+/* ===== النموذج الذكي الاختياري بكود عام منفصل =====
+   الكود مش موجود في الصفحة ولا يتنقل بين المتصفحات: الزائر يكتبه مرة
+   في كل متصفح/جهاز، ويتحفظ اختياريًا في localStorage الجهاز ده بس.
+   الخادم منفصل عن خادم اللوحة الخاصة وكوده مختلف عن كودها. */
+var JARVIS_PUBLIC_AI_URL = "https://jarvis-public-ai.mohamed-jarvis.workers.dev";
+var jarvisAiCode = "";
+var jarvisChatHistory = [];
+try {
+  var savedAiCode = localStorage.getItem("jarvisPublicAiCodeV1") || "";
+  if (savedAiCode) {
+    jarvisAiCode = savedAiCode;
+    if ($("aiCode")) $("aiCode").value = savedAiCode;
+    if ($("aiRemember")) $("aiRemember").checked = true;
+  }
+  if ($("aiContext")) $("aiContext").checked =
+    localStorage.getItem("jarvisPublicAiContextV1") === "1";
+} catch (e) {}
+function jarvisAiStatus(text) {
+  var el = $("aiStatus");
+  if (el) el.textContent = text || (jarvisAiCode
+    ? "مفعّل على المتصفح ده ✅"
+    : "مش مفعّل — الردود المحلية شغالة");
+}
+jarvisAiStatus();
+function jarvisAiErrorText(code) {
+  var map = {
+    invalid_access_code: "الكود مش صحيح. راجعه واكتبه زي ما وصلك بالظبط.",
+    access_code_not_configured: "النموذج لسه ما اتفعّلش من صاحب اللوحة. الردود المحلية شغالة.",
+    daily_budget: "حصة النموذج المجانية لليوم خلصت. الردود المحلية شغالة، وجرّب بكره.",
+    ip_daily_limit: "وصلت لحد النموذج اليومي على الشبكة دي. الردود المحلية شغالة.",
+    rate_limited: "طلبات كتير بسرعة. استنى دقيقة وجرّب تاني.",
+    model_quota: "حصة النموذج خلصت مؤقتًا. الردود المحلية شغالة.",
+    model_busy: "النموذج مشغول لحظيًا. جرّب تاني بعد شوية.",
+    model_unavailable: "النموذج مش متاح لحظيًا. الردود المحلية شغالة."
+  };
+  return map[code] || "النموذج مش متاح لحظيًا. الردود المحلية شغالة.";
+}
+function jarvisAiFetch(path, payload) {
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 30000) : null;
+  return fetch(JARVIS_PUBLIC_AI_URL + path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+    signal: ctrl ? ctrl.signal : undefined
+  }).then(function (r) {
+    if (timer) clearTimeout(timer);
+    return r.json().catch(function () { return {}; }).then(function (data) {
+      if (!r.ok) throw new Error(data.error || ("HTTP " + r.status));
+      return data;
+    });
+  }).catch(function (e) { if (timer) clearTimeout(timer); throw e; });
+}
+function jarvisAiLocalFirst(text) {
+  var n = norm(text);
+  return /^(ضيف|اضف|زود|سجل|خلصت|انجزت|عملت|تم|ابدا تركيز|ابدأ تركيز|شغل تركيز|وقف المؤقت|اوقف المؤقت|غير الثيم|غيّر الثيم|اسمي|سميني|احسب|حساب|حوّل|حول )/.test(n) ||
+    /(ملخص يومي|نظم يومي|حلل مصروفاتي|راجع اسبوعي|مصروفاتي|مواعيدي|عاداتي|مهامي|اولوياتي|ملاحظاتي|اهدافي|الطقس|الساعه كام|التاريخ|النهارده ايه|مساعده|تقدر تعمل ايه|اثبت التطبيق|بياناتي|خصوصيه|نسخه احتياطيه|نصيحه تركيز|ازاي اوفر)/.test(n);
+}
+function jarvisAiRemoteReply(text) {
+  var history = jarvisChatHistory.slice(-6).concat([{ role: "user", content: text.slice(0, 1200) }]);
+  var context = "";
+  try {
+    if ($("aiContext") && $("aiContext").checked) context = daySummary().slice(0, 1500);
+  } catch (e) {}
+  return jarvisAiFetch("/chat", { code: jarvisAiCode, messages: history, context: context })
+    .then(function (data) {
+      if (!data.reply) throw new Error("model_unavailable");
+      return String(data.reply);
+    });
+}
+if ($("aiSaveTest")) $("aiSaveTest").addEventListener("click", function () {
+  var code = $("aiCode").value.trim();
+  var msg = $("aiMsg");
+  if (code.length < 12) { msg.textContent = "الكود قصير. اكتب الكود كامل زي ما وصلك."; return; }
+  jarvisAiCode = code;
+  try {
+    if ($("aiRemember").checked) localStorage.setItem("jarvisPublicAiCodeV1", code);
+    else localStorage.removeItem("jarvisPublicAiCodeV1");
+    localStorage.setItem("jarvisPublicAiContextV1", $("aiContext").checked ? "1" : "0");
+  } catch (e) {}
+  msg.textContent = "بختبر الكود…";
+  jarvisAiFetch("/verify", { code: code }).then(function () {
+    jarvisAiStatus("مفعّل على المتصفح ده ✅");
+    msg.textContent = "تمام، الكود صحيح والنموذج مفعّل على المتصفح ده. على أي متصفح أو جهاز تاني اكتب الكود مرة واحدة هناك.";
+  }).catch(function (e) {
+    jarvisAiStatus("الكود محفوظ لكن الاختبار فشل — الردود المحلية شغالة");
+    msg.textContent = jarvisAiErrorText(e.message);
+  });
+});
+if ($("aiClear")) $("aiClear").addEventListener("click", function () {
+  jarvisAiCode = "";
+  $("aiCode").value = ""; $("aiRemember").checked = false;
+  try { localStorage.removeItem("jarvisPublicAiCodeV1"); } catch (e) {}
+  jarvisAiStatus();
+  $("aiMsg").textContent = "اتوقف النموذج واتمسح الكود من الجهاز والمتصفح ده. الردود المحلية شغالة.";
+});
 function handleUserText(text){
   text=(text||"").trim(); if(!text) return;
   addMsg(text,"me");
-  var reply=brain(text);
-  setTimeout(function(){ botSay(reply); },220);
+  if (!jarvisAiCode || jarvisAiLocalFirst(text)) {
+    var localReply=brain(text);
+    jarvisChatHistory.push({role:"user",content:text},{role:"assistant",content:localReply});
+    setTimeout(function(){ botSay(localReply); },220);
+    return;
+  }
+  var thinking=addMsg("بفكر…","bot");
+  jarvisAiRemoteReply(text).then(function(reply){
+    thinking.remove();
+    jarvisChatHistory.push({role:"user",content:text},{role:"assistant",content:reply});
+    botSay(reply);
+  }).catch(function(e){
+    thinking.remove();
+    var fallback=brain(text);
+    var note=jarvisAiErrorText(e.message);
+    var shown=(fallback.indexOf("مش متأكد إني فهمت قصدك")===0)
+      ? note+" جرّب أمرًا محليًا زي «نظم يومي» أو «مساعدة»."
+      : fallback+"\n\n("+note+")";
+    jarvisChatHistory.push({role:"user",content:text},{role:"assistant",content:shown});
+    botSay(shown);
+  });
 }
 $("chatForm").addEventListener("submit",function(e){
   e.preventDefault();
