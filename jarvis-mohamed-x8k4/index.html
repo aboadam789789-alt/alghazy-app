@@ -3099,8 +3099,8 @@ function jarvisAiRemoteReply(question) {
     "اعرض الرد بالعربية بتنسيق Markdown نظيف واحترافي: عنوان رئيسي عند الحاجة، خلاصة أولًا، عناوين فرعية، نقاط قصيرة، وجدول عند المقارنة أو الأرقام. لا تستخدم HTML خام.";
   return fetch(jarvisAiProxyUrl.replace(/\/$/, "") + "/chat", {
     method: "POST",
-    headers: { "Content-Type": "application/json", "X-Jarvis-Code": jarvisAiAccessCode },
-    body: JSON.stringify({ messages: history, context: context }),
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code: jarvisAiAccessCode, messages: history, context: context }),
     signal: ctrl ? ctrl.signal : undefined
   }).then(function (r) {
     if (timer) clearTimeout(timer);
