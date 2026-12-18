@@ -690,6 +690,27 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{an
 @media (max-width:760px){:root[data-theme="stark"] .panel{backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px)}
  #jarvis-home .grid12{display:block}
  #jarvis-home .panel{margin-bottom:.75rem}}
+
+/* ===== NEBULA 2099 ===== */
+:root[data-theme="nebula"]{color-scheme:dark;
+ --t-cyan:#55E6D0;--t-sky:#4F8CFF;--t-blue:#4F8CFF;--t-blue-mid:#3b74e0;--t-blue-deep:#2b57b8;--t-blue-light:#93b8ff;--t-sky-soft:#dbe7ff;
+ --t-indigo:#8B5CF6;--t-violet:#8B5CF6;--t-violet-deep:#7440d8;--t-violet-light:#b79aff;--t-violet-pale:#e4dcff;--t-violet-soft:#efeaff;--t-violet-track:#241a4d;
+ --t-purple:#a78bfa;--t-fuchsia:#FF5E9C;--t-fuchsia-deep:#e04482;--t-fuchsia-light:#ff8fbb;--t-fuchsia-soft:#ffe0ec;--t-pink:#FF5E9C;
+ --t-teal:#55E6D0;--t-teal-light:#8ff2e2;
+ --t-ink50:#F2F4FF;--t-ink100:#e3e7ff;--t-ink200:#c9cfee;--t-ink300:#9fd8ff;--t-soft:#c9cfee;--t-ink:#F2F4FF;--t-text:#F2F4FF;--t-dim:#A5ACCA;
+ --t-emerald:#2fd6a8;--t-emerald-deep:#17a97f;--t-emerald-light:#55E6D0;--t-emerald-pale:#c9f7ee;--t-emerald-soft:#e0faf4;--t-green:#3ddc97;--t-on-emerald:#04241c;
+ --t-amber:#ffb35c;--t-amber-deep:#f28c28;--t-amber-light:#ffc98a;--t-amber-pale:#ffe8cf;--t-amber-soft:#fff3e6;--t-yellow:#ffd166;--t-orange:#ff9e57;
+ --t-rose:#FF5E9C;--t-rose-deep:#e04482;--t-rose-light:#ff8fbb;--t-rose-pale:#ffd0e0;--t-rose-soft:#ffe0ec;--t-rose-50:#fff0f6;
+ --t-red:#ff6b7a;--t-red-light:#ff9aa5;--t-red-pale:#ffd0d5;--t-red-soft:#ffe3e7;
+ --t-bg:#080B1A;--t-surface:rgba(23,27,55,.72);--t-input:#0d1128;--t-deep:#060818;--t-deep2:#101329;--t-caption:#05071a;
+ --t-shade:rgba(16,19,41,.72);--t-row:rgba(79,140,255,.18);--t-nav:rgba(13,17,40,.92);--t-on-accent:#ffffff}
+:root[data-theme="nebula"] body{background:radial-gradient(900px 480px at 85% -8%,rgba(139,92,246,.34),transparent 60%),radial-gradient(760px 460px at 8% 0%,rgba(79,140,255,.24),transparent 55%),radial-gradient(640px 420px at 95% 105%,rgba(85,230,208,.13),transparent 60%),linear-gradient(160deg,#101329,#080B1A)}
+:root[data-theme="nebula"] .panel:focus-within{box-shadow:0 0 0 1px rgba(139,92,246,.55),0 18px 48px rgba(79,140,255,.22)}
+:root[data-theme="nebula"] .theme-robot{filter:hue-rotate(35deg) saturate(1.25)}
+:root[data-theme="nebula"] #jarvis-focus .focus-ring{position:relative}
+:root[data-theme="nebula"] #jarvis-focus .focus-ring::before{content:"";position:absolute;inset:-14px;border:1px dashed rgba(85,230,208,.38);border-radius:50%;pointer-events:none;animation:nebula-orbit 46s linear infinite}
+:root[data-theme="nebula"] #jarvis-focus .focus-ring::after{content:"";position:absolute;inset:-26px;border:1px solid rgba(139,92,246,.26);border-radius:50%;pointer-events:none;animation:nebula-orbit 34s linear infinite reverse}
+@keyframes nebula-orbit{to{transform:rotate(360deg)}}
 </style></head>
 <body>
 <canvas id="neural" class="neural-canvas" aria-hidden="true"></canvas>
@@ -725,6 +746,7 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{an
         <button type="button" class="theme-btn" data-theme-btn="iron" aria-pressed="false" aria-label="ثيم Iron Man — ذهبي وأحمر"><span class="theme-dot" style="background:linear-gradient(135deg,#fbbf24,#dc2626)" aria-hidden="true"></span><span dir="ltr" class="mono">Iron Man</span><span class="theme-sub">ذهبي وأحمر</span></button>
         <button type="button" class="theme-btn" data-theme-btn="matrix" aria-pressed="false" aria-label="ثيم Matrix — أخضر مصفوفي"><span class="theme-dot" style="background:linear-gradient(135deg,#4ade80,#166534)" aria-hidden="true"></span><span dir="ltr" class="mono">Matrix</span><span class="theme-sub">أخضر مصفوفي</span></button>
     <button type="button" class="theme-btn" data-theme-btn="stark" aria-pressed="false" aria-label="ثيم Stark Lab — مختبر المستقبل الفاتح"><span class="theme-dot" style="background:linear-gradient(135deg,#62D8F5,#F28C28)" aria-hidden="true"></span><span dir="ltr" class="mono">Stark Lab</span><span class="theme-sub">مختبر المستقبل</span></button>
+    <button type="button" class="theme-btn" data-theme-btn="nebula" aria-pressed="false" aria-label="ثيم NEBULA 2099 — سديم مستقبلي"><span class="theme-dot" style="background:linear-gradient(135deg,#8B5CF6,#55E6D0)" aria-hidden="true"></span><span dir="ltr" class="mono">NEBULA 2099</span><span class="theme-sub">سديم مستقبلي</span></button>
       </div>
     </div>
     <div class="panel welcome" style="--pa:var(--t-violet);--pa2:var(--t-fuchsia)">
@@ -1722,7 +1744,7 @@ function esc(s) {
 /* ===== الثيمات اللونية: HUD سماوي / Iron Man ذهبي-أحمر / Matrix أخضر مصفوفي =====
    في نسخة الرابط الاختيار في ذاكرة الجلسة فقط — لا حفظ دائم. */
 var jarvisTheme = "hud";
-var THEME_BG = { hud: "#020814", iron: "#120502", matrix: "#020d04", stark: "#EAF0F5" };
+var THEME_BG = { hud: "#020814", iron: "#120502", matrix: "#020d04", stark: "#EAF0F5", nebula: "#080B1A" };
 function applyTheme(theme) {
   jarvisTheme = THEME_BG[theme] ? theme : "hud";
   document.documentElement.dataset.theme = jarvisTheme;
@@ -2761,7 +2783,7 @@ function smartFaq(n) {
   }
   if (smartHas(n, ["ثيم", "الوان", "ألوان", "ماتريكس", "ايرون مان", "hud"]) &&
       smartHas(n, ["ازاي", "إزاي", "اغير", "أغير", "يعني", "ايه", "إيه"])) {
-    return "عندك ٤ ثيمات: HUD الأزرق السماوي، Iron Man الذهبي والأحمر، Matrix الأخضر، وStark Lab الفاتح. بدّل من أزرار الثيمات فوق في اللوحة، أو من مركز الأوامر.";
+    return "عندك ٥ ثيمات: HUD الأزرق السماوي، Iron Man الذهبي والأحمر، Matrix الأخضر، Stark Lab الفاتح، وNEBULA 2099. بدّل من أزرار الثيمات فوق في اللوحة، أو من مركز الأوامر.";
   }
   if (smartHas(n, ["اوفلاين", "من غير نت", "بدون انترنت", "يشتغل من غير"])) {
     return JARVIS_BOARD_KIND === "private"
@@ -5540,6 +5562,7 @@ function runCommand(raw){
  var text=normDigits(raw).trim();if(!text){setStatus("اكتب أمر الأول.");return}
  var n=norm(text);var m;
  if(/^(ثيم\s+)?(ستارك|stark)(\s+لاب|\s+lab)?$/.test(n)||/ثيم.*(ستارك|stark|فاتح)/.test(n)){clickTheme("stark");setStatus("ثيم Stark Lab الفاتح اشتغل.");return}
+ if(/^(ثيم\s+)?(نيبولا|nebula)(\s+2099)?$/.test(n)||/ثيم.*(نيبولا|nebula)/.test(n)){clickTheme("nebula");setStatus("ثيم NEBULA 2099 اشتغل.");return}
  if(/^(ثيم\s+)?(ماتريكس|matrix)$/.test(n)||/ثيم.*(ماتريكس|matrix)/.test(n)){clickTheme("matrix");setStatus("ثيم Matrix اشتغل.");return}
  if(/^(ثيم\s+)?(ايرون|iron)(\s+مان|\s+man)?$/.test(n)||/ثيم.*(ايرون|iron)/.test(n)){clickTheme("iron");setStatus("ثيم Iron Man اشتغل.");return}
  if(/(^|\s)(hud|ازرق|سماوي)(\s|$)/.test(n)&&/ثيم|hud/.test(n)){clickTheme("hud");setStatus("ثيم HUD اشتغل.");return}
@@ -5574,7 +5597,7 @@ function runCommand(raw){
  }else setStatus("مش لاقي محادثة اللوحة دلوقتي. جرّب تاني بعد تحديث الصفحة.");
 }
 $("cmdForm").addEventListener("submit",function(e){e.preventDefault();runCommand(input.value);input.value=""});
-var chips=["ضيف مهمة ","ابدأ مؤقت 25 دقيقة","سجل مصروف ","ملخص يومي","نظم يومي","مصروفاتي","مواعيدي","ثيم Stark Lab","تقليل الحركة"];
+var chips=["ضيف مهمة ","ابدأ مؤقت 25 دقيقة","سجل مصروف ","ملخص يومي","نظم يومي","مصروفاتي","مواعيدي","ثيم Stark Lab","ثيم NEBULA 2099","تقليل الحركة"];
 chips.forEach(function(c){var b=document.createElement("button");b.type="button";b.className="cmd-chip";b.textContent=c.trim();
  b.addEventListener("click",function(){if(/ $/.test(c)){input.value=c;input.focus()}else runCommand(c)});
  $("cmdChips").appendChild(b)});
