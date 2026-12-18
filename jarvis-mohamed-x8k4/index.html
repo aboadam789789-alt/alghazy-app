@@ -629,7 +629,68 @@ input[type="number"]:focus,input[type="date"]:focus,input[type="time"]:focus{bor
 .trade-list{list-style:none;margin:.75rem 0 0;padding:0;display:flex;flex-direction:column;gap:.5rem}.trade-item{display:flex;gap:.625rem;align-items:flex-start;border:1px solid color-mix(in srgb,var(--t-cyan) 18%,transparent);border-radius:.625rem;padding:.625rem .75rem;background:color-mix(in srgb,var(--t-row) 35%,transparent)}
 .trade-item .grow{flex:1;min-width:0}.trade-item b{color:var(--t-ink50)}.trade-meta{font-size:.8rem;color:var(--dim);line-height:1.7;overflow-wrap:anywhere}.trade-pos{color:var(--t-emerald-light);font-weight:900}.trade-neg{color:var(--t-red-light);font-weight:900}.trade-alert-hit{border-color:color-mix(in srgb,var(--t-amber) 65%,transparent)!important;background:color-mix(in srgb,var(--t-amber) 12%,transparent)!important}
 </style>
-</head>
+<style id="stark-lab-enhancement">
+/* ===== Stark Lab + mobile-first + command center (2026-12-18) ===== */
+:root{--stark-bg:#EAF0F5;--stark-bg2:#F5F8FB;--stark-glass:rgba(255,255,255,.68);--stark-ink:#15212B;--stark-muted:#62717E;--stark-cyan:#00A8D6;--stark-sky:#62D8F5;--stark-orange:#F28C28;--stark-line:rgba(21,33,43,.14)}
+body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.motion-toggle{border:1px solid var(--stark-line);background:rgba(255,255,255,.18);color:inherit;border-radius:999px;padding:7px 12px;font-weight:800;font-size:.78rem;cursor:pointer}
+.motion-toggle[aria-pressed="true"]{outline:2px solid var(--stark-orange);outline-offset:1px}
+.cmd-fab{position:fixed;inset-inline-end:14px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:60;border:0;border-radius:999px;padding:12px 18px;font-weight:900;font-size:.95rem;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--stark-cyan),#0077a8);box-shadow:0 12px 32px rgba(0,80,110,.35)}
+.cmd-fab:focus-visible,.cmd-chip:focus-visible,.mobile-tab:focus-visible,.motion-toggle:focus-visible{outline:3px solid var(--stark-orange);outline-offset:2px}
+.cmd-overlay{position:fixed;inset:0;z-index:80;background:rgba(10,22,32,.48);display:none;align-items:flex-start;justify-content:center;padding:8vh 14px 14px}
+.cmd-overlay.open{display:flex}
+.cmd-box{width:min(640px,100%);border-radius:22px;padding:18px;background:var(--stark-glass);color:var(--stark-ink);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 70px rgba(21,33,43,.28);backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.cmd-box{background:rgba(245,248,251,.97)}}
+.cmd-head{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.cmd-title{font-size:1.15rem;font-weight:900}
+.cmd-badge{font-size:.75rem;font-weight:900;color:#075a73;background:rgba(98,216,245,.35);border:1px solid rgba(0,168,214,.35);padding:4px 10px;border-radius:999px}
+.cmd-close{border:0;background:transparent;font-size:1.3rem;cursor:pointer;color:var(--stark-ink);padding:4px 8px}
+.cmd-form{display:flex;gap:8px;margin-top:14px}
+.cmd-input{flex:1;min-width:0;border:2px solid rgba(0,168,214,.45);border-radius:14px;padding:12px 14px;font-size:1rem;background:rgba(255,255,255,.9);color:var(--stark-ink)}
+.cmd-run{border:0;border-radius:14px;padding:12px 18px;font-weight:900;color:#fff;background:var(--stark-cyan);cursor:pointer}
+.cmd-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cmd-chip{border:1px solid rgba(0,168,214,.4);background:rgba(255,255,255,.75);color:var(--stark-ink);border-radius:999px;padding:8px 12px;font-weight:800;cursor:pointer}
+.cmd-status{margin-top:12px;min-height:1.4em;font-weight:800;color:#075a73}
+.cmd-hint{margin-top:6px;color:var(--stark-muted);font-size:.85rem;font-weight:700}
+.mobile-tabs{display:none}
+@media (max-width:760px){
+ .cmd-overlay{padding-top:4vh}
+ .cmd-box{backdrop-filter:blur(11px) saturate(1.15);-webkit-backdrop-filter:blur(11px) saturate(1.15)}
+ .cmd-fab{bottom:calc(86px + env(safe-area-inset-bottom,0px));padding:11px 15px}
+ .mobile-tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .mobile-tabs::-webkit-scrollbar{display:none}
+ .mobile-tab{flex:0 0 auto;border:1px solid rgba(0,168,214,.35);background:rgba(255,255,255,.14);color:inherit;border-radius:999px;padding:8px 13px;font-weight:900;font-size:.85rem;cursor:pointer}
+ .mobile-tab[aria-selected="true"]{background:var(--stark-cyan);color:#fff;border-color:var(--stark-cyan)}
+ body[data-mobile-tab]:not([data-mobile-tab="all"]) [data-mobile-group]{display:none!important}
+ body[data-mobile-tab="today"] [data-mobile-group="today"],
+ body[data-mobile-tab="tasks"] [data-mobile-group="tasks"],
+ body[data-mobile-tab="work"] [data-mobile-group="work"],
+ body[data-mobile-tab="finance"] [data-mobile-group="finance"],
+ body[data-mobile-tab="tools"] [data-mobile-group="tools"]{display:block!important}
+ body[data-mobile-tab="today"] .stats[data-mobile-group="today"]{display:grid!important}
+}
+
+:root[data-theme="stark"]{color-scheme:light;
+ --t-cyan:#00A8D6;--t-sky:#62D8F5;--t-blue:#0284c7;--t-blue-mid:#0369a1;--t-blue-deep:#075985;--t-blue-light:#38bdf8;--t-sky-soft:#e0f2fe;
+ --t-indigo:#0284c7;--t-violet:#7c6aae;--t-violet-deep:#6d5a9e;--t-violet-light:#a78bfa;--t-violet-pale:#ede9fe;--t-violet-soft:#f3f0ff;--t-violet-track:#e6e0f5;
+ --t-purple:#7c6aae;--t-fuchsia:#b45a8c;--t-fuchsia-deep:#9d4a78;--t-fuchsia-light:#d98ab5;--t-fuchsia-soft:#fce7f3;--t-pink:#c2517d;
+ --t-teal:#0e7490;--t-teal-light:#22d3ee;
+ --t-ink50:#15212B;--t-ink100:#1d2f3c;--t-ink200:#33485a;--t-ink300:#075a73;--t-soft:#33485a;--t-ink:#15212B;--t-text:#15212B;--t-dim:#62717E;
+ --t-emerald:#0d8a5f;--t-emerald-deep:#0a6e4c;--t-emerald-light:#34d399;--t-emerald-pale:#d1fae5;--t-emerald-soft:#ecfdf5;--t-green:#159947;--t-on-emerald:#ffffff;
+ --t-amber:#F28C28;--t-amber-deep:#c96a12;--t-amber-light:#f5a54d;--t-amber-pale:#fde8d2;--t-amber-soft:#fff3e6;--t-yellow:#d97706;--t-orange:#F28C28;
+ --t-rose:#d94f6a;--t-rose-deep:#b93a54;--t-rose-light:#f08aa0;--t-rose-pale:#fbd5dd;--t-rose-soft:#fdeef1;--t-rose-50:#fff5f7;
+ --t-red:#c93a2e;--t-red-light:#e57368;--t-red-pale:#f5c6c0;--t-red-soft:#fdecea;
+ --t-bg:#EAF0F5;--t-surface:rgba(255,255,255,.68);--t-input:rgba(255,255,255,.92);--t-deep:#F5F8FB;--t-deep2:#eef4f8;--t-caption:#eef4f8;
+ --t-shade:rgba(255,255,255,.55);--t-row:rgba(98,216,245,.22);--t-nav:rgba(255,255,255,.82);--t-on-accent:#ffffff}
+:root[data-theme="stark"] body{background:radial-gradient(900px 480px at 85% -8%,rgba(98,216,245,.4),transparent 60%),radial-gradient(760px 460px at 8% 0%,rgba(242,140,40,.15),transparent 55%),linear-gradient(160deg,#F5F8FB,#EAF0F5)}
+:root[data-theme="stark"] .panel{backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 16px 44px rgba(21,33,43,.12)}
+:root[data-theme="stark"] .theme-robot{filter:brightness(1.12) saturate(.85)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root[data-theme="stark"] .panel{background:rgba(245,248,251,.97)}}
+@media (max-width:760px){:root[data-theme="stark"] .panel{backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px)}
+ #jarvis-home .grid12{display:block}
+ #jarvis-home .panel{margin-bottom:.75rem}}
+</style></head>
 <body>
 <canvas id="neural" class="neural-canvas" aria-hidden="true"></canvas>
 <div class="tech-bg" aria-hidden="true"></div>
@@ -663,6 +724,7 @@ input[type="number"]:focus,input[type="date"]:focus,input[type="time"]:focus{bor
         <button type="button" class="theme-btn" data-theme-btn="hud" aria-pressed="true" aria-label="ثيم HUD — أزرق سماوي"><span class="theme-dot" style="background:linear-gradient(135deg,#22d3ee,#818cf8)" aria-hidden="true"></span><span dir="ltr" class="mono">HUD</span><span class="theme-sub">أزرق سماوي</span></button>
         <button type="button" class="theme-btn" data-theme-btn="iron" aria-pressed="false" aria-label="ثيم Iron Man — ذهبي وأحمر"><span class="theme-dot" style="background:linear-gradient(135deg,#fbbf24,#dc2626)" aria-hidden="true"></span><span dir="ltr" class="mono">Iron Man</span><span class="theme-sub">ذهبي وأحمر</span></button>
         <button type="button" class="theme-btn" data-theme-btn="matrix" aria-pressed="false" aria-label="ثيم Matrix — أخضر مصفوفي"><span class="theme-dot" style="background:linear-gradient(135deg,#4ade80,#166534)" aria-hidden="true"></span><span dir="ltr" class="mono">Matrix</span><span class="theme-sub">أخضر مصفوفي</span></button>
+    <button type="button" class="theme-btn" data-theme-btn="stark" aria-pressed="false" aria-label="ثيم Stark Lab — مختبر المستقبل الفاتح"><span class="theme-dot" style="background:linear-gradient(135deg,#62D8F5,#F28C28)" aria-hidden="true"></span><span dir="ltr" class="mono">Stark Lab</span><span class="theme-sub">مختبر المستقبل</span></button>
       </div>
     </div>
     <div class="panel welcome" style="--pa:var(--t-violet);--pa2:var(--t-fuchsia)">
@@ -1660,7 +1722,7 @@ function esc(s) {
 /* ===== الثيمات اللونية: HUD سماوي / Iron Man ذهبي-أحمر / Matrix أخضر مصفوفي =====
    في نسخة الرابط الاختيار في ذاكرة الجلسة فقط — لا حفظ دائم. */
 var jarvisTheme = "hud";
-var THEME_BG = { hud: "#020814", iron: "#120502", matrix: "#020d04" };
+var THEME_BG = { hud: "#020814", iron: "#120502", matrix: "#020d04", stark: "#EAF0F5" };
 function applyTheme(theme) {
   jarvisTheme = THEME_BG[theme] ? theme : "hud";
   document.documentElement.dataset.theme = jarvisTheme;
@@ -2699,7 +2761,7 @@ function smartFaq(n) {
   }
   if (smartHas(n, ["ثيم", "الوان", "ألوان", "ماتريكس", "ايرون مان", "hud"]) &&
       smartHas(n, ["ازاي", "إزاي", "اغير", "أغير", "يعني", "ايه", "إيه"])) {
-    return "عندك ٣ ثيمات: HUD الأزرق السماوي، Iron Man الذهبي والأحمر، وMatrix الأخضر. بدّل من أزرار الثيمات فوق في اللوحة، أو قول «غيّر الثيم لماتريكس» أو «آيرون مان» أو «أزرق».";
+    return "عندك ٤ ثيمات: HUD الأزرق السماوي، Iron Man الذهبي والأحمر، Matrix الأخضر، وStark Lab الفاتح. بدّل من أزرار الثيمات فوق في اللوحة، أو من مركز الأوامر.";
   }
   if (smartHas(n, ["اوفلاين", "من غير نت", "بدون انترنت", "يشتغل من غير"])) {
     return JARVIS_BOARD_KIND === "private"
@@ -5387,6 +5449,137 @@ renderMarket();
 renderTradingSkills();
 refreshMarket(false);
 renderNet();
+</script>
+
+<div id="cmdCenterRoot" data-board="private">
+<button type="button" class="cmd-fab" id="cmdFab" aria-haspopup="dialog" aria-controls="cmdOverlay">⌘ مركز الأوامر</button>
+<div class="cmd-overlay" id="cmdOverlay" role="dialog" aria-modal="true" aria-labelledby="cmdTitle" hidden>
+ <div class="cmd-box">
+  <div class="cmd-head"><div class="cmd-title" id="cmdTitle">مركز الأوامر</div><span class="cmd-badge">مساحتي الخاصة</span><button type="button" class="cmd-close" id="cmdClose" aria-label="إغلاق مركز الأوامر">✕</button></div>
+  <form class="cmd-form" id="cmdForm"><input class="cmd-input" id="cmdInput" type="text" maxlength="300" placeholder="اكتب أمر… مثال: ضيف مهمة أراجع الإيميل" autocomplete="off" enterkeyhint="send"><button class="cmd-run" type="submit">نفّذ</button></form>
+  <div class="cmd-chips" id="cmdChips"></div>
+  <div class="cmd-status" id="cmdStatus" role="status" aria-live="polite"></div>
+  <div class="cmd-hint">اختصار لوحة المفاتيح: Ctrl/⌘ + K. الأوامر بتتنفذ محليًا في لوحتك بنفس قواعد المحادثة.</div>
+ </div>
+</div>
+</div>
+
+<script id="stark-lab-enhancement-js">
+(function(){
+"use strict";
+var root=document.getElementById("cmdCenterRoot"); if(!root) return;
+var board=root.getAttribute("data-board")||"public";
+var $=function(id){return document.getElementById(id)};
+function normDigits(s){return String(s||"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d)})}
+function norm(s){return normDigits(s).trim().replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase()}
+/* reduced motion toggle */
+var motionBtn=document.createElement("button");motionBtn.type="button";motionBtn.className="motion-toggle";motionBtn.id="motionToggle";
+function renderMotion(){var on=document.body.classList.contains("reduce-motion");motionBtn.textContent=on?"تقليل الحركة: شغال":"تقليل الحركة";motionBtn.setAttribute("aria-pressed",on?"true":"false")}
+try{if(localStorage.getItem("jarvisReduceMotion")==="1"||window.matchMedia("(prefers-reduced-motion: reduce)").matches)document.body.classList.add("reduce-motion")}catch(e){}
+motionBtn.addEventListener("click",function(){document.body.classList.toggle("reduce-motion");try{localStorage.setItem("jarvisReduceMotion",document.body.classList.contains("reduce-motion")?"1":"0")}catch(e){}renderMotion();setStatus(document.body.classList.contains("reduce-motion")?"تقليل الحركة اشتغل.":"الحركة رجعت لطبيعتها.")});
+var themeHost=document.querySelector(".themes")||document.querySelector(".theme-row");
+if(themeHost)themeHost.appendChild(motionBtn);renderMotion();
+/* mobile tabs */
+var groups=board==="private"?[
+ ["today","اليوم أولًا"],["work","الشغل والتداول"],["finance","مالية ومواعيد"],["tools","أدوات ومحادثة"],["all","الكل"]
+]:[
+ ["today","اليوم أولًا"],["tasks","مهام وعادات"],["finance","مالية ومواعيد"],["tools","أدوات ومحادثة"],["all","الكل"]
+];
+function tag(id,group){var el=$(id);if(el)el.setAttribute("data-mobile-group",group)}
+if(board==="private"){
+ tag("jarvis-weather","today");tag("jarvis-priorities","today");tag("jarvis-focus","today");
+ tag("jarvis-market","work");tag("jarvis-trading-skills","work");tag("jarvis-approvals","work");tag("jarvis-ghazy","work");tag("jarvis-trading","work");tag("jarvis-workshops","work");tag("jarvis-analytics","work");
+ tag("jarvis-finance","finance");tag("jarvis-schedule","finance");
+ tag("jarvis-chat","tools");tag("jarvis-habits","tools");tag("jarvis-calculator","tools");tag("jarvis-camera","tools");tag("jarvis-shortcuts","tools");
+}else{
+ var stats=document.querySelector(".stats");if(stats)stats.setAttribute("data-mobile-group","today");
+ tag("cardWeather","today");tag("cardPri","today");tag("cardFocus","today");
+ tag("cardTasks","tasks");tag("cardHabits","tasks");
+ tag("cardFinance","finance");tag("cardSchedule","finance");
+ tag("cardNotes","tools");tag("cardLinks","tools");tag("cardCalc","tools");tag("cardChat","tools");tag("cardGuide","tools");
+}
+var tabs=document.createElement("nav");tabs.className="mobile-tabs";tabs.setAttribute("aria-label","أقسام اللوحة على الهاتف");tabs.setAttribute("role","tablist");
+groups.forEach(function(g){var b=document.createElement("button");b.type="button";b.className="mobile-tab";b.textContent=g[1];b.setAttribute("role","tab");b.setAttribute("data-mobile-tab-btn",g[0]);b.addEventListener("click",function(){setMobileTab(g[0],true)});tabs.appendChild(b)});
+function setMobileTab(tab,scroll){
+ document.body.setAttribute("data-mobile-tab",tab);
+ tabs.querySelectorAll("[data-mobile-tab-btn]").forEach(function(b){b.setAttribute("aria-selected",b.getAttribute("data-mobile-tab-btn")===tab?"true":"false")});
+ if(scroll&&window.innerWidth<=760){var first=document.querySelector('[data-mobile-group="'+tab+'"]');if(first)first.scrollIntoView({behavior:document.body.classList.contains("reduce-motion")?"auto":"smooth",block:"start"})}
+}
+var anchor=board==="private"?$("jarvis-weather"):document.querySelector(".stats");
+if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(tabs,anchor);
+setMobileTab("today",false);
+/* command center */
+var overlay=$("cmdOverlay"),input=$("cmdInput"),status=$("cmdStatus");
+function setStatus(t){if(status)status.textContent=t||""}
+function openCmd(){overlay.hidden=false;overlay.classList.add("open");setTimeout(function(){input.focus()},30)}
+function closeCmd(){overlay.classList.remove("open");overlay.hidden=true;$("cmdFab").focus()}
+$("cmdFab").addEventListener("click",openCmd);$("cmdClose").addEventListener("click",closeCmd);
+overlay.addEventListener("click",function(e){if(e.target===overlay)closeCmd()});
+document.addEventListener("keydown",function(e){
+ if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==="k"){e.preventDefault();overlay.hidden?openCmd():closeCmd()}
+ if(e.key==="Escape"&&!overlay.hidden)closeCmd();
+});
+function routeChat(text){
+ var form=board==="private"?$("chat-form"):$("chatForm");
+ var box=board==="private"?$("chat-input"):$("chatInput");
+ if(!form||!box)return false;
+ box.value=text;
+ if(form.requestSubmit)form.requestSubmit();else form.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));
+ return true;
+}
+function clickTheme(name){
+ var btn=document.querySelector('[data-set-theme="'+name+'"],[data-theme-btn="'+name+'"]');
+ if(btn){btn.click();return true}return false;
+}
+function showGroup(group,targetId){
+ if(window.innerWidth<=760)setMobileTab(group,false);
+ var el=targetId?$(targetId):null;
+ if(el)setTimeout(function(){el.scrollIntoView({behavior:document.body.classList.contains("reduce-motion")?"auto":"smooth",block:"start"})},60);
+}
+function runCommand(raw){
+ var text=normDigits(raw).trim();if(!text){setStatus("اكتب أمر الأول.");return}
+ var n=norm(text);var m;
+ if(/^(ثيم\s+)?(ستارك|stark)(\s+لاب|\s+lab)?$/.test(n)||/ثيم.*(ستارك|stark|فاتح)/.test(n)){clickTheme("stark");setStatus("ثيم Stark Lab الفاتح اشتغل.");return}
+ if(/^(ثيم\s+)?(ماتريكس|matrix)$/.test(n)||/ثيم.*(ماتريكس|matrix)/.test(n)){clickTheme("matrix");setStatus("ثيم Matrix اشتغل.");return}
+ if(/^(ثيم\s+)?(ايرون|iron)(\s+مان|\s+man)?$/.test(n)||/ثيم.*(ايرون|iron)/.test(n)){clickTheme("iron");setStatus("ثيم Iron Man اشتغل.");return}
+ if(/(^|\s)(hud|ازرق|سماوي)(\s|$)/.test(n)&&/ثيم|hud/.test(n)){clickTheme("hud");setStatus("ثيم HUD اشتغل.");return}
+ if(/تقليل الحركه|قلل الحركه|حركه اقل/.test(n)){motionBtn.click();return}
+ m=text.match(/^(?:ضيف|أضيف|اضيف|سجل|سجّل|زود)\s+(?:لي\s+)?(?:مهمة|مهمه|أولوية|اولويه)\s+(.+)$/);
+ if(m&&board==="private"){
+   var inp=$("prio-input"),form=$("prio-form");
+   if(inp&&form){inp.value=m[1].trim();if(form.requestSubmit)form.requestSubmit();else form.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));
+     setStatus("اتضافت لأولويات اليوم: "+m[1].trim());showGroup("today","jarvis-priorities");return}
+ }
+ m=n.match(/(?:ابدا|شغل)\s+(?:مؤقت\s+تركيز|تركيز|مؤقت|تايمر)(?:\s+(\d+)\s*(?:دقيقه|دقايق|دقيقة))?/);
+ if(m&&board==="private"){
+   var mins=m[1]?parseInt(m[1],10):25;
+   var preset=document.querySelector('[data-preset="'+mins+',5"],[data-preset="'+mins+',10"],[data-preset="'+mins+',3"]');
+   if(preset)preset.click();
+   var start=$("focus-start");
+   if(start&&/بدء|ابدأ|كمّل/.test(start.getAttribute("aria-label")+" "+start.textContent))start.click();
+   setStatus("بدأ مؤقت التركيز "+mins+" دقيقة.");showGroup("today","jarvis-focus");return;
+ }
+ var routeText=text;
+ if(board==="public"&&/(?:ابدأ|ابدا|شغل)\s+(?:مؤقت|تركيز|تايمر)/.test(text)){
+   var fm=normDigits(text).match(/(\d+)\s*(?:دقيقة|دقيقه|دقايق)/);
+   routeText="ابدأ تركيز "+(fm?fm[1]:"25")+" دقيقة";
+ }
+ var routed=routeChat(routeText);
+ if(routed){
+   setStatus("اتنفذ الأمر في محادثة JARVIS: "+text);
+   if(/مصروف|مصروفات|ماليه|مواعيد/.test(n))showGroup("finance",board==="private"?"jarvis-finance":"cardFinance");
+   else if(/مهمه|اولويه|عاده/.test(n))showGroup(board==="private"?"today":"tasks",board==="private"?"jarvis-priorities":"cardTasks");
+   else if(/تركيز|مؤقت/.test(n))showGroup("today",board==="private"?"jarvis-focus":"cardFocus");
+   else showGroup("tools",board==="private"?"jarvis-chat":"cardChat");
+ }else setStatus("مش لاقي محادثة اللوحة دلوقتي. جرّب تاني بعد تحديث الصفحة.");
+}
+$("cmdForm").addEventListener("submit",function(e){e.preventDefault();runCommand(input.value);input.value=""});
+var chips=["ضيف مهمة ","ابدأ مؤقت 25 دقيقة","سجل مصروف ","ملخص يومي","نظم يومي","مصروفاتي","مواعيدي","ثيم Stark Lab","تقليل الحركة"];
+chips.forEach(function(c){var b=document.createElement("button");b.type="button";b.className="cmd-chip";b.textContent=c.trim();
+ b.addEventListener("click",function(){if(/ $/.test(c)){input.value=c;input.focus()}else runCommand(c)});
+ $("cmdChips").appendChild(b)});
+window.__jarvisCommandCenter={open:openCmd,run:runCommand,setMobileTab:setMobileTab,board:board};
+})();
 </script>
 </body>
 </html>
